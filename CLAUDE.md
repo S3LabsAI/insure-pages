@@ -238,7 +238,11 @@ has a couple of weeks of it.
 
 Every page ends its `<body>` with the AutomateNexus CRM visitor script
 (`https://app.automatenexuscrm.com/v.js`, site key in `data-site`,
-`data-consent="always"`). Astro pages get it from `Base.astro`; the six demos
+`data-consent="where_required"`). That mode tracks nothing for a browser whose
+time zone is in the UK, Europe, Switzerland, Australia, New Zealand, Brazil or
+South Africa until the visitor consents, and the site has no consent banner,
+so those visitors are never tracked. Do not change it to `always` without the
+owner's say. Astro pages get it from `Base.astro`; the six demos
 carry the same tag by hand before their outer `</body>`, so a re-exported demo
 starts without it. `tests/analytics.test.mjs` walks `dist` and fails on any
 page that lacks the tag, has it twice, or has it anywhere but last in the body.
