@@ -234,6 +234,33 @@ the bundles are in the repo, not their source. Rebuilding them as static
 pages is a separate decision, to be made on demo bounce data once Plausible
 has a couple of weeks of it.
 
+## CRM visitor tracking (AutomateNexus)
+
+Every page ends its `<body>` with the AutomateNexus CRM visitor script
+(`https://app.automatenexuscrm.com/v.js`, site key in `data-site`,
+`data-consent="where_required"`). That mode tracks nothing for a browser whose
+time zone is in the UK, Europe, Switzerland, Australia, New Zealand, Brazil or
+South Africa until the visitor consents, and the site has no consent banner,
+so those visitors are never tracked. Do not change it to `always` without the
+owner's say. Astro pages get it from `Base.astro`; the six demos
+carry the same tag by hand before their outer `</body>`, so a re-exported demo
+starts without it. `tests/analytics.test.mjs` walks `dist` and fails on any
+page that lacks the tag, has it twice, or has it anywhere but last in the body.
+
+Things worth knowing before touching it:
+
+- The script reads its own attributes through `document.currentScript`, so
+  the tag has to stay one literal `<script>` with those attributes (hence
+  `is:inline` in `Base.astro`). It still runs in the four bundled demos after
+  the boot script swaps the document, the same way Plausible does.
+- It does nothing when `navigator.webdriver` is true, so Playwright and other
+  automated browsers never reach the CRM, and a headless check has to mask
+  that flag and stub the `/functions/v1/site-visit` request to see anything.
+- On any `<form>` submit that carries an email address it sends that address
+  to the CRM so the visitor is known by name. The marketing pages have no
+  native form (Kiwiform and FormRobin are off-site), but the demos' sample
+  quote and newsletter forms do. Mark a form `data-ax-ignore` to opt it out.
+
 `site/public/llms.txt` is served at `/llms.txt`. It restates the page list,
 the packages and prices, and the contact paths, in the llmstxt.org shape
 (prose and the package list above the first H2, link lists only below it, no

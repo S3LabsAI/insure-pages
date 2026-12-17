@@ -86,11 +86,16 @@ test("jump nav links every category and the toolbar is labelled, live, and JavaS
   assert.match(h, /<noscript><style>\s*\.r-toolbar\s*\{\s*display:\s*none;?\s*\}\s*<\/style><\/noscript>/);
 });
 
-test("the page loads nothing from third parties and embeds no frame", () => {
+test("the page loads only the two sitewide scripts and embeds no frame", () => {
   const h = html();
   assert.doesNotMatch(h, /<iframe/i);
+  // Plausible and the CRM's visitor script come from Base.astro on every
+  // page. Nothing on this page adds a third-party request of its own.
   const scripts = [...h.matchAll(/<script[^>]*src="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(scripts, ["https://plausible.io/js/pa-lK6M6sRXqqg_n0MS_nKuV.js"]);
+  assert.deepEqual(scripts, [
+    "https://plausible.io/js/pa-lK6M6sRXqqg_n0MS_nKuV.js",
+    "https://app.automatenexuscrm.com/v.js",
+  ]);
 });
 
 test("the disclosure is on the page and the house voice holds", () => {

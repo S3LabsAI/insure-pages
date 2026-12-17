@@ -40,3 +40,29 @@ test("every demo loads the same Plausible script in <head>, exactly once", () =>
     assert.match(h, /plausible\.init\(\)/, `${slug} is missing the init shim`);
   }
 });
+
+test("every page loads the AutomateNexus visitor script once, last in <body>", () => {
+  // The CRM's snippet, attribute for attribute: the site key says which CRM
+  // site the visit belongs to, and data-consent="where_required" leaves out
+  // visitors in the UK, Europe and the other places that ask for consent
+  // first (the site has no consent banner, so they are never tracked). Astro pages get it from Base.astro; the demos carry it by hand
+  // in their outer <body>, the same way they carry Plausible. The file walk
+  // means a new page or a re-exported demo fails here until it has the tag.
+  // (Astro writes a page's own module script after </html> on /templates/,
+  // so this pins the tag to the closing </body>, not to the end of the file.)
+  const TAG =
+    /<script src="https:\/\/app\.automatenexuscrm\.com\/v\.js" data-site="vs_3e6fc7b3e63e4ee7ac676877bb95da3f" data-consent="where_required" async><\/script>\s*<\/body>/;
+  const pages = readdirSync(dist, { recursive: true })
+    .map(String)
+    .filter((f) => f.endsWith(".html"));
+  assert.ok(pages.length >= 11, "expected the Astro pages and the demos");
+  for (const p of pages) {
+    const html = page(p);
+    assert.equal(
+      html.split("app.automatenexuscrm.com/v.js").length - 1,
+      1,
+      `${p} should load the visitor script exactly once`,
+    );
+    assert.match(html, TAG, `${p} should end its <body> with the visitor script`);
+  }
+});
