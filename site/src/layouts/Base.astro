@@ -65,5 +65,12 @@ const ogImage = new URL("/images/og.png", Astro.site);
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
+    <!-- AutomateNexus CRM visitor tracking. Stays last in <body>, as the CRM asks. -->
+    <script
+      is:inline
+      src="https://app.automatenexuscrm.com/v.js"
+      data-site="vs_3e6fc7b3e63e4ee7ac676877bb95da3f"
+      data-consent="always"
+      async></script>
   </body>
 </html>
