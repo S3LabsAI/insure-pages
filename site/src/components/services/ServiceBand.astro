@@ -1,0 +1,224 @@
+---
+// One numbered service section: number tile, what it is, what you get, the
+// price tiles, a button, and an example beside it. `flip` puts the example on
+// the left; `deep` switches the band to the darker cream so neighbours
+// alternate. `short` drops the bullet list and swaps in the overrides (the
+// Web page's shorter Content section).
+import Example from "./Example.astro";
+
+interface Props {
+  service: Record<string, any>;
+  n: string;
+  color: string;
+  deep?: boolean;
+  flip?: boolean;
+  short?: { lede: string; note: string; link: { href: string; text: string } };
+}
+const { service, n, color, deep = false, flip = false, short } = Astro.props;
+const lede = short?.lede ?? service.lede;
+const link = short?.link ?? service.link;
+const prices = short
+  ? service.prices.map((price) => ({ ...price, note: short.note }))
+  : service.prices;
+const headingId = `${service.id}-title`;
+---
+
+<section
+  class:list={["band", deep && "band-deep", flip && "band-flip"]}
+  id={service.id}
+  aria-labelledby={headingId}
+>
+  <div class="container band-inner">
+    <div class="band-copy">
+      <div class="band-kicker">
+        <span class="band-num" style={`background: var(--${color})`} aria-hidden="true">{n}</span>
+        <span class="band-eyebrow">{service.eyebrow}</span>
+      </div>
+      <h2 id={headingId}>{service.title}</h2>
+      <p class="band-lede">{lede}</p>
+      {
+        !short && (
+          <ul class="band-list">
+            {service.bullets.map((bullet) => (
+              <li>
+                <span class="band-star" aria-hidden="true">✦</span>
+                <span>{bullet}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <ul class="band-prices">
+        {
+          prices.map((price) => (
+            <li class="price">
+              <span class="price-name">{price.name}</span>
+              <span class="price-label">{price.label}</span>
+              <span class="price-value">
+                {price.price}{price.unit && <span class="price-unit">{price.unit}</span>}
+              </span>
+              {price.note && <span class="price-note">{price.note}</span>}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="band-cta">
+        <a href="#contact" class="btn btn-yellow">{service.cta}</a>
+        {link && <a class="band-link" href={link.href}>{link.text}</a>}
+      </div>
+    </div>
+    <div class="band-visual">
+      <Example kind={service.example} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .band {
+    padding: 88px 0;
+    border-bottom: 2px solid var(--ink);
+    /* Clears the sticky header when a jump link lands here. */
+    scroll-margin-top: 123px;
+  }
+  .band-deep { background: var(--cream-deep); }
+  .band-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px 72px;
+    align-items: center;
+  }
+  .band-flip .band-inner { flex-direction: row-reverse; }
+  .band-copy {
+    flex: 1 1 500px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .band-visual {
+    flex: 1 1 420px;
+    min-width: 0;
+  }
+  .band-kicker {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .band-num {
+    width: 56px;
+    height: 56px;
+    flex: 0 0 auto;
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: 3px 3px 0 var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Unbounded", sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+  }
+  .band-eyebrow {
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  h2 {
+    font-family: "Unbounded", sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 3.1vw, 42px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .band-lede {
+    font-size: 18px;
+    font-weight: 500;
+    color: #3a3a3a;
+  }
+  .band-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .band-list li {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+  }
+  .band-star {
+    color: var(--red);
+    font-size: 13px;
+  }
+  .band-prices {
+    list-style: none;
+    align-self: stretch;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+  }
+  .price {
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: 4px 4px 0 var(--ink);
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .price-name {
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .price-label {
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .price-value {
+    font-family: "Unbounded", sans-serif;
+    font-weight: 700;
+    font-size: 30px;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+  }
+  .price-unit {
+    font-size: 16px;
+    letter-spacing: 0;
+  }
+  .price-note {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #3a3a3a;
+  }
+  .band-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    margin-top: 4px;
+  }
+  .band-link {
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 15px;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
+  }
+  @media (max-width: 900px) {
+    .band { padding: 56px 0; }
+  }
+  @media (max-width: 480px) {
+    .band { scroll-margin-top: 102px; }
+    .price-value { font-size: 26px; }
+  }
+</style>

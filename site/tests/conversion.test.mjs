@@ -1,16 +1,26 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { join, dirname, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 import { page } from "./support/page.mjs";
 
-test("pricing: three tiers, prices, fixed copy, per-tier CTAs to #contact", () => {
+const dist = join(dirname(fileURLToPath(import.meta.url)), "..", "dist");
+
+test("home page has no pricing section, and nothing links to one", () => {
   const html = page();
-  assert.match(html, /id="pricing"/);
-  for (const tier of ["Starter", "Gold", "Silver"]) assert.match(html, new RegExp(tier));
-  for (const price of ["499", "699", "599"]) assert.match(html, new RegExp(price));
-  assert.match(html, /A call every quarter to look at what's working/);
-  assert.match(html, /A monthly note on traffic and requests/);
-  const ctas = html.match(/href="#contact"[^>]*class="[^"]*btn[^"]*"|class="[^"]*btn[^"]*"[^>]*href="#contact"/g) ?? [];
-  assert.ok(ctas.length >= 3, `expected ≥3 tier buttons targeting #contact, got ${ctas.length}`);
+  assert.doesNotMatch(html, /id="pricing"/);
+  // The package tiers left the home page with the section.
+  assert.doesNotMatch(html, /A call every quarter to look at what's working/);
+  // No page may keep a link to the removed anchor.
+  const walk = (dir) =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith(".html") ? [join(dir, e.name)] : []
+    );
+  for (const file of walk(dist)) {
+    if (file.includes(`${sep}demos${sep}`)) continue;
+    assert.doesNotMatch(readFileSync(file, "utf-8"), /href="\/?#pricing"/, `dangling #pricing link in ${file}`);
+  }
 });
 
 test("contact: two paths, hidden embed driven by the card's own button", () => {

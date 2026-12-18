@@ -30,12 +30,12 @@ InsurePages' own marketing site — the site that sells the productized service 
 
 ### `site/` layout
 
-- `src/components/` — one component per page section: `Header`, `Hero`, `TrustStrip`, `Pillars`, `Method`, `Pricing`, `ContactCta`, `Footer`, plus `templates/`, `tools/` and `resources/` for the three secondary pages.
+- `src/components/` — one component per page section: `Header`, `Hero`, `TrustStrip`, `Pillars`, `Method`, `ContactCta`, `Footer`, plus `templates/`, `tools/`, `resources/` and `services/` for the secondary pages.
 - `src/layouts/Base.astro` — shared page shell (head, meta, layout wrapper).
 - `src/styles/global.css` — design tokens (color, type, spacing) and global styles.
-- `src/pages/` — the five published pages: `index.astro` (home), `templates.astro` (the template gallery), `tools.astro` (the free tools page), `resources.astro` (the resource list: 300+ tools insurance agencies run on, in 43 categories, with search), and `accessibility.astro` (the published accessibility statement).
+- `src/pages/` — the nine published pages: `index.astro` (home), `services/index.astro` (services and pricing, a splash page with one card per group) and `services/[slug].astro` (the three service pages: web, custom software, content and research), `templates.astro` (the template gallery), `tools.astro` (the free tools page), `resources.astro` (the resource list: 300+ tools insurance agencies run on, in 43 categories, with search), and `accessibility.astro` (the published accessibility statement).
 - `public/fonts/` — self-hosted Unbounded and Plus Jakarta Sans (latin, variable woff2). `public/images/og.png` — Open Graph image.
-- `tests/` — 58 `node:test` assertions that check the built HTML in `dist/`; shared helper at `tests/support/page.mjs`.
+- `tests/` — 73 `node:test` assertions that check the built HTML in `dist/`; shared helper at `tests/support/page.mjs`.
 
 ### Commands (run from `site/`)
 
@@ -49,10 +49,11 @@ npm run preview  # preview the production build locally
 
 ### Quality gates (passing)
 
-- 58/58 tests green
-- axe: zero violations on all five pages
-- Lighthouse on a local production build, all five pages: accessibility **100**, SEO **100**,
-  best practices **96**, performance **95 to 100**
+- 73/73 tests green
+- axe: zero violations on all nine pages, at desktop and phone widths
+- Lighthouse on a local production build: the four services pages score **100** in all
+  four categories; the other five pages, as last measured, accessibility **100**, SEO
+  **100**, best practices **96**, performance **95 to 100**
 
 Accessibility is built in and scanned automatically before every release. The site does
 not advertise a conformance level; see the accessibility statement at

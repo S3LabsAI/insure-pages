@@ -1,20 +1,28 @@
 # InsurePages
 
-> InsurePages builds websites for insurance agents. A site goes live in a couple weeks, starting at $499, and the agent owns the site and the domain.
+> InsurePages builds websites for insurance agents and does the SEO, content, software and research work around them. A template-designed site starts at $699 and goes live in a couple weeks, and the agent owns the site and the domain.
 
-InsurePages is a productized website service for insurance agencies. Every site is built to do three jobs: be found on Google, with a page for every line the agency writes and its town where Google looks for it; look like a real agency in the first few seconds; and ring the phone, with tap-to-call buttons and quote forms where visitors look first. Pages are built to load fast on a phone and to work with a keyboard and a screen reader.
+InsurePages is a professional services studio for insurance agencies, and websites are where most agencies start. Every site is built to do three jobs: be found on Google, with a page for every line the agency writes and its town where Google looks for it; look like a real agency in the first few seconds; and ring the phone, with tap-to-call buttons and quote forms where visitors look first. Pages are built to load fast on a phone and to work with a keyboard and a screen reader.
 
 The build runs in five steps: a conversation first, a style guide before anything is built, the build itself with the copy written for you, a review of a working draft, and launch, when the site and the domain are handed over.
 
-Three packages, same build and same turnaround. The price shown is the price paid.
+Seven services in three groups. Every price is a starting price or a typical range, and a firm quote comes before any work begins. There are no long-term contracts.
 
-- Starter: $499 one time. Five to seven pages written for you, a custom design to your brand, a layout that reads right on a phone, search setup, and a contact form with integrations.
-- Silver: $599 setup, then $25 a month. Everything in Starter, advanced SEO setup, hosting and updates, edits any month, and email support.
-- Gold: $699 setup, then $75 a month. Everything in Starter, monthly SEO-focused content, a call every quarter, a monthly note on traffic and requests, and priority support.
+- Website design and build: a template-designed site from $699, or a 100% custom website with working forms and Google reviews built in from $1,100.
+- SEO: an SEO audit from $299, SEO plus content from $399, and Google Business Profile setup from $249.
+- Content: ongoing monthly content for the site from $25 a month, reviewed by a person before it goes live.
+- Custom software and tools: a free consultation, then custom builds that typically run $399 to $1,000 or more. Quote estimators, intake forms, client portals and dashboards.
+- Software recommendation and implementation: CRM recommendation and selection from $299, and CRM implementation and customization from $799.
+- Automation: lead follow-up, renewal reminders and data entry handed to software. Priced by quote.
+- Market research: custom research on an agency's area, lines and competitors that typically runs $299 to $1,000 or more.
 
 ## Pages
 
-- [Home](https://www.insurepages.com/): What every site does, the five-step build, and the three packages.
+- [Home](https://www.insurepages.com/): What every site does and the five-step build.
+- [Services](https://www.insurepages.com/services/): The three groups of services with their starting prices, and the four steps every engagement follows.
+- [Web services](https://www.insurepages.com/services/web/): Website design and build, SEO, and monthly content, with what each includes and where its price starts.
+- [Custom software](https://www.insurepages.com/services/custom-software/): Custom tools, CRM selection and setup, and automation for insurance agencies.
+- [Content and research](https://www.insurepages.com/services/content-research/): Custom market research and ongoing monthly content.
 - [Templates](https://www.insurepages.com/templates/): Six complete website templates for insurance agencies. Each one opens as a working demo.
 - [Free tools](https://www.insurepages.com/tools/): Four free checks for an agency website: an SEO analyzer, a traffic checker, a robots.txt tester, and an llms.txt generator. No account needed.
 - [Resource list](https://www.insurepages.com/resources/): Over 300 tools insurance agencies run on, sorted into 43 categories: lead companies, CRMs, raters, agency management, websites, marketing, phones and more. Searchable, free to browse, and no account needed.

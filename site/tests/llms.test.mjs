@@ -36,12 +36,24 @@ test("llms.txt ships in the spec's shape and links only to pages that exist", ()
 test("llms.txt stays in step with the site's prices and contact paths", () => {
   const t = txt();
   const home = page();
-  for (const price of ["$499", "$599", "$699", "$25 a month", "$75 a month"]) {
-    assert.ok(t.includes(price), `llms.txt lost ${price}`);
+  // Each price llms.txt quotes is on the service page that sells it (the home
+  // page carries no prices), so a pricing change fails here until both agree.
+  const pricedOn = {
+    "services/web/index.html": ["$699", "$1,100", "$299", "$399", "$249", "$25"],
+    "services/custom-software/index.html": ["$399 to $1,000", "$299", "$799", "By quote"],
+    "services/content-research/index.html": ["$299 to $1,000", "$25"],
+  };
+  for (const [path, prices] of Object.entries(pricedOn)) {
+    const html = page(path);
+    for (const price of prices) {
+      assert.ok(html.includes(price), `${path} no longer shows ${price}`);
+      const inTxt = price === "By quote" ? "Priced by quote" : price === "$25" ? "$25 a month" : price;
+      assert.ok(t.includes(inTxt), `llms.txt lost ${inTxt}`);
+    }
   }
-  // The same prices the home page shows, so a pricing change fails here too.
-  for (const price of ["499", "599", "699"]) {
-    assert.match(home, new RegExp(`>\\s*${price}\\s*<`), `home page no longer shows ${price}`);
+  // The retired package prices are gone from both.
+  for (const old of ["$499", "$599", "$75 a month"]) {
+    assert.ok(!t.includes(old), `llms.txt still quotes the retired ${old}`);
   }
   for (const url of ["https://share.kiwiform.com/to/ofwodo6p", "https://formrobin.com/f/344no93"]) {
     assert.ok(t.includes(url), `llms.txt lost ${url}`);

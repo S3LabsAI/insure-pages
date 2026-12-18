@@ -1,0 +1,59 @@
+---
+// The three service pages (/services/web/, /services/custom-software/,
+// /services/content-research/), one per entry in `areas`. Sections alternate
+// background and side; the two closing sections carry the alternation on.
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import ServicesHero from "../../components/services/ServicesHero.astro";
+import ServiceBand from "../../components/services/ServiceBand.astro";
+import MoreServices from "../../components/services/MoreServices.astro";
+import ServiceSteps from "../../components/services/ServiceSteps.astro";
+import ServicesCta from "../../components/services/ServicesCta.astro";
+import Footer from "../../components/Footer.astro";
+import { areas, services, contentShort } from "../../data/services.mjs";
+
+export function getStaticPaths() {
+  return areas.map((area) => ({ params: { slug: area.slug }, props: { area } }));
+}
+
+const { area } = Astro.props;
+const num = (i) => String(i + 1).padStart(2, "0");
+const jumps = area.sections.map((section, i) => {
+  const service = services[section.service];
+  return { href: `#${service.id}`, label: `${num(i)} ${service.short} · ${service.from}` };
+});
+const odd = area.sections.length % 2 === 1;
+---
+
+<Base title={area.title} description={area.description}>
+  <Header />
+  <main id="main">
+    <ServicesHero
+      crumb={area.name}
+      sticker={area.sticker}
+      lead={area.lead}
+      mark={area.mark}
+      tone={area.color}
+      lede={area.lede}
+      jumps={jumps}
+      jumpsLabel="On this page"
+      note="Every price on this page is a starting price. You get a firm quote before any work begins."
+    />
+    {
+      area.sections.map((section, i) => (
+        <ServiceBand
+          service={services[section.service]}
+          n={num(i)}
+          color={section.color}
+          deep={i % 2 === 1}
+          flip={i % 2 === 1}
+          short={section.short ? contentShort : undefined}
+        />
+      ))
+    }
+    <MoreServices current={area.slug} deep={odd} />
+    <ServiceSteps deep={!odd} />
+    <ServicesCta />
+  </main>
+  <Footer />
+</Base>
