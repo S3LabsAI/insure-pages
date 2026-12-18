@@ -1,0 +1,85 @@
+---
+// How every engagement runs, whichever service it is.
+import { steps } from "../../data/services.mjs";
+
+interface Props {
+  deep?: boolean;
+}
+const { deep = false } = Astro.props;
+---
+
+<section class:list={["steps", deep && "steps-deep"]} id="how" aria-labelledby="how-title">
+  <div class="container">
+    <div class="section-head steps-head">
+      <span class="section-eyebrow">How it works</span>
+      <h2 class="steps-title" id="how-title">Same four steps, whatever you pick.</h2>
+    </div>
+    <ol class="steps-grid">
+      {
+        steps.map((step) => (
+          <li>
+            <span class="step-num" style={`background: var(--${step.color})`} aria-hidden="true">
+              {step.n}
+            </span>
+            <h3>{step.name}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps {
+    padding: 88px 0;
+    border-bottom: 2px solid var(--ink);
+    scroll-margin-top: 123px;
+  }
+  .steps-deep { background: var(--cream-deep); }
+  .steps-head { margin-bottom: 48px; }
+  .steps-title {
+    font-family: "Unbounded", sans-serif;
+    font-weight: 700;
+    font-size: clamp(30px, 4.4vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    max-width: 760px;
+  }
+  .steps-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+  }
+  .steps-grid li {
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 24px;
+    box-shadow: 6px 6px 0 var(--ink);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .step-num {
+    font-family: "Unbounded", sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.3;
+    padding: 2px 12px;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+  }
+  h3 {
+    font-family: "Unbounded", sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+  .steps-grid p { color: #3a3a3a; }
+  @media (max-width: 900px) {
+    .steps { padding: 56px 0; }
+  }
+</style>

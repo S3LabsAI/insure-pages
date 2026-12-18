@@ -4,6 +4,11 @@
 // one of them there would say nothing.
 const here = Astro.url.pathname;
 const current = (href) => (here === href ? "page" : undefined);
+// Services has pages under it. On /services/ the link is the page; on a page
+// below it the link is an ancestor, which aria-current="true" says without
+// claiming to be the page itself. Both take the lavender sticker.
+const inSection = (href) =>
+  here === href ? "page" : here.startsWith(href) ? "true" : undefined;
 ---
 
 <header class="site-header">
@@ -21,7 +26,7 @@ const current = (href) => (here === href ? "page" : undefined);
       />
     </a>
     <nav class="primary-nav" aria-label="Main">
-      <a class="sticker nav-link" href="/#build">What you get</a>
+      <a class="sticker nav-link" href="/services/" aria-current={inSection("/services/")}>Services</a>
       <a class="sticker nav-link" href="/#method">How it works</a>
       <a class="sticker nav-link" href="/templates/" aria-current={current("/templates/")}>Templates</a>
       <a class="sticker nav-link" href="/tools/" aria-current={current("/tools/")}>Free tools</a>
@@ -76,7 +81,7 @@ const current = (href) => (here === href ? "page" : undefined);
     align-items: center;
   }
   .primary-nav a { text-decoration: none; color: var(--ink); }
-  .nav-link[aria-current="page"] { background: var(--lavender); }
+  .nav-link[aria-current] { background: var(--lavender); }
   /* Spec fix 1a: centered label. The star sits in its own span so the text
      block itself stays optically centered inside the pill. */
   .nav-cta {

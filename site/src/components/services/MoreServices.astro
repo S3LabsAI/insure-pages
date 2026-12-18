@@ -1,0 +1,145 @@
+---
+// "Need something else?" on a service page: the other two service pages, and
+// the way back to the splash.
+import { areas, services } from "../../data/services.mjs";
+
+interface Props {
+  current: string;
+  deep?: boolean;
+}
+const { current, deep = false } = Astro.props;
+const others = areas.filter((area) => area.slug !== current);
+const names = (area) => area.sections.map((s) => services[s.service].short).join(" · ");
+---
+
+<section class:list={["more", deep && "more-deep"]} aria-labelledby="more-title">
+  <div class="container">
+    <div class="more-head">
+      <div class="more-heading">
+        <span class="section-eyebrow more-eyebrow">More services</span>
+        <h2 id="more-title">Need something else?</h2>
+      </div>
+      <a class="more-all" href="/services/">All services →</a>
+    </div>
+    <ul class="more-grid">
+      {
+        others.map((area) => (
+          <li class="more-card">
+            <div class="more-name">
+              <span class="more-num" style={`background: var(--${area.color})`} aria-hidden="true">
+                {area.n}
+              </span>
+              <h3>{area.name}</h3>
+            </div>
+            <p class="more-line">
+              {area.lead} {area.mark}
+            </p>
+            <p class="more-list">{names(area)}</p>
+            <a class="sticker more-link" href={area.href}>
+              {area.cta}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .more {
+    padding: 80px 0;
+    border-bottom: 2px solid var(--ink);
+  }
+  .more-deep { background: var(--cream-deep); }
+  .more-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 24px;
+    margin-bottom: 32px;
+  }
+  .more-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .more-eyebrow { background: var(--green); }
+  h2 {
+    font-family: "Unbounded", sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 3.4vw, 44px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  .more-all {
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 15px;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
+  }
+  .more-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .more-card {
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 24px;
+    box-shadow: 6px 6px 0 var(--ink);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .more-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .more-num {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 auto;
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 3px 3px 0 var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Unbounded", sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+  }
+  h3 {
+    font-family: "Unbounded", sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+  .more-line {
+    font-size: 17px;
+    font-weight: 500;
+    color: #3a3a3a;
+  }
+  .more-list {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .more-link {
+    margin-top: 8px;
+    padding: 14px 24px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  @media (max-width: 900px) {
+    .more { padding: 56px 0; }
+    .more-card { padding: 24px; }
+  }
+</style>

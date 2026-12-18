@@ -1,8 +1,12 @@
 ---
+// Where the gallery meets the price. The numbers come from the services
+// data, so a price change there reaches this ticket too.
+import { services } from "../../data/services.mjs";
+
+const [template, custom] = services.websites.prices;
 const tiers = [
-  { name: "Starter", price: "$499" },
-  { name: "Gold", price: "$699", star: true },
-  { name: "Silver", price: "$599" },
+  { name: "Template site", price: `from ${template.price}`, star: true },
+  { name: "Custom site", price: `from ${custom.price}` },
 ];
 ---
 
@@ -11,9 +15,10 @@ const tiers = [
     <div class="ticket" data-reveal>
       <div class="ticket-copy">
         <span class="section-eyebrow ticket-eyebrow">Pricing</span>
-        <h2 class="ticket-title">Any template. Every package.</h2>
+        <h2 class="ticket-title">Any template, made yours.</h2>
         <p class="ticket-sub">
-          Every design comes in all three packages, starting at a one-time $499.
+          Every design here starts at {template.price}, fitted to your brand.
+          Want one designed from scratch? Custom sites start at {custom.price}.
         </p>
       </div>
       <div class="ticket-side">
@@ -27,7 +32,7 @@ const tiers = [
             ))
           }
         </div>
-        <a href="/#contact" class="btn btn-ink">Start now →</a>
+        <a href="/services/web/" class="btn btn-ink">See web services →</a>
       </div>
     </div>
   </div>

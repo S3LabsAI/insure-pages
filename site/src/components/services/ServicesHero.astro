@@ -1,0 +1,132 @@
+---
+// Hero for the services splash page and its three sub-pages. The splash
+// passes no `crumb`; a sub-page passes its name and gets the trail back.
+import { CONTACT } from "../../data/services.mjs";
+
+interface Props {
+  crumb?: string;
+  sticker: string;
+  lead: string;
+  mark: string;
+  tone?: "red" | "green" | "lavender";
+  lede: string;
+  jumps: { href: string; label: string }[];
+  jumpsLabel: string;
+  note: string;
+}
+const { crumb, sticker, lead, mark, tone = "red", lede, jumps, jumpsLabel, note } = Astro.props;
+---
+
+<section class="s-hero">
+  <div class="container s-hero-inner">
+    {
+      crumb && (
+        <nav class="s-crumbs" aria-label="Breadcrumb">
+          <a href="/services/">Services</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{crumb}</span>
+        </nav>
+      )
+    }
+    <span class="s-sticker"><span aria-hidden="true">✦ </span>{sticker}</span>
+    <h1>
+      {lead}
+      <span class={`s-mark s-mark-${tone}`}>{mark}</span>
+    </h1>
+    <p class="s-lede">{lede}</p>
+    <div class="s-cta">
+      <a href={CONTACT.call} target="_blank" rel="noopener" class="btn btn-ink"
+        >Schedule a call</a
+      >
+      <a href={CONTACT.form} target="_blank" rel="noopener" class="btn btn-light"
+        >Answer a few questions →</a
+      >
+    </div>
+    <nav class="s-jumps" aria-label={jumpsLabel}>
+      {jumps.map((jump) => <a class="sticker" href={jump.href}>{jump.label}</a>)}
+    </nav>
+    <p class="s-note">{note}</p>
+  </div>
+</section>
+
+<style>
+  .s-hero {
+    padding: 72px 0 72px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .s-hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+  }
+  .s-crumbs {
+    display: flex;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3a3a3a;
+  }
+  .s-crumbs a { color: var(--ink); }
+  .s-sticker {
+    background: var(--yellow);
+    padding: 10px 18px;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 18px;
+    box-shadow: 4px 4px 0 var(--ink);
+    transform: rotate(-2deg);
+  }
+  h1 {
+    font-family: "Unbounded", sans-serif;
+    font-weight: 700;
+    font-size: clamp(34px, 5.8vw, 82px);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    max-width: 1120px;
+  }
+  .s-mark {
+    display: inline-block;
+    padding: 0 0.18em;
+    border: 2px solid var(--ink);
+    border-radius: 20px;
+    box-shadow: 6px 6px 0 var(--ink);
+    transform: rotate(-1.5deg);
+  }
+  /* White on red only at display size, where it clears large-text contrast. */
+  .s-mark-red { background: var(--red); color: #fff; }
+  .s-mark-green { background: var(--green); }
+  .s-mark-lavender { background: var(--lavender); }
+  .s-lede {
+    font-size: 20px;
+    font-weight: 500;
+    color: #3a3a3a;
+    max-width: 680px;
+  }
+  .s-cta {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .s-jumps {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .s-jumps a {
+    text-decoration: none;
+    /* Sticker labels are nowrap; the longest one outgrows a 320px phone. */
+    white-space: normal;
+    text-align: left;
+  }
+  .s-note {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  @media (max-width: 900px) {
+    .s-hero { padding: 48px 0 56px; }
+    .s-lede { font-size: 18px; }
+  }
+</style>

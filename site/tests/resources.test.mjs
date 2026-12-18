@@ -103,7 +103,8 @@ test("the disclosure is on the page and the house voice holds", () => {
   assert.match(h, /Listings are not endorsements\. We are not paid to include anything here\./);
   assert.doesNotMatch(h, /[–—]/, "em/en dash on the resources page");
   // The bridge sells the site, on the same terms as the rest of the site.
-  assert.match(h, /From \$499\. Live in a couple weeks\./);
+  assert.match(h, /Websites from \$699\. Live in a couple weeks\./);
+  assert.match(h, /href="\/services\/"[^>]*>What it costs</);
 });
 
 test("the site links to the page from the header and footer, and marks the current page", () => {

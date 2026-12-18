@@ -19,10 +19,10 @@ npm run preview  # preview the production build locally
 
 Structure:
 
-- `src/components/` — one component per page section (`Header`, `Hero`, `TrustStrip`, `Pillars`, `Method`, `ContactCta`, `Footer`).
+- `src/components/` — one component per page section (`Header`, `Hero`, `TrustStrip`, `Pillars`, `Method`, `ContactCta`, `Footer`), plus `templates/`, `tools/`, `resources/` and `services/` for the secondary pages.
 - `src/layouts/Base.astro` — shared page shell; `src/styles/global.css` — design tokens (color, type, spacing).
-- `src/pages/` — the five published pages: `index.astro`, `accessibility.astro`, `templates.astro`, `tools.astro`, `resources.astro`.
-- `tests/*.test.mjs` — 58 `node:test` assertions against the built HTML. The shared `page()` helper lives in `tests/support/page.mjs`, which is imported by every test file. **Test files must never import from each other**: `node --test` globs `tests/*.mjs`, so a test file that imports another test file re-registers that file's tests, silently duplicating them. Keep shared helpers under `tests/support/` (outside the glob) and have each test file import only from there.
+- `src/pages/` — the nine published pages: `index.astro`, `accessibility.astro`, `templates.astro`, `tools.astro`, `resources.astro`, and under `services/` the splash page (`index.astro`) and one `[slug].astro` that builds the three service pages.
+- `tests/*.test.mjs` — 73 `node:test` assertions against the built HTML. The shared `page()` helper lives in `tests/support/page.mjs`, which is imported by every test file. **Test files must never import from each other**: `node --test` globs `tests/*.mjs`, so a test file that imports another test file re-registers that file's tests, silently duplicating them. Keep shared helpers under `tests/support/` (outside the glob) and have each test file import only from there.
 
 Brand mark: the master lockup lives at repo root as `ip-logo.png` (800×350 RGBA,
 transparent). Two derived assets are what the site actually serves, both trimmed
@@ -101,6 +101,55 @@ healthy outcomes, not errors: they mean a duplicate spelling was found and
 folded into the canonical. **Duplicate, Google chose different canonical than
 user** is the row that means Google overrode us, and the only one worth
 opening.
+
+## Services and pricing (`/services/`)
+
+Pricing moved from three packages (Starter, Silver, Gold) to seven services
+with starting prices, decided 2026-12-18. The home page carries **no prices**
+(`tests/hero.test.mjs` fails on any dollar amount there); price questions go
+to `/services/`, a splash page with one card per group, and three pages under
+it:
+
+| Page | Sections, in order |
+| --- | --- |
+| `/services/web/` | Website design & build, SEO, Content (short) |
+| `/services/custom-software/` | Custom software & tools, Software recommendation & implementation, Automation |
+| `/services/content-research/` | Market research, Content (full) |
+
+Everything on all four pages derives from `src/data/services.mjs`: the
+numbered sections, price tiles, splash cards, jump links and "More services"
+cards. `[slug].astro` builds one page per entry in `areas`; components live
+under `src/components/services/`. The templates page's price ticket
+(`PricingBridge.astro`) reads the website prices from the same file. Things
+that hold:
+
+1. **Every price is a starting price or a typical range, and the page says
+   so.** "You get a firm quote before any work begins." sits in every hero and
+   a test asserts it. Do not present one as a fixed price.
+2. **A service with no published price shows "By quote", never a
+   placeholder.** Automation has no price yet. When the owner sets one, change
+   its `prices` entry and `from` in `services.mjs`, its row in `areas`, and
+   the Automation line in `llms.txt`.
+3. **Content is sold on two pages on purpose.** Content & research carries the
+   full section; Web carries a shorter one (`short: true`, text in
+   `contentShort`) that links across to it.
+4. **A price change is three edits:** `services.mjs`, `public/llms.txt`, and
+   the expected prices in `tests/services.test.mjs` and `tests/llms.test.mjs`.
+5. **Ranges are written "$399 to $1,000+".** The house voice has no em or en
+   dashes, and tests fail on one.
+6. **The example visuals are illustrations, labelled "Example".** Only the
+   website one is a real screenshot (the Fernbrook template thumbnail); the
+   rest are drawn in markup in `Example.astro`, with spans rather than real
+   controls so nothing in a sample takes focus. Swap in real client samples
+   only with the owner's go-ahead and the client's permission.
+7. **Section buttons land on the page's own `#contact` band,** whose two
+   buttons are plain links to the hosted forms (no Kiwiform popup script on
+   these pages; the popup loader lives only in the home page's `ContactCta`).
+
+The header's Services link is marked `aria-current="page"` on `/services/`
+and `aria-current="true"` on the three pages under it (an ancestor, not the
+page). It replaced "What you get", so the nav is still six links plus the CTA
+and the 1180px fold stands.
 
 ## Free tools page (`/tools/`)
 
@@ -262,7 +311,7 @@ Things worth knowing before touching it:
   quote and newsletter forms do. Mark a form `data-ax-ignore` to opt it out.
 
 `site/public/llms.txt` is served at `/llms.txt`. It restates the page list,
-the packages and prices, and the contact paths, in the llmstxt.org shape
+the services and their starting prices, and the contact paths, in the llmstxt.org shape
 (prose and the package list above the first H2, link lists only below it, no
 demo links since the bundled demos have no readable text without JavaScript
 and are noindexed). `tests/llms.test.mjs` pins it to the built pages, so a

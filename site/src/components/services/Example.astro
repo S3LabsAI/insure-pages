@@ -1,0 +1,530 @@
+---
+// An illustrated sample of what a service delivers: a browser-style frame
+// with an "Example" tag. Only the website one is a real screenshot (the
+// Fernbrook template); the rest are drawn in markup so they stay sharp, load
+// nothing, and read as text. The fake controls are spans on purpose: nothing
+// in a sample should take focus or look operable to a screen reader.
+import { THUMB_W, THUMB_H } from "../../data/template-assets.mjs";
+
+interface Props {
+  kind: "website" | "seo" | "tool" | "content" | "research" | "crm" | "automation";
+}
+const { kind } = Astro.props;
+
+const frames = {
+  website: {
+    bar: "Template: Fernbrook",
+    label: "Example: an agency home page built from the Fernbrook template",
+  },
+  seo: { bar: "SEO audit report", label: "Example: one page of an SEO audit report" },
+  tool: {
+    bar: "Bundle quote estimator",
+    label: "Example: a quote estimator built for an agency website",
+  },
+  content: {
+    bar: "Content calendar",
+    label: "Example: a month of content planned for an agency site",
+  },
+  research: {
+    bar: "Market snapshot",
+    label: "Example: one page of a custom market research report",
+  },
+  crm: { bar: "Your pipeline", label: "Example: a sales pipeline set up in an agency CRM" },
+  automation: {
+    bar: "New-lead follow-up",
+    label: "Example: an automated follow-up for new quote requests",
+  },
+};
+const frame = frames[kind];
+
+const audit = [
+  { label: "Technical", pct: 78, color: "green", grade: "Good" },
+  { label: "Local listings", pct: 42, color: "yellow", grade: "Needs work" },
+  { label: "Content", pct: 26, color: "red", grade: "Thin" },
+];
+const fixes = [
+  { pri: "High", color: "red", text: "Give every coverage page its own title and description" },
+  { pri: "High", color: "red", text: "Claim and complete your Google Business Profile" },
+  { pri: "Medium", color: "yellow", text: "Shrink the home page images so it loads faster" },
+];
+const demand = [
+  { label: "Auto", pct: 88, grade: "Highest" },
+  { label: "Home", pct: 64, grade: "Strong" },
+  { label: "Renters", pct: 38, grade: "Growing" },
+  { label: "Commercial", pct: 22, grade: "Open lane" },
+];
+const calendar = [
+  { wk: "Wk 1", title: "Does home insurance cover a flooded basement?", status: "Published", color: "green" },
+  { wk: "Wk 2", title: "Bundling auto and home: when it saves money", status: "Published", color: "green" },
+  { wk: "Wk 3", title: "What a business owner's policy covers", status: "Scheduled", color: "yellow" },
+  { wk: "Wk 4", title: "Adding a teen driver to your policy", status: "In review", color: "lavender" },
+];
+const pipeline = [
+  {
+    stage: "New lead",
+    color: "blue",
+    cards: [
+      ["Auto + home", "Alvarez household"],
+      ["Renters", "J. Park"],
+      ["Life, term", "The Okafors"],
+    ],
+  },
+  {
+    stage: "Quoted",
+    color: "yellow",
+    cards: [
+      ["Commercial auto", "Brightline Plumbing"],
+      ["Home", "M. Chen"],
+    ],
+  },
+  { stage: "Bound", color: "green", cards: [["Auto", "D. Whitfield"]] },
+];
+const flow = [
+  { kind: "When", color: "red", text: "A quote request comes in from your site" },
+  { kind: "Then", color: "yellow", text: "Text the shopper back within a minute" },
+  { kind: "Then", color: "green", text: "Create the lead in your CRM" },
+  { kind: "If quiet", color: "blue", text: "No reply in a day? Remind the agent" },
+];
+---
+
+<figure class="ex" aria-label={frame.label}>
+  <div class="ex-bar">
+    <span class="ex-dot" style="background: var(--red)" aria-hidden="true"></span>
+    <span class="ex-dot" style="background: var(--yellow)" aria-hidden="true"></span>
+    <span class="ex-dot" style="background: var(--green)" aria-hidden="true"></span>
+    <span class="ex-name">{frame.bar}</span>
+    <span class="ex-tag">Example</span>
+  </div>
+
+  {
+    kind === "website" && (
+      <>
+        <img
+          class="ex-shot"
+          src="/images/templates/fernbrook.png"
+          alt="Home page of a sample agency site: headline, quote button and phone number above the fold"
+          width={THUMB_W}
+          height={THUMB_H}
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption class="ex-cap">
+          One of our templates. Yours carries your name, your lines and your colors.
+        </figcaption>
+      </>
+    )
+  }
+
+  {
+    kind === "seo" && (
+      <div class="ex-body">
+        <div class="ex-head">
+          <p class="ex-h">Where you stand</p>
+          <span class="ex-small">Sample Agency</span>
+        </div>
+        {audit.map((row) => (
+          <div class="ex-meter">
+            <span class="ex-meter-label">{row.label}</span>
+            <span class="ex-track" aria-hidden="true">
+              <span style={`width: ${row.pct}%; background: var(--${row.color})`} />
+            </span>
+            <span class="ex-meter-grade">{row.grade}</span>
+          </div>
+        ))}
+        <p class="ex-h ex-h-gap">Fix these first</p>
+        <ul class="ex-fixes">
+          {fixes.map((fix) => (
+            <li>
+              <span class="ex-pill" style={`background: var(--${fix.color})`}>
+                {fix.pri}
+              </span>
+              <span>{fix.text}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  {
+    kind === "tool" && (
+      <div class="ex-body">
+        <p class="ex-h">Get a ballpark in 30 seconds</p>
+        <div class="ex-fields">
+          <div class="ex-field ex-field-wide">
+            <span class="ex-field-label">What do you need covered?</span>
+            <span class="ex-input">Auto + home</span>
+          </div>
+          <div class="ex-field">
+            <span class="ex-field-label">ZIP code</span>
+            <span class="ex-input">48104</span>
+          </div>
+        </div>
+        <div class="ex-chips">
+          <span class="ex-pill" style="background: var(--blue)">2 drivers</span>
+          <span class="ex-pill">2 vehicles</span>
+          <span class="ex-pill">Own my home</span>
+        </div>
+        <div class="ex-result">
+          <span>Your estimate is ready</span>
+          <span class="ex-fake-btn">Send it to me →</span>
+        </div>
+        <span class="ex-small">Each request lands in your CRM as a new lead.</span>
+      </div>
+    )
+  }
+
+  {
+    kind === "content" && (
+      <div class="ex-body">
+        <p class="ex-h">This month on your site</p>
+        <ul class="ex-rows">
+          {calendar.map((row) => (
+            <li>
+              <span class="ex-wk">{row.wk}</span>
+              <span class="ex-row-title">{row.title}</span>
+              <span class="ex-pill" style={`background: var(--${row.color})`}>
+                {row.status}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  {
+    kind === "research" && (
+      <div class="ex-body">
+        <p class="ex-h">Search demand by line, your county</p>
+        {demand.map((row) => (
+          <div class="ex-meter">
+            <span class="ex-meter-label">{row.label}</span>
+            <span class="ex-track" aria-hidden="true">
+              <span style={`width: ${row.pct}%; background: var(--blue)`} />
+            </span>
+            <span class="ex-meter-grade">{row.grade}</span>
+          </div>
+        ))}
+        <p class="ex-callout">
+          <strong>What we would do: </strong>few local agencies are going after
+          commercial lines online. Start there.
+        </p>
+      </div>
+    )
+  }
+
+  {
+    kind === "crm" && (
+      <>
+        <div class="ex-board">
+          {pipeline.map((col) => (
+            <div class="ex-col">
+              <span class="ex-pill" style={`background: var(--${col.color})`}>
+                {col.stage}
+              </span>
+              {col.cards.map(([lob, who]) => (
+                <div class="ex-card">
+                  <span class="ex-card-lob">{lob}</span>
+                  <span class="ex-card-who">{who}</span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+        <figcaption class="ex-cap ex-cap-tight">
+          Stages, fields and follow-up templates set up to match how you sell.
+        </figcaption>
+      </>
+    )
+  }
+
+  {
+    kind === "automation" && (
+      <ol class="ex-flow">
+        {flow.map((step) => (
+          <li>
+            <span class="ex-pill" style={`background: var(--${step.color})`}>
+              {step.kind}
+            </span>
+            <span>{step.text}</span>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+</figure>
+
+<style>
+  .ex {
+    /* The right and bottom margins hold the hard shadow inside the column. */
+    margin: 0 8px 8px 0;
+    font-size: 14px;
+    line-height: 1.45;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 20px;
+    box-shadow: 8px 8px 0 var(--ink);
+    overflow: hidden;
+  }
+  .ex-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 2px solid var(--ink);
+    background: var(--cream-deep);
+  }
+  .ex-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    flex: 0 0 auto;
+  }
+  .ex-name {
+    font-weight: 700;
+    font-size: 12px;
+    margin-left: 6px;
+  }
+  .ex-tag {
+    margin-left: auto;
+    background: var(--lavender);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    padding: 1px 8px;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .ex-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-bottom: 2px solid var(--ink);
+  }
+  .ex-cap {
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #3a3a3a;
+  }
+  .ex-cap-tight { padding: 0 16px 14px; }
+  .ex-body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .ex-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .ex-h {
+    font-family: "Unbounded", sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+  }
+  .ex-h-gap { margin-top: 4px; }
+  .ex-small {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .ex-pill {
+    flex: 0 0 auto;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    padding: 1px 8px;
+    font-weight: 700;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .ex-meter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .ex-meter-label {
+    flex: 0 0 96px;
+    font-weight: 700;
+  }
+  .ex-track {
+    flex: 1 1 auto;
+    height: 14px;
+    border: 2px solid var(--ink);
+    border-radius: 100px;
+    background: var(--cream);
+    overflow: hidden;
+    display: flex;
+  }
+  .ex-track span { border-right: 2px solid var(--ink); }
+  .ex-meter-grade {
+    flex: 0 0 84px;
+    text-align: right;
+    font-weight: 600;
+    color: #3a3a3a;
+  }
+  .ex-fixes {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ex-fixes li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .ex-fields {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .ex-field {
+    flex: 1 1 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ex-field-wide { flex-basis: 180px; }
+  .ex-field-label {
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .ex-input {
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: var(--cream);
+    font-weight: 600;
+  }
+  .ex-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ex-result {
+    background: var(--green);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-weight: 700;
+  }
+  .ex-fake-btn {
+    background: var(--ink);
+    color: #fff;
+    border-radius: 100px;
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+  .ex-rows {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .ex-rows li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 2px solid var(--cream-deep);
+  }
+  .ex-wk {
+    flex: 0 0 48px;
+    font-family: "Unbounded", sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .ex-row-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-weight: 600;
+  }
+  .ex-callout {
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .ex-board {
+    padding: 16px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .ex-col {
+    flex: 1 1 0;
+    min-width: 0;
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .ex-card {
+    align-self: stretch;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    box-shadow: 2px 2px 0 var(--ink);
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+  }
+  .ex-card-lob {
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .ex-card-who {
+    font-size: 12px;
+    color: #3a3a3a;
+  }
+  .ex-flow {
+    list-style: none;
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .ex-flow li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 3px 3px 0 var(--ink);
+    padding: 10px 14px;
+    font-weight: 600;
+  }
+  /* The connector between one step and the next. */
+  .ex-flow li + li::before {
+    content: "";
+    position: absolute;
+    left: 34px;
+    top: -18px;
+    width: 2px;
+    height: 16px;
+    background: var(--ink);
+  }
+  /* Under about 380px of frame the board's third column squeezes its cards
+     to a few characters a line; stack the stages instead. */
+  @media (max-width: 480px) {
+    .ex-board { flex-direction: column; align-items: stretch; }
+    .ex-meter-label { flex-basis: 84px; }
+    .ex-meter-grade { flex-basis: 72px; }
+  }
+</style>

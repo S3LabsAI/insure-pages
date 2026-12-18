@@ -1,0 +1,65 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import ServicesHero from "../../components/services/ServicesHero.astro";
+import AreaCard from "../../components/services/AreaCard.astro";
+import ServiceSteps from "../../components/services/ServiceSteps.astro";
+import ServicesCta from "../../components/services/ServicesCta.astro";
+import Footer from "../../components/Footer.astro";
+import { areas } from "../../data/services.mjs";
+
+const jumps = areas.map((area) => ({
+  href: `#${area.anchor}`,
+  label: `${area.n} ${area.name} · ${area.jump}`,
+}));
+---
+
+<Base
+  title="Services and pricing for insurance agencies | InsurePages"
+  description="Websites, SEO, content, custom software, CRM setup, automation and market research for insurance agencies. Starting prices up front, and a firm quote before any work begins."
+>
+  <Header />
+  <main id="main">
+    <ServicesHero
+      sticker="Services & pricing"
+      lead="Everything your agency needs online,"
+      mark="priced up front."
+      lede="Three areas of work for insurance agencies, each with its starting prices up front. Take one service or stack a few. You own what we build, and there are no long-term contracts."
+      jumps={jumps}
+      jumpsLabel="Service areas"
+      note="Every price here is a starting price. You get a firm quote before any work begins."
+    />
+    <section class="areas" aria-label="Service areas">
+      <div class="container areas-inner">
+        {areas.map((area, i) => <AreaCard area={area} flip={i % 2 === 1} />)}
+      </div>
+    </section>
+    <ServiceSteps />
+    <ServicesCta />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .areas {
+    padding: 88px 0 96px;
+    background: var(--cream-deep);
+    border-bottom: 2px solid var(--ink);
+  }
+  .areas-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+  @media (max-width: 900px) {
+    .areas { padding: 48px 0 64px; }
+    .areas-inner { gap: 36px; }
+  }
+  /* Give the cards the phone's full width, less a gutter for the shadow. */
+  @media (max-width: 480px) {
+    .areas-inner {
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+  }
+</style>
