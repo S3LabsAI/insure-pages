@@ -6,7 +6,7 @@ test("hero: headline, lede, and CTA link map", () => {
   const html = page();
   assert.match(html, /If they can't find you, they'll find/);
   assert.match(html, /another agent\./);
-  assert.match(html, /href="#pricing"[^>]*>See pricing →/);
+  assert.match(html, /href="#contact"[^>]*>Start now →/);
   // Schedule a call goes to the hosted form in a new tab (spec CTA link map)
   assert.match(
     html,

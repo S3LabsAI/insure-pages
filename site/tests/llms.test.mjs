@@ -39,9 +39,11 @@ test("llms.txt stays in step with the site's prices and contact paths", () => {
   for (const price of ["$499", "$599", "$699", "$25 a month", "$75 a month"]) {
     assert.ok(t.includes(price), `llms.txt lost ${price}`);
   }
-  // The same prices the home page shows, so a pricing change fails here too.
-  for (const price of ["499", "599", "699"]) {
-    assert.match(home, new RegExp(`>\\s*${price}\\s*<`), `home page no longer shows ${price}`);
+  // The same package prices the templates page shows (the home page no longer
+  // carries a pricing section), so a pricing change fails here too.
+  const templates = page("templates/index.html");
+  for (const price of ["$499", "$599", "$699"]) {
+    assert.ok(templates.includes(price), `templates page no longer shows ${price}`);
   }
   for (const url of ["https://share.kiwiform.com/to/ofwodo6p", "https://formrobin.com/f/344no93"]) {
     assert.ok(t.includes(url), `llms.txt lost ${url}`);

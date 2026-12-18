@@ -30,7 +30,7 @@ InsurePages' own marketing site — the site that sells the productized service 
 
 ### `site/` layout
 
-- `src/components/` — one component per page section: `Header`, `Hero`, `TrustStrip`, `Pillars`, `Method`, `Pricing`, `ContactCta`, `Footer`, plus `templates/`, `tools/` and `resources/` for the three secondary pages.
+- `src/components/` — one component per page section: `Header`, `Hero`, `TrustStrip`, `Pillars`, `Method`, `ContactCta`, `Footer`, plus `templates/`, `tools/` and `resources/` for the three secondary pages.
 - `src/layouts/Base.astro` — shared page shell (head, meta, layout wrapper).
 - `src/styles/global.css` — design tokens (color, type, spacing) and global styles.
 - `src/pages/` — the five published pages: `index.astro` (home), `templates.astro` (the template gallery), `tools.astro` (the free tools page), `resources.astro` (the resource list: 300+ tools insurance agencies run on, in 43 categories, with search), and `accessibility.astro` (the published accessibility statement).
