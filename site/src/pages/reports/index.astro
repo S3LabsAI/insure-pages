@@ -1,0 +1,23 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import ReportsHero from "../../components/reports/ReportsHero.astro";
+import ReportsLibrary from "../../components/reports/ReportsLibrary.astro";
+import ReportsMethod from "../../components/reports/ReportsMethod.astro";
+import ReportsCta from "../../components/reports/ReportsCta.astro";
+import Footer from "../../components/Footer.astro";
+---
+
+<Base
+  title="State reports for insurance agents: weather risk and markets by ZIP | InsurePages"
+  description="Free state reports for insurance agents. Weather risk, home values and household income by ZIP code and county, built from public data. Ask for a custom report for your market."
+>
+  <Header />
+  <main id="main">
+    <ReportsHero />
+    <ReportsLibrary />
+    <ReportsMethod />
+    <ReportsCta />
+  </main>
+  <Footer />
+</Base>

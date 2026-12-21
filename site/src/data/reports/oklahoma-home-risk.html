@@ -1,0 +1,221 @@
+<div class="print-head" aria-hidden="true">
+    <img src="/images/insurepages-logo.png" width="655" height="259" alt="">
+    <div>
+<p class="pt-eb">Oklahoma Homeowners Market</p>
+<p class="pt-title">Oklahoma Home Risk Map</p>
+<p class="pt-meta">October 2026 edition · Data from FEMA, USDA Forest Service, U.S. Census Bureau and NOAA</p>
+</div>
+  </div>
+  <section class="hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/reports/">Reports</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Home Risk Map</span>
+    </nav>
+    <div class="hero-row">
+      <div class="hero-copy">
+        <span class="badge">Oklahoma Homeowners Market</span>
+        <h1 class="display">Oklahoma Home Risk Map<br><span class="accent">October 2026 Edition</span></h1>
+        <p class="lead">Severe weather and wildfire risk to homes for every Oklahoma ZIP code and county, with the ZIP codes that combine lower risk and strong homeowner demographics.</p>
+      </div>
+      <div class="actions report-actions">
+        <button type="button" class="btn btn-ghost" id="copyLink"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Copy Link</span></button>
+        <button type="button" class="btn btn-ghost" id="printReport"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print or Save PDF</span></button>
+      </div>
+    </div>
+
+    <h2 class="visually-hidden" id="kf-title">Key figures</h2>
+    <div class="stat-grid key-figures" id="key-figures" aria-labelledby="kf-title">
+      <div class="stat"><div class="stat-v">369</div><p class="stat-k">ZIP codes on the review list, holding 41.3% of Oklahoma owner-occupied homes</p></div>
+      <div class="stat is-highlight"><div class="stat-v">32</div><p class="stat-k">prime target ZIP codes, holding 17.2% of owner-occupied homes</p></div>
+      <div class="stat"><div class="stat-v">62</div><p class="stat-k">ZIP codes whose severe weather tier rises on 2015-2025 storm data</p></div>
+      <div class="stat is-highlight" data-region="southwest" hidden><div class="stat-v">2 of 99</div><p class="stat-k">Southwest Oklahoma ZIP codes that are prime targets</p></div>
+    </div>
+
+    <nav class="pills" aria-label="On this page">
+      <a href="#map">Map</a><a href="#top-prime">Top Prime ZIPs</a>
+      <a href="#methods">Methods and Sources</a>
+    </nav>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="section map-section" id="map" aria-labelledby="mapTitle">
+    <div class="controls" role="group" aria-label="Map controls">
+      <div class="ctl"><span id="lbl-layer">Layer</span>
+        <div class="seg" data-control="layer" role="group" aria-labelledby="lbl-layer"><button type="button" data-v="severe" aria-pressed="true">Severe Weather</button><button type="button" data-v="fire" aria-pressed="false">Wildfire</button><button type="button" data-v="prime" aria-pressed="false">Prime Targets</button></div>
+      </div>
+      <div class="ctl"><span id="lbl-view">View</span>
+        <div class="seg" data-control="view" role="group" aria-labelledby="lbl-view"><button type="button" data-v="zip" aria-pressed="true">ZIP Codes</button><button type="button" data-v="county" aria-pressed="false">Counties</button></div>
+      </div>
+      <label class="check" data-overlay-view="zip"><input type="checkbox" data-overlay="rise"> Outline ZIPs whose severe weather tier rises on 2015-2025 storm data</label>
+      <div class="ctl search"><label for="q">Find a ZIP or Town</label>
+        <span class="search-box"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="search" placeholder="74103 or Enid" autocomplete="off" enterkeyhint="search"></span>
+      </div>
+    </div>
+
+    <div class="mapgrid">
+      <div class="panel mapbox" id="mapbox">
+        <h2 id="mapTitle">Severe Weather Risk by ZIP Code</h2>
+        <p class="note" id="mapNote">Tornado, hail and strong wind damage to an average home, ranked within Oklahoma.</p>
+        <div class="mapframe">
+          <svg class="map" id="mapSvg" role="img" aria-label="Map of Oklahoma colored by risk tier" viewBox="0 0 1000 525"></svg>
+          <div class="zoom" role="group" aria-label="Zoom">
+            <button type="button" data-zoom="in" aria-label="Zoom in"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+            <button type="button" data-zoom="out" aria-label="Zoom out"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
+            <button type="button" data-zoom="reset" aria-label="Show the whole state"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button>
+          </div>
+          <p class="map-status" id="mapStatus">Loading map&hellip;</p>
+        </div>
+        <p class="hint"><span class="hint-touch">Pinch or use + and &minus; to zoom. Tap an area for its details.</span><span class="hint-mouse">Use + and &minus; (or pinch on a trackpad) to zoom, and drag to pan. Click an area to keep its details.</span></p>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <aside class="mapside" aria-label="Map details">
+        <div class="panel" id="detail" aria-live="polite"><h3>Selected Area</h3><p class="empty">Hover over the map for a quick look, or tap a ZIP code or county to keep its details here.</p></div>
+        <div class="panel legend-card"><h3 id="legTitle">Severe Weather Tier</h3><ul class="legend" id="legend"></ul><p class="legend-foot" id="legFoot"></p></div>
+      </aside>
+    </div>
+    <div class="print-maps" id="printMaps"></div>
+  </section>
+  <section class="section" id="top-prime" aria-labelledby="top-prime-title">
+    <div class="sec-head">
+      <h2 class="section-title" id="top-prime-title">Top Prime Target ZIPs<br><span class="muted">Ranked by Owner-Occupied Homes.</span></h2>
+      <p>The 10 largest of the 32 prime target ZIP codes. Each is Low or Moderate on both risk layers.</p>
+    </div>
+    <div class="table-box">
+      <table class="dtable">
+        <thead><tr><th scope="col">Rank</th><th scope="col">ZIP</th><th scope="col">Town</th><th scope="col">County</th><th scope="col">Severe Weather</th><th scope="col">Wildfire</th><th scope="col" class="end">Owner-Occupied Homes</th><th scope="col" class="end">Owner Rate</th><th scope="col" class="end">Median Income</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="rank">#1</td>
+            <td class="strong">73099</td>
+            <td class="">Yukon</td>
+            <td class="soft">Canadian</td>
+            <td class=""><span class="tiersq" style="background:var(--sev-0)"></span>15 · Low</td>
+            <td class=""><span class="tiersq" style="background:var(--wf-0)"></span>11 · Low</td>
+            <td class="strong end">23,656</td>
+            <td class=" end">74%</td>
+            <td class=" end">$88,030</td>
+          </tr>
+          <tr>
+            <td class="rank">#2</td>
+            <td class="strong">74055</td>
+            <td class="">Owasso</td>
+            <td class="soft">Tulsa</td>
+            <td class=""><span class="tiersq" style="background:var(--sev-0)"></span>21 · Low</td>
+            <td class=""><span class="tiersq" style="background:var(--wf-0)"></span>17 · Low</td>
+            <td class="strong end">13,992</td>
+            <td class=" end">71%</td>
+            <td class=" end">$87,506</td>
+          </tr>
+          <tr>
+            <td class="rank">#3</td>
+            <td class="strong">74014</td>
+            <td class="">Broken Arrow</td>
+            <td class="soft">Wagoner</td>
+            <td class=""><span class="tiersq" style="background:var(--sev-0)"></span>37 · Low</td>
+            <td class=""><span class="tiersq" style="background:var(--wf-0)"></span>20 · Low</td>
+            <td class="strong end">13,689</td>
+            <td class=" end">88%</td>
+            <td class=" end">$95,501</td>
+          </tr>
+          <tr>
+            <td class="rank">#4</td>
+            <td class="strong">74011</td>
+            <td class="">Broken Arrow</td>
+            <td class="soft">Tulsa</td>
+            <td class=""><span class="tiersq" style="background:var(--sev-0)"></span>26 · Low</td>
+            <td class=""><span class="tiersq" style="background:var(--wf-0)"></span>15 · Low</td>
+            <td class="strong end">9,961</td>
+            <td class=" end">79%</td>
+            <td class=" end">$99,157</td>
+          </tr>
+          <tr>
+            <td class="rank">#5</td>
+            <td class="strong">74063</td>
+            <td class="">Sand Springs</td>
+            <td class="soft">Tulsa</td>
+            <td class=""><span class="tiersq" style="background:var(--sev-0)"></span>20 · Low</td>
+            <td class=""><span class="tiersq" style="background:var(--wf-0)"></span>28 · Low</td>
+            <td class="strong end">9,723</td>
+            <td class=" end">80%</td>
+            <td class=" end">$73,842</td>
+          </tr>
+          <tr>
+            <td class="rank">#6</td>
+            <td class="strong">74008</td>
+            <td class="">Bixby</td>
+            <td class="soft">Tulsa</td>
+            <td class=""><span class="tiersq" style="background:var(--sev-0)"></span>29 · Low</td>
+            <td class=""><span class="tiersq" style="background:var(--wf-0)"></span>18 · Low</td>
+            <td class="strong end">9,403</td>
+            <td class=" end">76%</td>
+            <td class=" end">$104,000</td>
+          </tr>
+          <tr>
+            <td class="rank">#7</td>
+            <td class="strong">74006</td>
+            <td class="">Bartlesville</td>
+            <td class="soft">Washington</td>
+            <td class=""><span class="tiersq" style="background:var(--sev-0)"></span>38 · Low</td>
+            <td class=""><span class="tiersq" style="background:var(--wf-0)"></span>17 · Low</td>
+            <td class="strong end">8,275</td>
+            <td class=" end">76%</td>
+            <td class=" end">$71,796</td>
+          </tr>
+          <tr>
+            <td class="rank">#8</td>
+            <td class="strong">73064</td>
+            <td class="">Mustang</td>
+            <td class="soft">Canadian</td>
+            <td class=""><span class="tiersq" style="background:var(--sev-0)"></span>19 · Low</td>
+            <td class=""><span class="tiersq" style="background:var(--wf-0)"></span>30 · Low</td>
+            <td class="strong end">8,074</td>
+            <td class=" end">80%</td>
+            <td class=" end">$94,402</td>
+          </tr>
+          <tr>
+            <td class="rank">#9</td>
+            <td class="strong">74021</td>
+            <td class="">Collinsville</td>
+            <td class="soft">Tulsa</td>
+            <td class=""><span class="tiersq" style="background:var(--sev-0)"></span>19 · Low</td>
+            <td class=""><span class="tiersq" style="background:var(--wf-0)"></span>28 · Low</td>
+            <td class="strong end">6,876</td>
+            <td class=" end">83%</td>
+            <td class=" end">$92,091</td>
+          </tr>
+          <tr>
+            <td class="rank">#10</td>
+            <td class="strong">74019</td>
+            <td class="">Claremore</td>
+            <td class="soft">Rogers</td>
+            <td class=""><span class="tiersq" style="background:var(--sev-0)"></span>7 · Low</td>
+            <td class=""><span class="tiersq" style="background:var(--wf-1)"></span>40 · Moderate</td>
+            <td class="strong end">6,568</td>
+            <td class=" end">83%</td>
+            <td class=" end">$84,342</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="methods" aria-labelledby="m-title">
+    <div class="sec-head">
+      <h2 class="section-title" id="m-title">Methods and Sources<br><span class="muted">Public Data Only.</span></h2>
+    </div>
+    <div class="methods">
+      <div class="method"><h3>Severe Weather Score</h3><p>Expected yearly storm damage to an average home from tornadoes (40%), hail (40%) and strong wind (20%), from the FEMA National Risk Index (December 2025 release), ranked across Oklahoma ZIP codes. 0 is the lowest in the state and 100 the highest. Low 0-39, Moderate 40-69, High 70-89, Extreme 90-100. All of Oklahoma is above the national average for hail and tornadoes, so these tiers compare places within the state.</p></div>
+      <div class="method"><h3>Wildfire Score</h3><p>Average of two public measures for the homes in each area: FEMA National Risk Index wildfire damage per home (December 2025) and the USDA Forest Service Wildfire Risk to Communities risk to homes (2nd edition, 2024 release). Each home is placed against all U.S. homes, then areas are ranked within Oklahoma using the same tier ranges. These public measures approximate, but do not replicate, carrier scores such as Verisk FireLine.</p></div>
+      <div class="method is-highlight"><h3>Prime Targets</h3><p>Low or Moderate on both risk layers, at least 70% of homes owner-occupied, median household income at or above the Oklahoma median ($65,039), and at least 1,000 owner-occupied homes. Review list: High or Extreme on either risk layer.</p></div>
+      <div class="method"><h3>Homes and Income</h3><p>U.S. Census Bureau American Community Survey 2020-2024 5-year estimates. ZIP codes are Census ZIP Code Tabulation Areas; areas are matched to risk data using 2020 Census housing counts. Gray areas inside the state have no ZIP code (parks, military land, lakes).</p></div>
+      <div class="method"><h3>Recent Storms</h3><p>NOAA Storm Events Database and Storm Prediction Center tornado tracks, 2015-2025 compared with 1990-2014.</p></div>
+      <div class="method sources">
+        <h3>Data Sources</h3>
+        <div class="tags"><span class="tag strong">FEMA</span><span class="tag strong">USDA Forest Service</span><span class="tag strong">U.S. Census Bureau</span><span class="tag strong">NOAA</span></div>
+        <p class="editions">October 2026 edition. Built from public data only.</p>
+      </div>
+    </div>
+  </section>
+</div>
+<script type="application/json" id="report-config">{"geo":"/reports/data/ok/geo-2020.json","attrs":"/reports/data/ok/home-risk/2026-10/attrs.json","map":{"ariaLabel":"Map of Oklahoma colored by risk tier","weight":"ownerHomes","weightLabel":"Oklahoma owner-occupied homes","places":["Oklahoma City","Tulsa","Lawton","Enid","Muskogee","Ardmore","Woodward"],"tierLabels":["Low","Moderate","High","Extreme"],"tierRanges":["0-39","40-69","70-89","90-100"],"views":[{"id":"zip","label":"ZIP Codes","unit":"ZIPs","titleSuffix":"by ZIP Code"},{"id":"county","label":"Counties","unit":"counties","titleSuffix":"by County","lines":true}],"layers":[{"id":"severe","label":"Severe Weather","type":"tier","score":"sev","tier":"sevTier","ramp":"sev","blurb":"Tornado, hail and strong wind damage to an average home, from the FEMA National Risk Index.","title":"Severe Weather Risk","legendTitle":"Severe Weather Tier","note":"Tornado, hail and strong wind damage to an average home, ranked within Oklahoma.","legendFoot":"Share of homes = share of Oklahoma owner-occupied homes in that tier. Tiers rank areas within Oklahoma."},{"id":"fire","label":"Wildfire","type":"tier","score":"fire","tier":"fireTier","ramp":"wf","blurb":"Risk to homes from FEMA and USDA Forest Service data, placed against all U.S. homes.","title":"Wildfire Risk","legendTitle":"Wildfire Tier","note":"Wildfire risk to homes from FEMA and USDA Forest Service data, ranked within Oklahoma.","legendFoot":"Share of homes = share of Oklahoma owner-occupied homes in that tier. Tiers rank areas within Oklahoma."},{"id":"prime","label":"Prime Targets","legendTitle":"Prime Target Status","highlight":true,"blurb":"Low or Moderate on both risk layers, at least 70% owner-occupied, income at or above the state median.","byView":{"zip":{"type":"category","fullTitle":"Prime Target ZIP Codes","note":"Blue ZIP codes meet every prime target test. Gray ZIP codes are on the review list.","noData":{"field":"sevTier","lt":0},"categories":[{"label":"Prime target","color":"prime","when":{"field":"prime","eq":1}},{"label":"Review list","color":"review","when":{"field":"review","gt":0}},{"label":"Neither","color":"other"}],"legendFoot":"Share of homes = share of Oklahoma owner-occupied homes. Review list = High or Extreme on either risk layer."},"county":{"type":"share","fullTitle":"Homes in Prime Target ZIP Codes, by County","note":"Shading shows the share of each county’s owner-occupied homes that sit in prime target ZIP codes.","field":"primeOwnerHomes","of":"ownerHomes","color":"prime","base":"other","legend":[{"label":"No prime target ZIPs","mix":0,"countZero":true},{"label":"Some homes in prime ZIPs","mix":50},{"label":"Most homes in prime ZIPs","mix":100}],"legendFoot":"Switch to ZIP codes to see the individual prime target ZIPs."}}}],"overlays":[{"id":"rise","label":"Outline ZIPs whose severe weather tier rises on 2015-2025 storm data","view":"zip","when":{"field":"sevTierChange","eq":1}}],"search":{"label":"Find a ZIP or Town","placeholder":"74103 or Enid"}},"detail":{"zip":{"title":"{name} {id}","sub":"{county} County","rows":[{"label":"Severe weather","layer":"severe"},{"label":"Wildfire","layer":"fire"},{"label":"Wildfire vs. U.S. homes","text":"{fireNational:higherThan}"},{"label":"Owner-occupied homes","text":"{ownerHomes:int}"},{"label":"Owner-occupied rate","text":"{ownerRate:pct}"},{"label":"Households","text":"{households:int}"},{"label":"Median household income","text":"{income:money}"}],"chips":[{"when":{"field":"prime","eq":1},"text":"Prime target #{primeRank}","style":"prime"},{"when":{"field":"review","eq":1},"text":"Review list: severe weather","style":"review"},{"when":{"field":"review","eq":2},"text":"Review list: wildfire","style":"review"},{"when":{"field":"review","eq":3},"text":"Review list: severe weather and wildfire","style":"review"},{"when":{"field":"sevTierChange","eq":1},"text":"Severe weather tier rises on 2015-2025 data ({sevTierRecent:tier})"},{"when":{"field":"sevTierChange","eq":-1},"text":"Severe weather tier falls on 2015-2025 data ({sevTierRecent:tier})"}],"note":"note"},"county":{"title":"{name} County","sub":"Oklahoma","regionSub":true,"rows":[{"label":"Severe weather","layer":"severe"},{"label":"Wildfire","layer":"fire"},{"label":"Owner-occupied homes","text":"{ownerHomes:int}"},{"label":"Owner-occupied rate","text":"{ownerRate:pct}"},{"label":"Median household income","text":"{income:money}"},{"label":"Homes in prime ZIPs","text":"{primeOwnerHomes:int} ({primeZips} ZIPs)"},{"label":"Homes in review ZIPs","text":"{reviewOwnerHomes:int}"},{"label":"Damaging tornadoes, 2015-2025","text":"{tornadoTrend:trend}"},{"label":"Hail 1 inch+, 2015-2025","text":"{hailTrend:trend}"}]}},"regions":[{"id":"southwest","label":"Southwest Oklahoma","counties":["Beckham","Caddo","Comanche","Cotton","Custer","Greer","Harmon","Jackson","Jefferson","Kiowa","Roger Mills","Stephens","Tillman","Washita"],"stats":[{"value":"{primeZips} of {zips}","label":"Southwest Oklahoma ZIP codes that are prime targets"}]}]}</script>

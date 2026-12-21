@@ -1,0 +1,555 @@
+/* State reports (/reports/<slug>/).
+   The report markup and the map script come from the state reporting site; its
+   stylesheets are kept here scoped under .srs (and .srs-brief for the research
+   briefs) so they never touch the rest of insurepages.com. The colors, type and
+   sticker look are InsurePages: tokens first, then the overrides at the end.
+   heatmap.js colors the map from these custom properties, so the ramps below
+   are the map colors. */
+
+.srs {
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --ground: #ffffff;
+  --surface: #ffffff;
+  --surface-raised: #fff4dc;
+  --header-ground: var(--cream);
+  --border-subtle: #e6dcc6;
+  --border-mid: #d6cab0;
+  --border-strong: #1a1a1a;
+
+  --ink: #1a1a1a;
+  --ink-soft: #3a3a3a;
+  --ink-muted: #5f5a51;
+
+  --brand: #2f6fd0;
+  --brand-text: #1f5fbf;
+  --brand-tint: #eaf3ff;
+  --brand-tint-strong: #dcebff;
+  --brand-border: #1a1a1a;
+  --on-brand: #ffffff;
+  --accent-amber: var(--yellow);
+  --success-bright: var(--green);
+
+  --radius-xs: 4px;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-full: 100px;
+  --shadow-card: 6px 6px 0 #1a1a1a;
+  --shadow-brand: none;
+  --glow-brand: none;
+  --shadow-tip: 4px 4px 0 #1a1a1a;
+  --focus: #1a1a1a;
+  --grid-line: transparent;
+  --glow-fill: transparent;
+
+  /* Risk tiers, low to extreme */
+  --sev-0: #7bd389; --sev-1: #ffe066; --sev-2: #ff9f45; --sev-3: #ff5757;
+  --wf-0: #7bd389; --wf-1: #ffe066; --wf-2: #ff9f45; --wf-3: #ff5757;
+  --hail-0: #7bd389; --hail-1: #ffe066; --hail-2: #ff9f45; --hail-3: #ff5757;
+  /* Market measures, lowest to highest */
+  --own-0: #eef5ff; --own-1: #a9d0ff; --own-2: #4f97ee; --own-3: #1f4f9e;
+  --val-0: #eef5ff; --val-1: #a9d0ff; --val-2: #4f97ee; --val-3: #1f4f9e;
+  --t1: #1f4f9e; --t2: #4f97ee; --t3: #bcd8fb;
+  --bar-a: var(--brand); --bar-b: #1f4f9e; --bar-c: #bcd8fb;
+  --inc-0: #e6f0ff; --inc-1: #b5d3fb; --inc-2: #6fb3ff; --inc-3: #2f78d6; --inc-4: #174a91;
+  --dot-other: #d9d1c0; --dot-nodata: #ece5d6;
+  --renter: #2f78d6; --core900: #174a91;
+  --bar-soft: #a9d0ff;
+
+  --prime: #2f6fd0;
+  --review: #6a655c;
+  --other: #e9e1cf;
+  --nodata: #efe8d8;
+  --map-ground: #fbf3e2;
+  --zip-edge: #ffffff;
+  --county-edge: #1a1a1a;
+  --state-edge: #1a1a1a;
+  --rise: #1a1a1a;
+  --region-dim: #fff8eb;
+  --place-ink: #1a1a1a;
+  --place-halo: #ffffff;
+  --pin: #1a1a1a;
+
+  font-family: var(--font-sans);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+/* ---------- From the state reporting site, scoped ---------- */
+.srs *, .srs *::before, .srs *::after { box-sizing: border-box; margin: 0; padding: 0 }
+.srs [hidden] { display: none !important }
+.srs a { color: var(--ink-muted); text-decoration: none; transition: color .15s }
+.srs a:hover { color: var(--ink) }
+.srs :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px }
+.srs img { max-width: 100%; display: block }
+.srs .num { font-variant-numeric: tabular-nums }
+.srs .wrap { max-width: 1228px; margin: 0 auto; padding: 0 24px }
+.srs .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: var(--radius-sm); font: 600 14px/20px var(--font-sans); border: 1px solid transparent; cursor: pointer; transition: filter .15s, background .15s, color .15s; white-space: nowrap }
+.srs .btn svg { width: 16px; height: 16px; flex-shrink: 0 }
+.srs .btn-primary { background: var(--brand); color: var(--on-brand); box-shadow: var(--shadow-brand) }
+.srs .btn-primary:hover { filter: brightness(1.1); color: var(--on-brand) }
+.srs .btn-ghost { background: transparent; color: var(--ink-soft); border-color: var(--border-strong) }
+.srs .btn-ghost:hover { background: var(--brand-tint); color: var(--ink) }
+.srs .btn-lg { min-height: 48px; padding: 0 28px; font-size: 16px; line-height: 24px; border-radius: var(--radius-full) }
+.srs .btn-text { color: var(--brand-text); font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; min-height: 44px }
+.srs .btn-text svg { width: 16px; height: 16px }
+.srs .btn-text:hover { color: var(--ink) }
+.srs .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--border-subtle); background-color: var(--ground); background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 48px 48px }
+.srs .hero::before { content: ""; position: absolute; right: -12%; top: -40%; width: 1000px; height: 1000px; background: radial-gradient(closest-side, var(--glow-fill), transparent); pointer-events: none }
+.srs .hero > .wrap { position: relative; padding-top: 56px; padding-bottom: 72px }
+.srs .hero-copy { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px; align-items: flex-start }
+.srs .hero-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; margin-top: 4px }
+.srs .hero-row .hero-copy { flex-basis: 560px }
+.srs .crumbs + .hero-copy, .srs .crumbs + .hero-row { margin-top: 28px }
+.srs .stat-src { margin: 56px 0 16px; font-size: 12px; line-height: 16px; color: var(--ink-muted) }
+.srs .map-key { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 14px 4px 0; font-size: 12px; line-height: 16px; color: var(--ink-muted) }
+.srs .map-key li { display: inline-flex; align-items: center; gap: 6px }
+.srs .map-key .sw, .srs .sw { width: 12px; height: 12px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); flex-shrink: 0 }
+.srs .badge { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: var(--radius-full); background: var(--brand-tint-strong); color: var(--brand-text); font-size: 12px; line-height: 16px; font-weight: 500 }
+.srs .badge .live { width: 6px; height: 6px; border-radius: 50%; background: var(--success-bright) }
+.srs .display { font-family: var(--font-display); font-weight: 800; font-size: 56px; line-height: 1; letter-spacing: -1.4px; text-wrap: balance }
+.srs .display .accent { color: var(--brand-text) }
+.srs .display .muted, .srs .section-title .muted { color: var(--ink-muted) }
+.srs .lead { max-width: 640px; font-size: 18px; line-height: 28px; color: var(--ink-muted) }
+.srs .actions { display: flex; flex-wrap: wrap; gap: 12px }
+.srs .hero-copy .actions { padding-top: 6px }
+.srs .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; line-height: 20px }
+.srs .crumbs .sep { color: var(--border-strong) }
+.srs .crumbs [aria-current] { color: var(--ink) }
+.srs .section { padding-top: 96px; scroll-margin-top: 80px }
+.srs .section:last-child { padding-bottom: 96px }
+.srs .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 48px }
+.srs .sec-head p { max-width: 380px; color: var(--ink-muted) }
+.srs .sec-head p a { color: var(--brand-text) }
+.srs .sec-head p a:hover { color: var(--ink) }
+.srs .section-title { font-family: var(--font-display); font-weight: 800; font-size: 48px; line-height: 1.04; letter-spacing: -1.2px; text-wrap: balance }
+.srs .sub-title { font: 700 24px/32px var(--font-display) }
+.srs .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px }
+.srs .stat { padding: 24px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border-subtle) }
+.srs .stat.is-highlight { border-color: var(--brand-border); box-shadow: var(--glow-brand) }
+.srs .stat-v { font: 800 60px/1 var(--font-display); letter-spacing: -1.5px; font-variant-numeric: tabular-nums }
+.srs .stat-v .unit { color: var(--brand) }
+.srs .stat-k { margin-top: 12px; font-size: 14px; line-height: 20px; color: var(--ink-muted) }
+.srs .tags { display: flex; flex-wrap: wrap; gap: 8px }
+.srs .tag { padding: 4px 12px; border-radius: var(--radius-full); border: 1px solid var(--border-mid); color: var(--ink-muted); font-size: 12px; line-height: 16px; font-weight: 500 }
+.srs .tag.brand { background: var(--brand-tint-strong); border-color: transparent; color: var(--brand-text) }
+.srs .tag.strong { border-color: var(--border-strong); color: var(--ink-soft) }
+.srs .print-head { display: none }
+@media (max-width: 760px) {
+.srs .display { font-size: 40px; letter-spacing: -1px }
+.srs .section-title { font-size: 34px; letter-spacing: -.8px }
+.srs .lead { font-size: 17px; line-height: 26px }
+.srs .stat-v { font-size: 48px }
+.srs .section { padding-top: 72px }
+.srs .section:last-child { padding-bottom: 72px }
+.srs .sec-head { margin-bottom: 32px }
+.srs .hero > .wrap { padding-top: 40px; padding-bottom: 56px }
+.srs .stat-src { margin-top: 40px }
+}
+@media (max-width: 520px) {
+.srs .wrap { padding: 0 16px }
+.srs .display { font-size: 34px }
+}
+
+/* Map reports */
+.srs .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+.srs .key-figures { margin-top: 48px }
+.srs .report-actions { padding-bottom: 6px }
+.srs .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px }
+.srs .pills a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: var(--radius-full); background: var(--surface-raised); border: 1px solid var(--border-mid); font-size: 14px; line-height: 20px; font-weight: 500 }
+.srs .map-section { padding-top: 64px }
+.srs .controls { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; padding: 16px 20px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border-subtle); margin-bottom: 24px }
+.srs .ctl { display: grid; gap: 6px; min-width: 0 }
+.srs .ctl > span, .srs .ctl > label { font-size: 12px; line-height: 16px; color: var(--ink-muted) }
+.srs .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--ground) }
+.srs .seg button { font: 600 14px/20px var(--font-sans); color: var(--ink-muted); background: transparent; border: 0; border-radius: 6px; padding: 0 14px; min-height: 36px; cursor: pointer; transition: background .15s, color .15s }
+.srs .seg button:hover { color: var(--ink) }
+.srs .seg button[aria-pressed="true"] { background: var(--brand); color: var(--on-brand) }
+.srs .check { display: flex; gap: 10px; align-items: center; min-height: 44px; font-size: 14px; color: var(--ink-soft); cursor: pointer; max-width: 36ch; line-height: 18px; transition: opacity .15s }
+.srs .check input { width: 18px; height: 18px; accent-color: var(--brand); flex-shrink: 0 }
+.srs .check.is-off { opacity: .45 }
+.srs .search { flex: 1 1 220px }
+.srs .search-box { position: relative; display: block }
+.srs .search-box svg { position: absolute; left: 12px; top: 14px; color: var(--ink-muted); pointer-events: none }
+.srs .search input { font: 400 14px var(--font-sans); color: var(--ink); background: var(--ground); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 0 12px 0 36px; width: 100%; min-height: 44px }
+.srs .search input::placeholder { color: var(--border-strong) }
+.srs .panel { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--surface); padding: 24px }
+.srs .mapgrid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start }
+.srs .mapbox { position: relative; min-width: 0; border-radius: var(--radius-lg); box-shadow: var(--shadow-card) }
+.srs .mapbox h2 { font: 700 24px/32px var(--font-display) }
+.srs .mapbox .note { font-size: 14px; line-height: 20px; color: var(--ink-muted); margin: 6px 0 20px }
+.srs .mapframe { position: relative; overflow: hidden; border-radius: var(--radius-md); background: var(--ground); border: 1px solid var(--border-subtle); padding: 12px }
+.srs svg.map { display: block; width: 100%; height: auto; touch-action: pan-y; user-select: none; -webkit-user-select: none }
+.srs svg.map { max-height: min(78vh, 880px) }
+.srs svg.map.zoomed { touch-action: none; cursor: grab }
+.srs svg.map path { vector-effect: non-scaling-stroke }
+.srs .ground { fill: var(--map-ground) }
+.srs .units path { stroke: var(--zip-edge); stroke-width: .4; cursor: pointer; transition: fill .2s }
+.srs .units-county path { stroke: var(--ground); stroke-width: .9 }
+.srs .cty-lines path { fill: none; stroke: var(--county-edge); stroke-width: .6; opacity: .35; pointer-events: none }
+.srs .region-dim { fill: var(--region-dim); fill-opacity: .7; fill-rule: evenodd; pointer-events: none }
+.srs .overlay path { fill: none; stroke: var(--rise); stroke-width: 1.4; pointer-events: none }
+.srs .state-line { fill: none; stroke: var(--state-edge); stroke-width: 1.3; pointer-events: none }
+.srs .hl { fill: none; stroke: var(--brand-text); stroke-width: 2.2; pointer-events: none }
+.srs .pin { fill: none; stroke: var(--pin); stroke-width: 2.6; pointer-events: none }
+.srs .places { pointer-events: none }
+.srs .places circle { fill: var(--place-ink); stroke: var(--place-halo) }
+.srs .places text { font-family: var(--font-sans); font-weight: 600; fill: var(--place-ink); paint-order: stroke; stroke: var(--place-halo); stroke-linejoin: round }
+.srs .zoom { position: absolute; left: 12px; bottom: 12px; display: flex; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface-raised); overflow: hidden }
+.srs .zoom button { width: 44px; height: 40px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: var(--ink); cursor: pointer }
+.srs .zoom button + button { border-left: 1px solid var(--border-strong) }
+.srs .zoom button:hover { background: var(--brand-tint); color: var(--brand-text) }
+.srs .map-status { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-muted); font-size: 14px; background: var(--ground) }
+.srs .hint { font-size: 12px; line-height: 16px; color: var(--ink-muted); margin-top: 14px }
+.srs .hint-mouse { display: none }
+@media (hover: hover) and (pointer: fine) {
+.srs .hint-touch { display: none }
+.srs .hint-mouse { display: inline }
+}
+.srs .tip { position: absolute; pointer-events: none; background: var(--surface-raised); color: var(--ink); border: 1px solid var(--border-strong); border-radius: var(--radius-md); box-shadow: var(--shadow-tip); padding: 14px 16px; font-size: 13px; width: 280px; z-index: 5 }
+@media (hover: none) {
+.srs .tip { display: none !important }
+}
+.srs .mapside { display: grid; gap: 24px; min-width: 0 }
+.srs .mapside h3 { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-muted); margin-bottom: 10px }
+.srs .legend-card h3 { font: 700 16px/24px var(--font-display); color: var(--ink); margin-bottom: 14px }
+.srs .legend { list-style: none; display: grid; gap: 10px }
+.srs .legend li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 14px; line-height: 20px; color: var(--ink) }
+.srs .legend .sw { width: 18px; height: 18px; border-radius: var(--radius-xs) }
+.srs .legend .rng { color: var(--ink-muted) }
+.srs .legend .n { color: var(--ink-muted); font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
+.srs .legend-foot { color: var(--ink-muted); font-size: 12px; line-height: 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-subtle) }
+.srs .empty { color: var(--ink-muted); font-size: 14px; line-height: 20px }
+.srs .place { font: 700 20px/28px var(--font-display); color: var(--ink) }
+.srs .tip .place { font-size: 16px; line-height: 22px }
+.srs .place-sub { color: var(--ink-muted); font-size: 14px; line-height: 20px; margin: 0 0 12px }
+.srs .data-note { margin: 12px 0 0 }
+.srs dl.kv { display: grid; grid-template-columns: minmax(0, 1fr) auto; font-size: 14px; line-height: 20px }
+.srs dl.kv dt, .srs dl.kv dd { padding: 8px 0; border-top: 1px solid var(--border-subtle) }
+.srs dl.kv dt { color: var(--ink-muted); padding-right: 12px }
+.srs dl.kv dd { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); white-space: nowrap }
+.srs .tip dl.kv { font-size: 13px }
+.srs .tip dl.kv dt, .srs .tip dl.kv dd { padding: 5px 0 }
+.srs .tiersq { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; vertical-align: -1px }
+.srs .chip { display: inline-block; font-size: 12px; line-height: 16px; font-weight: 600; border-radius: var(--radius-full); padding: 4px 12px; margin: 12px 6px 0 0; border: 1px solid var(--border-strong); color: var(--ink-soft) }
+.srs .chip.prime { background: var(--prime); color: var(--on-brand); border-color: transparent }
+.srs .chip.review { background: var(--review); color: #fff; border-color: transparent }
+.srs .table-box { border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border-subtle); overflow-x: auto }
+.srs .dtable { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums }
+.srs .dtable th { text-align: left; padding: 14px 12px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ink-muted); border-bottom: 1px solid var(--border-mid); white-space: nowrap }
+.srs .dtable td { padding: 12px; border-top: 1px solid var(--border-subtle); white-space: nowrap }
+.srs .dtable th:first-child, .srs .dtable td:first-child { padding-left: 20px }
+.srs .dtable th:last-child, .srs .dtable td:last-child { padding-right: 20px }
+.srs .dtable tbody tr:hover { background: var(--surface-raised) }
+.srs .dtable .end { text-align: right }
+.srs .dtable .rank { font: 700 14px/20px var(--font-display); color: var(--brand-text) }
+.srs .dtable .strong { font-weight: 600 }
+.srs .dtable .soft { color: var(--ink-soft) }
+.srs .dtable .sub { display: block; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--ink-muted) }
+.srs .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 24px }
+.srs .chart { margin: 0; display: flex; flex-direction: column; gap: 20px }
+.srs .chart h3 { font: 700 18px/26px var(--font-display) }
+.srs .chart-key { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font-size: 12px; line-height: 16px; color: var(--ink-muted) }
+.srs .chart-key li { display: inline-flex; align-items: center; gap: 6px }
+.srs .bars { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; align-items: start }
+.srs .bar-group { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0 }
+.srs .bar-stack { display: flex; justify-content: center; align-items: flex-end; gap: 3px; width: 100%; height: 220px; padding-top: 20px; border-bottom: 1px solid var(--border-mid); margin-bottom: 6px }
+.srs .bar { position: relative; flex: 0 1 26px; min-width: 6px; height: var(--h); min-height: 2px; border-radius: 3px 3px 0 0; background: var(--c) }
+.srs .bar-v { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); padding-bottom: 3px; font-size: 11px; line-height: 14px; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap }
+.srs .bar-k { font: 600 13px/18px var(--font-display); text-align: center }
+.srs .bar-sub { font-size: 11px; line-height: 14px; color: var(--ink-muted); text-align: center; font-variant-numeric: tabular-nums }
+.srs .chart-foot { font-size: 12px; line-height: 16px; color: var(--ink-muted); margin-top: auto }
+.srs .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px; padding-top: 24px }
+.srs .fact { padding: 24px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px }
+.srs .fact-eb { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--brand-text) }
+.srs .fact-v { font: 800 32px/1.1 var(--font-display); letter-spacing: -.5px; font-variant-numeric: tabular-nums }
+.srs .fact p:last-child { font-size: 14px; line-height: 20px; color: var(--ink-soft) }
+.srs .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px }
+.srs .note-card { padding: 32px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 12px }
+.srs .note-rule { width: 40px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--brand), var(--accent-amber)) }
+.srs .note-card h3 { font: 700 20px/28px var(--font-display) }
+.srs .note-card p { color: var(--ink-muted) }
+.srs .methods { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 24px }
+.srs .method { padding: 24px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border-subtle) }
+.srs .method h3 { font: 700 16px/24px var(--font-display); margin-bottom: 8px }
+.srs .method p { font-size: 14px; line-height: 22px; color: var(--ink-soft) }
+.srs .method.is-highlight { border-color: var(--brand-border) }
+.srs .method.is-highlight h3 { color: var(--brand-text) }
+.srs .method.sources { background: var(--surface-raised); display: flex; flex-direction: column; gap: 12px }
+.srs .method.sources h3 { margin-bottom: 0 }
+.srs .editions { margin-top: auto; font-size: 14px; color: var(--ink-muted) !important }
+.srs .print-maps { display: none }
+@media (max-width: 1100px) {
+.srs .mapgrid { grid-template-columns: minmax(0, 1fr) }
+.srs .mapside { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start }
+}
+@media (max-width: 700px) {
+.srs .bars { gap: 3px }
+.srs .bar-v { font-size: 9.5px }
+.srs .bar-k { font-size: 11px }
+.srs .bar-sub { font-size: 9.5px }
+.srs .note-card { padding: 24px }
+.srs .mapside { grid-template-columns: minmax(0, 1fr) }
+.srs .controls { gap: 14px 16px; padding: 14px }
+.srs .check { max-width: none }
+.srs .search { flex-basis: 100% }
+.srs .panel { padding: 18px }
+.srs .mapbox { padding: 16px }
+.srs .mapframe { padding: 6px 6px 52px }
+.srs .zoom { left: 6px; bottom: 6px }
+.srs .mapbox h2 { font-size: 20px; line-height: 28px }
+.srs .seg button { padding: 0 11px; font-size: 13.5px }
+.srs .key-figures { margin-top: 36px }
+}
+@media (prefers-reduced-motion: reduce) {
+.srs .units path, .srs .seg button, .srs .check { transition: none }
+}
+
+/* Research briefs */
+.srs.srs-brief .lead a { color: var(--brand-text) }
+.srs.srs-brief .lead a:hover { color: var(--ink) }
+.srs.srs-brief .brief-section { padding-top: 88px }
+.srs.srs-brief .brief-section .sec-head p { max-width: 460px }
+.srs.srs-brief .brief-section .sec-head p b { color: var(--ink-soft); font-weight: 600 }
+.srs.srs-brief .panel a, .srs.srs-brief .legend-foot a, .srs.srs-brief .method a { color: var(--brand-text) }
+.srs.srs-brief .panel a:hover, .srs.srs-brief .legend-foot a:hover, .srs.srs-brief .method a:hover { color: var(--ink) }
+.srs.srs-brief .stack { display: grid; gap: 24px; min-width: 0; align-content: start }
+.srs.srs-brief .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 24px; align-items: start }
+.srs.srs-brief .cols.map-left { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) }
+.srs.srs-brief .panel { min-width: 0 }
+.srs.srs-brief .panel > h3, .srs.srs-brief .tb-title { font: 700 16px/24px var(--font-display); color: var(--ink); margin-bottom: 16px }
+.srs.srs-brief .panel > .legend-foot b, .srs.srs-brief .tb-foot b { color: var(--ink-soft); font-weight: 600 }
+.srs.srs-brief .fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 24px }
+.srs.srs-brief .fig-grid .stat-v { font-size: 40px; letter-spacing: -1px }
+.srs.srs-brief .stat-d { display: block; margin-top: 2px; color: var(--ink-muted); opacity: .8 }
+.srs.srs-brief .dot-card { margin: 0 }
+.srs.srs-brief .dot-frame { border-radius: var(--radius-md); background: var(--ground); border: 1px solid var(--border-subtle); padding: 12px }
+.srs.srs-brief .dotmap { display: block; width: 100%; height: auto }
+.srs.srs-brief .dm-dot-nodata { fill: var(--dot-nodata) }
+.srs.srs-brief .dm-dot-other { fill: var(--dot-other); fill-opacity: .8 }
+.srs.srs-brief .dm-inc-0 { fill: var(--inc-0) }
+.srs.srs-brief .dm-inc-1 { fill: var(--inc-1) }
+.srs.srs-brief .dm-inc-2 { fill: var(--inc-2) }
+.srs.srs-brief .dm-inc-3 { fill: var(--inc-3) }
+.srs.srs-brief .dm-inc-4 { fill: var(--inc-4) }
+.srs.srs-brief .dm-wf-0 { fill: var(--wf-0) }
+.srs.srs-brief .dm-wf-1 { fill: var(--wf-1) }
+.srs.srs-brief .dm-wf-2 { fill: var(--wf-2) }
+.srs.srs-brief .dm-wf-3 { fill: var(--wf-3) }
+.srs.srs-brief .dm-renter { fill: var(--renter) }
+.srs.srs-brief .dm-core900 { fill: var(--core900) }
+.srs.srs-brief .dotmap g[class^="dm-inc"], .srs.srs-brief .dotmap g[class^="dm-wf"], .srs.srs-brief .dm-renter, .srs.srs-brief .dm-core900 { fill-opacity: .9 }
+.srs.srs-brief .dm-places circle { fill: var(--place-ink); stroke: var(--place-halo) }
+.srs.srs-brief .dm-places text { font-family: var(--font-sans); font-weight: 600; fill: var(--place-ink); stroke: var(--place-halo); stroke-width: 3; stroke-linejoin: round; paint-order: stroke }
+.srs.srs-brief .dot-legend { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px 24px }
+.srs.srs-brief .dot-legend li { display: flex; align-items: center; gap: 8px }
+.srs.srs-brief .dot-legend .n { font-size: 12px; text-align: left }
+.srs.srs-brief .dot-legend .sw { width: 12px; height: 12px; border-radius: 50% }
+.srs.srs-brief .bars { list-style: none; display: grid; gap: 12px }
+.srs.srs-brief .bars li { display: grid; grid-template-columns: minmax(130px, 36%) minmax(0, 1fr) 4.4em; gap: 14px; align-items: center }
+.srs.srs-brief .bl { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink) }
+.srs.srs-brief .bl small { display: block; font-size: 12px; line-height: 16px; font-weight: 400; color: var(--ink-muted) }
+.srs.srs-brief .bt { height: 10px; border-radius: var(--radius-full); background: var(--surface-raised); overflow: hidden }
+.srs.srs-brief .bf { display: block; height: 100%; border-radius: var(--radius-full); background: var(--brand) }
+.srs.srs-brief .bf.light { background: var(--bar-soft) }
+.srs.srs-brief .bf.pale { background: var(--border-strong) }
+.srs.srs-brief .bv { font: 700 14px/20px var(--font-display); color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
+.srs.srs-brief .table-box { min-width: 0 }
+.srs.srs-brief .tb-title { padding: 20px 20px 0; margin-bottom: 4px }
+.srs.srs-brief .tb-scroll { overflow-x: auto }
+.srs.srs-brief .table-box .dtable { min-width: 560px }
+.srs.srs-brief .cols .table-box .dtable { min-width: 0 }
+.srs.srs-brief .cols .dtable th { white-space: normal; vertical-align: bottom }
+.srs.srs-brief .cols .dtable th, .srs.srs-brief .cols .dtable td { padding-left: 8px; padding-right: 8px }
+.srs.srs-brief .cols .dtable th:first-child, .srs.srs-brief .cols .dtable td:first-child { padding-left: 20px }
+.srs.srs-brief .cols .dtable th:last-child, .srs.srs-brief .cols .dtable td:last-child { padding-right: 20px }
+.srs.srs-brief .dtable td { vertical-align: top }
+.srs.srs-brief .dtable .sub { display: block; font-size: 12px; line-height: 16px; color: var(--ink-muted) }
+.srs.srs-brief .tier { white-space: nowrap }
+.srs.srs-brief .tb-foot { margin: 0; padding: 12px 20px 16px }
+.srs.srs-brief .facts { display: grid; font-size: 14px; line-height: 21px }
+.srs.srs-brief .facts > div { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 16px; padding: 10px 0; border-top: 1px solid var(--border-subtle) }
+.srs.srs-brief .facts > div:first-child { border-top: 0; padding-top: 0 }
+.srs.srs-brief .facts dt { color: var(--ink-muted); font-size: 13px }
+.srs.srs-brief .facts dt .tier { color: var(--ink); font-size: 14px; font-weight: 600 }
+.srs.srs-brief .facts dd { color: var(--ink-soft) }
+.srs.srs-brief .facts dd b { color: var(--ink); font-weight: 600 }
+@media (max-width: 1100px) {
+.srs.srs-brief .cols.map-left { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 760px) {
+.srs.srs-brief .brief-section { padding-top: 64px }
+.srs.srs-brief .fig-grid .stat-v { font-size: 34px }
+}
+@media (max-width: 560px) {
+.srs.srs-brief .fig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+.srs.srs-brief .fig-grid .stat { padding: 16px }
+.srs.srs-brief .fig-grid .stat-v { font-size: 26px; letter-spacing: -.5px }
+.srs.srs-brief .facts > div { grid-template-columns: minmax(0, 1fr); gap: 2px }
+.srs.srs-brief .bars li { grid-template-columns: minmax(0, 1fr) 4.4em; row-gap: 6px }
+.srs.srs-brief .bl { grid-column: 1 / -1 }
+.srs.srs-brief .dot-frame { padding: 6px }
+}
+@media print {
+.srs.srs-brief .brief-section { padding: 0; margin-bottom: 14px }
+.srs.srs-brief .stack { display: block }
+.srs.srs-brief .stack > * + * { margin-top: 8px }
+.srs.srs-brief .sec-head { break-inside: avoid; break-after: avoid }
+.srs.srs-brief .cols, .srs.srs-brief .cols.map-left { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+.srs.srs-brief .panel { padding: 10px 12px; border-radius: 8px; break-inside: avoid; box-shadow: none }
+.srs.srs-brief .panel > h3, .srs.srs-brief .tb-title { font-size: 9pt; line-height: 1.3; margin-bottom: 6px }
+.srs.srs-brief .tb-title { padding: 8px 8px 0 }
+.srs.srs-brief .table-box { break-inside: avoid }
+.srs.srs-brief .table-box .dtable { min-width: 0 }
+.srs.srs-brief .dtable th { white-space: normal }
+.srs.srs-brief .dtable .sub { font-size: 7pt; line-height: 1.2 }
+.srs.srs-brief .tb-foot { padding: 6px 8px 8px }
+.srs.srs-brief .legend-foot { font-size: 7.5pt; line-height: 1.4; margin-top: 6px; padding-top: 6px }
+.srs.srs-brief .fig-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; break-inside: avoid }
+.srs.srs-brief .fig-grid .stat-v { font-size: 14pt }
+.srs.srs-brief .dot-frame { padding: 4px; border-radius: 6px }
+.srs.srs-brief .dotmap { max-height: 4.4in; width: auto; max-width: 100%; margin: 0 auto }
+.srs.srs-brief .dot-legend { margin-top: 6px; gap: 3px 12px }
+.srs.srs-brief .dot-legend li { font-size: 7.5pt; line-height: 1.3 }
+.srs.srs-brief .dot-legend .n { font-size: 7pt }
+.srs.srs-brief .dot-legend .sw { width: 8px; height: 8px }
+.srs.srs-brief .bars { gap: 4px }
+.srs.srs-brief .bl, .srs.srs-brief .bv { font-size: 8pt; line-height: 1.3 }
+.srs.srs-brief .bl small { font-size: 7pt }
+.srs.srs-brief .bt { height: 7px }
+.srs.srs-brief .facts { font-size: 8pt; line-height: 1.35 }
+.srs.srs-brief .facts > div { padding: 4px 0; gap: 8px; grid-template-columns: 1in minmax(0, 1fr) }
+.srs.srs-brief .facts dt, .srs.srs-brief .facts dt .tier { font-size: 7.5pt }
+}
+
+/* ---------- InsurePages look ---------- */
+.srs .hero { background: var(--cream); border-bottom: 2px solid var(--ink) }
+.srs .hero::before { display: none }
+.srs .crumbs { font-weight: 600 }
+.srs .crumbs a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px }
+.srs .crumbs .sep { color: var(--ink-muted) }
+.srs .badge { background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); border-radius: 10px; padding: 6px 14px; font-size: 14px; font-weight: 700; box-shadow: 3px 3px 0 var(--ink); transform: rotate(-2deg) }
+.srs .display { font-weight: 700; letter-spacing: -.03em; line-height: 1.05 }
+.srs .display .accent { display: inline-block; margin-top: .2em; font-size: .55em; color: var(--ink); background: var(--lavender); border: 2px solid var(--ink); border-radius: 14px; padding: .1em .4em; box-shadow: 4px 4px 0 var(--ink); transform: rotate(-1deg) }
+.srs .section-title { font-weight: 700; letter-spacing: -.03em }
+.srs .lead { color: var(--ink-soft) }
+.srs .btn-ghost { background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 100px; box-shadow: 3px 3px 0 var(--ink); padding: 0 18px }
+.srs .btn-ghost:hover { background: var(--yellow); color: var(--ink) }
+.srs .pills a { background: #fff; color: var(--ink); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); font-weight: 600 }
+.srs .pills a:hover { background: var(--yellow) }
+.srs .stat, .srs .panel, .srs .controls, .srs .table-box, .srs .method, .srs .fact, .srs .note-card { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink) }
+.srs .stat.is-highlight { background: #fff1b8; box-shadow: 4px 4px 0 var(--ink) }
+.srs .stat-v { font-weight: 700; letter-spacing: -.03em }
+.srs .mapbox { box-shadow: var(--shadow-card) }
+.srs .mapframe { background: var(--map-ground); border: 2px solid var(--ink); background-image: radial-gradient(rgba(26, 26, 26, .12) 1px, transparent 1.2px); background-size: 16px 16px }
+.srs .map-status { background: var(--map-ground) }
+.srs .units-county path { stroke: #ffffff }
+.srs .cty-lines path { opacity: .25 }
+.srs .seg { border: 2px solid var(--ink); border-radius: 100px; background: #fff }
+.srs .seg button { border-radius: 100px; color: var(--ink) }
+.srs .seg button[aria-pressed="true"] { background: var(--ink); color: #fff }
+.srs .check input { accent-color: var(--ink) }
+.srs .search input { border: 2px solid var(--ink); border-radius: 100px }
+.srs .search input::placeholder { color: var(--ink-muted) }
+.srs .zoom { border: 2px solid var(--ink); border-radius: 100px; background: #fff; box-shadow: 3px 3px 0 var(--ink) }
+.srs .zoom button + button { border-left: 2px solid var(--ink) }
+.srs .zoom button:hover { background: var(--yellow); color: var(--ink) }
+.srs .tip { border: 2px solid var(--ink) }
+.srs .legend .sw, .srs .tiersq, .srs .sw { box-shadow: inset 0 0 0 1px rgba(26, 26, 26, .35) }
+.srs .dot-frame { background: var(--map-ground); border: 2px solid var(--ink) }
+.srs .dtable th { color: var(--ink); font-weight: 700 }
+.srs .dtable .rank { color: var(--ink) }
+.srs .dtable tbody tr:hover { background: #fff8eb }
+.srs .chip.prime { background: var(--prime) }
+.srs .note-rule { background: var(--red) }
+.srs .method.is-highlight { background: #fff1b8 }
+.srs .method.is-highlight h3 { color: var(--ink) }
+.srs .tag.brand { background: var(--lavender); color: var(--ink) }
+.srs .section:last-child { padding-bottom: 104px }
+
+/* ---------- Print and save as PDF ---------- */
+@media print {
+  @page { size: letter; margin: .5in }
+  body:has(.srs) { background: #fff; font-size: 10pt }
+  body:has(.srs) .site-header, body:has(.srs) footer, body:has(.srs) .skip-link, .r-cta { display: none !important }
+  .srs .stat, .srs .panel, .srs .controls, .srs .table-box, .srs .method, .srs .fact, .srs .note-card { box-shadow: none; border-width: 1px }
+  .srs .print-head img { height: 30px }
+  .srs .print-head { border-bottom-color: var(--ink) }
+  .srs * { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+  .srs a { color: inherit }
+  .srs .crumbs, .srs .report-actions, .srs .pills, .srs .hero .actions, .srs .btn-text { display: none !important }
+  .srs .wrap { max-width: none; padding: 0 }
+  .srs .hero { background: none; border: 0; overflow: visible }
+  .srs .hero::before { display: none }
+  .srs .hero > .wrap { padding: 0 }
+  .srs .hero-row { display: block; padding: 0; margin: 0 }
+  .srs .hero-copy { display: block }
+  .srs .hero .badge, .srs .hero .display { display: none }
+  .srs .lead { font-size: 10pt; line-height: 1.5; max-width: none; color: var(--ink-soft); margin-bottom: 10px }
+  .srs .print-head { display: flex; align-items: center; gap: 22px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 2px solid #001020 }
+  .srs .print-head img { height: 22px; width: auto; flex-shrink: 0 }
+  .srs .print-head > div { border-left: 1px solid var(--border-subtle); padding-left: 22px }
+  .srs .pt-eb { font-size: 7.5pt; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--brand-text) }
+  .srs .pt-title { font: 800 17pt/1.1 var(--font-display); color: var(--ink); letter-spacing: -.02em }
+  .srs .pt-meta { font-size: 8.5pt; color: var(--ink-muted); margin-top: 2px }
+  .srs .section, .srs .map-section { padding: 0; margin-bottom: 14px }
+  .srs .section:last-child { padding-bottom: 0 }
+  .srs .sec-head { margin-bottom: 8px; display: block }
+  .srs .sec-head p { max-width: none; font-size: 8.5pt }
+  .srs .section-title { font-size: 13pt; letter-spacing: 0 }
+  .srs .section-title br, .srs .section-title .muted { display: none }
+  .srs .sub-title { font-size: 12pt }
+  .srs .controls, .srs .mapgrid, .srs .hint, .srs .tip { display: none !important }
+  .srs .print-maps { display: block }
+  .srs .print-map { display: grid; grid-template-columns: minmax(0, 1fr) 2.05in; gap: .2in; align-items: start; break-inside: avoid; padding: 0 0 .12in; margin-bottom: .12in; border-bottom: 1px solid var(--border-subtle) }
+  .srs .print-map h3 { font: 700 11pt var(--font-display); color: var(--ink) }
+  .srs .print-map .note { font-size: 8pt; color: var(--ink-muted); margin: 1px 0 6px }
+  .srs .print-map svg { display: block; width: 100%; height: auto }
+  .srs .print-map svg path { vector-effect: non-scaling-stroke }
+  .srs .print-map .pm-legend { padding-top: 34px }
+  .srs .print-map h4 { font-size: 7.5pt; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--ink); margin-bottom: 6px }
+  .srs .print-map .legend { gap: 4px }
+  .srs .print-map .legend li { grid-template-columns: 9px 1fr; gap: 6px; font-size: 8pt; row-gap: 0 }
+  .srs .print-map .legend .n { grid-column: 2; text-align: left; font-size: 7pt }
+  .srs .print-map .sw { width: 9px; height: 9px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12) }
+  .srs .print-map .legend-foot { font-size: 7pt; margin-top: 6px; padding-top: 0; border: 0 }
+  .srs .print-selected { break-inside: avoid; border: 1px solid var(--border-subtle); border-radius: 8px; padding: 10px 12px; margin-bottom: .12in; max-width: 4in }
+  .srs .print-selected h3 { font-size: 8pt; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px }
+  .srs .print-selected .place { font-size: 11pt }
+  .srs .print-selected dl.kv { font-size: 8.5pt }
+  .srs .print-selected dl.kv dt, .srs .print-selected dl.kv dd { padding: 3px 0 }
+  .srs .key-figures, .srs .stat-grid { break-inside: avoid; display: grid; grid-template-columns: repeat(auto-fit, minmax(1.6in, 1fr)); gap: 8px; margin: 0 0 14px }
+  .srs .stat-src { margin: 0 0 6px; font-size: 8pt }
+  .srs .stat { padding: 10px 12px; border-radius: 8px; box-shadow: none }
+  .srs .stat-v { font-size: 16pt; letter-spacing: 0 }
+  .srs .stat-k { font-size: 8.5pt; margin-top: 5px; color: var(--ink-soft) }
+  .srs .table-box { overflow: visible; border-radius: 8px }
+  .srs .dtable { min-width: 0; font-size: 8pt; line-height: 1.3 }
+  .srs .dtable th { padding: 6px 6px; font-size: 7pt }
+  .srs .dtable td { padding: 5px 6px }
+  .srs .dtable th:first-child, .srs .dtable td:first-child { padding-left: 8px }
+  .srs .dtable th:last-child, .srs .dtable td:last-child { padding-right: 8px }
+  .srs .dtable .rank { font-size: 8pt }
+  .srs .dtable tr { break-inside: avoid }
+  .srs .methods { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
+  .srs .method { padding: 8px 10px; border-radius: 8px; break-inside: avoid }
+  .srs .method h3 { font-size: 9pt; margin-bottom: 2px }
+  .srs .method p { font-size: 7.5pt; line-height: 1.4 }
+  .srs .tag { font-size: 7pt; padding: 1px 8px }
+  .srs .editions { font-size: 7.5pt }
+  .srs .charts { grid-template-columns: 1fr 1fr; gap: 8px; break-inside: avoid }
+  .srs .chart { padding: 10px 12px; gap: 8px; box-shadow: none }
+  .srs .chart h3 { font-size: 9pt }
+  .srs .chart-key, .srs .chart-foot { font-size: 7pt }
+  .srs .bar-stack { height: 1.4in; padding-top: 12px }
+  .srs .bar-v, .srs .bar-sub { font-size: 6.5pt }
+  .srs .bar-k { font-size: 7.5pt }
+  .srs .facts, .srs .notes { grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 0; margin-bottom: 14px; break-inside: avoid }
+  .srs .fact, .srs .note-card { padding: 8px 10px; gap: 4px }
+  .srs .fact-v { font-size: 13pt }
+  .srs .fact p:last-child, .srs .note-card p { font-size: 7.5pt; line-height: 1.4; color: var(--ink-soft) }
+  .srs .note-card h3 { font-size: 9pt; line-height: 1.3 }
+  .srs svg.map { max-height: none }
+}
