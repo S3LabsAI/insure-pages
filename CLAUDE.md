@@ -22,7 +22,7 @@ Structure:
 - `src/components/` — one component per page section (`Header`, `Hero`, `TrustStrip`, `Pillars`, `Method`, `ContactCta`, `Footer`), plus `templates/`, `tools/`, `resources/` and `services/` for the secondary pages.
 - `src/layouts/Base.astro` — shared page shell; `src/styles/global.css` — design tokens (color, type, spacing).
 - `src/pages/` — the published pages: `index.astro`, `accessibility.astro`, `templates.astro`, `tools.astro`, `resources.astro`, under `services/` the splash page (`index.astro`) and one `[slug].astro` that builds the three service pages, and under `reports/` the hub (`index.astro`) and one `[slug].astro` that builds the six state reports.
-- `tests/*.test.mjs` — 81 `node:test` assertions against the built HTML. The shared `page()` helper lives in `tests/support/page.mjs`, which is imported by every test file. **Test files must never import from each other**: `node --test` globs `tests/*.mjs`, so a test file that imports another test file re-registers that file's tests, silently duplicating them. Keep shared helpers under `tests/support/` (outside the glob) and have each test file import only from there.
+- `tests/*.test.mjs` — 82 `node:test` assertions against the built HTML. The shared `page()` helper lives in `tests/support/page.mjs`, which is imported by every test file. **Test files must never import from each other**: `node --test` globs `tests/*.mjs`, so a test file that imports another test file re-registers that file's tests, silently duplicating them. Keep shared helpers under `tests/support/` (outside the glob) and have each test file import only from there.
 
 Brand mark: the master lockup lives at repo root as `ip-logo.png` (800×350 RGBA,
 transparent). Two derived assets are what the site actually serves, both trimmed
@@ -148,8 +148,9 @@ that hold:
 
 The header's Services link is marked `aria-current="page"` on `/services/`
 and `aria-current="true"` on the three pages under it (an ancestor, not the
-page). It replaced "What you get", so the nav is still six links plus the CTA
-and the 1180px fold stands.
+page). It replaced "What you get". "Market research" (to `/reports/`, marked
+the same way) was added 2026-12-23, so the nav is six links plus the CTA and
+still fits to the 1180px fold (checked at 1181px).
 
 ## State reports (`/reports/`)
 
@@ -177,10 +178,14 @@ hold:
    `.srs-brief` for the two California research briefs, whose `.facts` and
    `.bars` differ from the map pages'), then InsurePages tokens and sticker
    overrides, then the print layout. Nothing in it reaches other pages.
-4. **The custom report button goes to `REPORT_CONTACT.customReport`.** It
-   points at the intake form until a dedicated report request form exists;
-   change the one constant.
-5. **Card visuals are flat PNGs** in `public/images/reports/`, rendered from
+4. **The header's "Market research" link opens `/reports/`** (owner's ask,
+   2026-12-23). Note the paid Market research service on
+   `/services/content-research/` shares the name.
+5. **The custom report button goes to `REPORT_CONTACT.customReport`.** It
+   points at the "Free custom report request" form in the AutomateNexus CRM
+   (decided 2026-12-23), which files each request as a contact tagged
+   "Custom report request". To move it, change the one constant.
+6. **Card visuals are flat PNGs** in `public/images/reports/`, rendered from
    county-level SVGs of the same data. The live maps are on the report pages.
 
 To add a report: put its markup in `src/data/reports/<slug>.html` with the
@@ -270,7 +275,7 @@ account, and every external link opens in a new tab with `rel="noopener"`.
 The header marks the standalone page the visitor is on with
 `aria-current="page"` (lavender sticker); the hash links to home sections
 never carry it. Six links plus the CTA no longer fit beside the logo under
-about 1130px, so the nav links fold at 1180px, not the 900px the rest of the
+about 1170px, so the nav links fold at 1180px, not the 900px the rest of the
 site uses.
 
 ## Template demos (`/demos/`)
