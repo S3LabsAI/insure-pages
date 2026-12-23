@@ -178,8 +178,9 @@ hold:
    `.bars` differ from the map pages'), then InsurePages tokens and sticker
    overrides, then the print layout. Nothing in it reaches other pages.
 4. **The custom report button goes to `REPORT_CONTACT.customReport`.** It
-   points at the intake form until a dedicated report request form exists;
-   change the one constant.
+   points at the "Free custom report request" form in the AutomateNexus CRM
+   (decided 2026-12-23), which files each request as a contact tagged
+   "Custom report request". To move it, change the one constant.
 5. **Card visuals are flat PNGs** in `public/images/reports/`, rendered from
    county-level SVGs of the same data. The live maps are on the report pages.
 

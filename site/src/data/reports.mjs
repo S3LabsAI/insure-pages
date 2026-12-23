@@ -8,10 +8,11 @@
 // Everything on /reports/ (cards, counts, hero stats) derives from this list.
 
 // Where report requests and calls go. `customReport` is the free custom report
-// request: it points at the intake form until a dedicated report request form
-// exists. Change it here and every button on the reports pages follows.
+// request form in the AutomateNexus CRM ("Free custom report request"), which
+// files each request as a contact tagged "Custom report request". Change it
+// here and every button on the reports pages follows.
 export const REPORT_CONTACT = {
-  customReport: "https://share.kiwiform.com/to/ofwodo6p",
+  customReport: "https://app.automatenexuscrm.com/form/s/custom-report",
   call: "https://formrobin.com/f/344no93",
 };
 
