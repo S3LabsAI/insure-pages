@@ -19,6 +19,12 @@ test("/reports/ links every report and offers the free custom report", () => {
   assert.match(html, /id="contact"/);
 });
 
+test("the header's Market research link opens /reports/ and marks it current", () => {
+  assert.match(page("index.html"), /<a class="sticker nav-link" href="\/reports\/"[^>]*>Market research<\/a>/);
+  assert.match(page("reports/index.html"), /<a class="sticker nav-link" href="\/reports\/"[^>]*aria-current="page"[^>]*>Market research<\/a>/);
+  assert.match(page(`reports/${reports[0].slug}/index.html`), /<a class="sticker nav-link" href="\/reports\/"[^>]*aria-current="true"[^>]*>Market research<\/a>/);
+});
+
 for (const r of reports) {
   test(`${r.slug}: report content, scripts and no source branding`, () => {
     const html = page(`reports/${r.slug}/index.html`);
