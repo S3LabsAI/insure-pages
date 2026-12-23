@@ -29,7 +29,7 @@ test("templates page builds with title, description, and its sections", () => {
     "dist/templates/index.html missing - run npm run build",
   );
   const h = html();
-  assert.match(h, /<title>Insurance agency website templates \| InsurePages<\/title>/);
+  assert.match(h, /<title>Insurance agency website examples and templates \| InsurePages<\/title>/);
   assert.match(h, /<meta name="description" content="[^"]+"/);
   const sections = h.match(/<section/g) ?? [];
   assert.ok(sections.length >= 7, `expected at least 7 sections, saw ${sections.length}`);

@@ -19,6 +19,8 @@ test("services: the splash page and its three pages build, one h1 each", () => {
     assert.match(html, /<main id="main"/, `${path} lost its main landmark`);
   }
   assert.match(page(SPLASH), /<title>Services and pricing for insurance agencies \| InsurePages<\/title>/);
+  // The web title quotes the website starting price, so it moves with it.
+  assert.match(page(PAGES.web), /<title>Insurance agency website design, from \$699 \| InsurePages<\/title>/);
 });
 
 test("services splash: one card per service page, each linking through", () => {

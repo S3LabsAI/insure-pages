@@ -222,7 +222,7 @@ export const areas = [
       { service: "seo", color: "yellow" },
       { service: "content", color: "blue", short: true },
     ],
-    title: "Websites, SEO and content for insurance agencies | InsurePages",
+    title: "Insurance agency website design, from $699 | InsurePages",
     description:
       "Insurance agency websites from $699, SEO audits from $299 and monthly content from $25 a month. See what each one includes and where the price starts.",
   },
