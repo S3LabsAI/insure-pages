@@ -1,0 +1,43 @@
+---
+// One page per report in src/data/reports.mjs. The body is the report's own
+// markup from src/data/reports/<slug>.html, inside .srs so reports.css styles
+// it. Map reports load heatmap.js, which reads the <script id="report-config">
+// block in that markup and fetches its data from /reports/data/.
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import ReportsCta from "../../components/reports/ReportsCta.astro";
+import Footer from "../../components/Footer.astro";
+import { reports } from "../../data/reports.mjs";
+import "../../styles/reports.css";
+
+const bodies = import.meta.glob("../../data/reports/*.html", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+
+export function getStaticPaths() {
+  return reports.map((report) => ({ params: { slug: report.slug }, props: { report } }));
+}
+
+const { report } = Astro.props;
+const body = bodies[`../../data/reports/${report.slug}.html`];
+if (!body) throw new Error(`No report markup for ${report.slug}`);
+---
+
+<Base title={`${report.title}, ${report.edition} | InsurePages`} description={report.description}>
+  <Header />
+  <main id="main" class={report.kind === "brief" ? "srs srs-brief" : "srs"} set:html={body} />
+  <ReportsCta title={`Want a report like this for your market?`} />
+  <Footer />
+  {
+    report.kind === "map" ? (
+      <Fragment>
+        <script is:inline src="/reports/js/vendor/d3-zoom.min.js" defer />
+        <script is:inline type="module" src="/reports/js/heatmap.js" />
+      </Fragment>
+    ) : (
+      <script is:inline type="module" src="/reports/js/brief.js" />
+    )
+  }
+</Base>

@@ -1,0 +1,271 @@
+---
+// Hero for /reports/. The featured card is a still of the Oklahoma map; the
+// live, zoomable map is on the report page it links to.
+import { reports, REPORT_CONTACT } from "../../data/reports.mjs";
+
+const featured = reports.find((r) => r.slug === "oklahoma-home-risk");
+const tiers = [
+  { label: "Low", color: "#7bd389" },
+  { label: "Moderate", color: "#ffe066" },
+  { label: "High", color: "#ff9f45" },
+  { label: "Extreme", color: "#ff5757" },
+];
+---
+
+<section class="r-hero">
+  <div class="container r-hero-inner">
+    <div class="r-copy">
+    <div class="r-stickers">
+      <span class="r-sticker r-sticker-yellow"><span aria-hidden="true">✦ </span>For insurance agents</span>
+      <span class="r-sticker r-sticker-green"><span aria-hidden="true">★ </span>Public data</span>
+    </div>
+    <h1>
+      Know the risk.
+      <span class="r-mark">Pick your ZIPs.</span>
+    </h1>
+    <p class="r-lede">
+      Compare weather risk, home values and household income by ZIP code or
+      county. Find the areas that fit your agency.
+    </p>
+    <div class="r-cta">
+      <a href={REPORT_CONTACT.customReport} target="_blank" rel="noopener" class="btn btn-yellow"
+        >Get a free custom report →</a
+      >
+      <a href="#library" class="btn btn-ink">Browse reports <span aria-hidden="true">↓</span></a>
+      <a href="#how" class="r-how">How it works</a>
+    </div>
+    </div>
+
+    <figure class="r-feature">
+      <span class="r-spark r-spark-1" aria-hidden="true">✦</span>
+      <span class="r-spark r-spark-2" aria-hidden="true">✦</span>
+      <div class="r-feature-head">
+        <div>
+          <p class="r-feature-meta"><span class="r-dot" aria-hidden="true"></span>Featured map · {featured.edition}</p>
+          <p class="r-feature-state">{featured.state}</p>
+        </div>
+        <span class="r-feature-layer">Severe weather</span>
+      </div>
+      <div class="r-feature-map">
+        <img
+          src={featured.image.src}
+          alt={featured.image.alt}
+          width={featured.image.width}
+          height={featured.image.height}
+          fetchpriority="high"
+        />
+        <span class="r-feature-view">By county</span>
+      </div>
+      <figcaption>
+        <ul class="r-legend" aria-label="Severe weather tier">
+          {tiers.map((t) => (
+            <li><span class="r-sw" style={`background:${t.color}`} aria-hidden="true"></span>{t.label}</li>
+          ))}
+        </ul>
+        <a class="r-feature-link" href={`/reports/${featured.slug}/`}
+          >Open the {featured.state} report <span aria-hidden="true">→</span></a
+        >
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .r-hero {
+    padding: 64px 0 88px;
+    border-bottom: 2px solid var(--ink);
+    overflow: hidden;
+  }
+  .r-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: 56px;
+  }
+  .r-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .r-stickers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .r-sticker {
+    padding: 8px 16px;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .r-sticker-yellow { background: var(--yellow); transform: rotate(-2deg); }
+  .r-sticker-green { background: var(--green); transform: rotate(2deg); }
+  h1 {
+    font-family: "Unbounded", sans-serif;
+    font-weight: 700;
+    font-size: clamp(34px, 3.9vw, 56px);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+  .r-mark {
+    display: inline-block;
+    margin-top: 0.14em;
+    background: var(--red);
+    color: #fff;
+    padding: 0.04em 0.24em 0.1em;
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 5px 5px 0 var(--ink);
+    transform: rotate(-1.5deg);
+  }
+  .r-lede {
+    font-size: 19px;
+    font-weight: 500;
+    color: #3a3a3a;
+    max-width: 520px;
+  }
+  .r-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+  }
+  .r-how {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+  .r-how:hover { text-decoration-color: var(--red); }
+  .r-feature {
+    position: relative;
+    width: 100%;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 24px;
+    box-shadow: 8px 8px 0 var(--ink);
+    text-align: left;
+    transform: rotate(1deg);
+  }
+  .r-spark {
+    position: absolute;
+    color: var(--yellow);
+    -webkit-text-stroke: 1.5px var(--ink);
+    font-size: 40px;
+    line-height: 1;
+  }
+  .r-spark-1 { top: -26px; right: -6px; }
+  .r-spark-2 { top: 2px; right: -28px; font-size: 22px; color: var(--red); }
+  .r-feature-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 20px;
+    padding: 20px 24px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .r-feature-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .r-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--green);
+    border: 2px solid var(--ink);
+  }
+  .r-feature-state {
+    font-family: "Unbounded", sans-serif;
+    font-weight: 700;
+    font-size: 30px;
+    line-height: 1.2;
+  }
+  .r-feature-layer {
+    background: var(--lavender);
+    border: 2px solid var(--ink);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-weight: 700;
+    font-size: 15px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .r-feature-map {
+    position: relative;
+    padding: 24px 24px 60px;
+    background-color: #f3eeff;
+    background-image: radial-gradient(rgba(26, 26, 26, 0.14) 1px, transparent 1.2px);
+    background-size: 16px 16px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .r-feature-map img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .r-feature-view {
+    position: absolute;
+    left: 20px;
+    bottom: 16px;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .r-legend {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 24px;
+    padding: 16px 20px;
+    font-weight: 600;
+    font-size: 15px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .r-legend li { display: inline-flex; align-items: center; gap: 8px; }
+  .r-sw {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--ink);
+    border-radius: 5px;
+  }
+  .r-feature-link {
+    display: block;
+    padding: 18px 20px;
+    background: var(--yellow);
+    color: var(--ink);
+    border-radius: 0 0 22px 22px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 17px;
+    text-decoration: none;
+  }
+  .r-feature-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 1040px) {
+    .r-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+    .r-copy { align-items: center; text-align: center; }
+    .r-stickers, .r-cta { justify-content: center; }
+    .r-feature { max-width: 680px; justify-self: center; }
+  }
+  @media (max-width: 900px) {
+    .r-hero { padding: 48px 0 72px; }
+    .r-lede { font-size: 17px; }
+    .r-feature-state { font-size: 26px; }
+    .r-feature-map { padding: 18px 14px 60px; }
+    .r-spark-2 { right: -4px; top: -40px; }
+  }
+</style>

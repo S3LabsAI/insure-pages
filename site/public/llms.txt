@@ -26,6 +26,13 @@ Seven services in three groups. Every price is a starting price or a typical ran
 - [Templates](https://www.insurepages.com/templates/): Six complete website templates for insurance agencies. Each one opens as a working demo.
 - [Free tools](https://www.insurepages.com/tools/): Four free checks for an agency website: an SEO analyzer, a traffic checker, a robots.txt tester, and an llms.txt generator. No account needed.
 - [Resource list](https://www.insurepages.com/resources/): Over 300 tools insurance agencies run on, sorted into 43 categories: lead companies, CRMs, raters, agency management, websites, marketing, phones and more. Searchable, free to browse, and no account needed.
+- [State reports](https://www.insurepages.com/reports/): Free weather risk and market reports for insurance agents, by ZIP code and county, built from public data. Agents can ask for a free custom report for their own market.
+- [Oklahoma home risk map](https://www.insurepages.com/reports/oklahoma-home-risk/): Severe weather and wildfire risk to homes for every Oklahoma ZIP code and county, with prime target ZIP codes.
+- [Texas home value and size](https://www.insurepages.com/reports/texas-home-value-size/): Where Texas homes under $500,000 and under 2,500 square feet are, by ZIP code, with the top target ZIP codes.
+- [Maryland homeowner market](https://www.insurepages.com/reports/maryland-homeowner-market/): Owner occupancy, household income and home value by Maryland ZIP code, with prime target ZIP codes.
+- [Illinois hail exposure](https://www.insurepages.com/reports/illinois-hail-exposure/): Where roof-damaging hail and owner-occupied homes overlap in Illinois, by county and ZIP code, ranked into targeting tiers.
+- [California brush fire risk](https://www.insurepages.com/reports/california-brush-fire-risk/): Brush fire risk tiers for every populated California ZIP code, with county exposure.
+- [California demographics](https://www.insurepages.com/reports/california-demographics/): Income, homeownership, age and vehicles for every populated California ZIP code, with prime target ZIP codes.
 - [Accessibility statement](https://www.insurepages.com/accessibility/): How this site and the sites built for clients are designed and tested for accessibility, and how to report a barrier.
 
 ## Contact

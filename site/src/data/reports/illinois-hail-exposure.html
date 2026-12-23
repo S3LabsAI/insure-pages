@@ -1,0 +1,618 @@
+<div class="print-head" aria-hidden="true">
+    <img src="/images/insurepages-logo.png" width="655" height="259" alt="">
+    <div>
+<p class="pt-eb">Illinois Homeowners Market</p>
+<p class="pt-title">Illinois Hail Exposure Report</p>
+<p class="pt-meta">October 2026 edition · Data from NOAA Storm Events, NOAA SPC, NOAA MRMS radar and the U.S. Census Bureau</p>
+</div>
+  </div>
+  <section class="hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/reports/">Reports</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Hail Exposure Report</span>
+    </nav>
+    <div class="hero-row">
+      <div class="hero-copy">
+        <span class="badge">Illinois Homeowners Market</span>
+        <h1 class="display">Illinois Hail Exposure Report<br><span class="accent">October 2026 Edition</span></h1>
+        <p class="lead">Where roof-damaging hail and owner-occupied homes overlap, 2021 to 2026. All 102 counties scored, and the 484 ZIP codes in the top 15 counties ranked into three targeting tiers.</p>
+      </div>
+      <div class="actions report-actions">
+        <button type="button" class="btn btn-ghost" id="copyLink"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Copy Link</span></button>
+        <button type="button" class="btn btn-ghost" id="printReport"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print or Save PDF</span></button>
+      </div>
+    </div>
+
+    <h2 class="visually-hidden" id="kf-title">Key figures</h2>
+    <div class="stat-grid key-figures" id="key-figures" aria-labelledby="kf-title">
+      <div class="stat is-highlight"><div class="stat-v">72</div><p class="stat-k">Tier 1 ZIP codes, holding 661,081 owner-occupied single-family homes</p></div>
+      <div class="stat"><div class="stat-v">3.71<span class="unit">x</span></div><p class="stat-k">DuPage County hail index against the Illinois average, the highest of 102 counties</p></div>
+      <div class="stat"><div class="stat-v">1,757</div><p class="stat-k">Ground reports of 1-inch-plus hail since January 2021, 453 of them 1.75 inches or larger</p></div>
+      <div class="stat"><div class="stat-v">67<span class="unit">%</span></div><p class="stat-k">Of 1-inch-plus hail reports fall in March, April and May</p></div>
+    </div>
+
+    <nav class="pills" aria-label="On this page">
+      <a href="#map">Map</a><a href="#hail-by-year">Hail by Year and Month</a><a href="#top-zips">Top ZIP Codes</a><a href="#top-counties">Top Counties</a><a href="#before-targeting">Read Before Targeting</a>
+      <a href="#methods">Methods and Sources</a>
+    </nav>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="section map-section" id="map" aria-labelledby="mapTitle">
+    <div class="controls" role="group" aria-label="Map controls">
+      <div class="ctl"><span id="lbl-layer">Layer</span>
+        <div class="seg" data-control="layer" role="group" aria-labelledby="lbl-layer"><button type="button" data-v="tier" aria-pressed="true">Targeting Tier</button><button type="button" data-v="hail" aria-pressed="false">Hail Index</button></div>
+      </div>
+      <div class="ctl"><span id="lbl-view">View</span>
+        <div class="seg" data-control="view" role="group" aria-labelledby="lbl-view"><button type="button" data-v="zip" aria-pressed="true">ZIP Codes</button><button type="button" data-v="county" aria-pressed="false">Counties</button></div>
+      </div>
+      <div class="ctl search"><label for="q">Find a ZIP or Town</label>
+        <span class="search-box"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="search" placeholder="60440 or Naperville" autocomplete="off" enterkeyhint="search"></span>
+      </div>
+    </div>
+
+    <div class="mapgrid">
+      <div class="panel mapbox" id="mapbox">
+        <h2 id="mapTitle"> by ZIP Code</h2>
+        <p class="note" id="mapNote"></p>
+        <div class="mapframe">
+          <svg class="map" id="mapSvg" role="img" aria-label="Map of Illinois colored by hail exposure" viewBox="0 0 1000 525"></svg>
+          <div class="zoom" role="group" aria-label="Zoom">
+            <button type="button" data-zoom="in" aria-label="Zoom in"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+            <button type="button" data-zoom="out" aria-label="Zoom out"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
+            <button type="button" data-zoom="reset" aria-label="Show the whole state"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button>
+          </div>
+          <p class="map-status" id="mapStatus">Loading map&hellip;</p>
+        </div>
+        <p class="hint"><span class="hint-touch">Pinch or use + and &minus; to zoom. Tap an area for its details.</span><span class="hint-mouse">Use + and &minus; (or pinch on a trackpad) to zoom, and drag to pan. Click an area to keep its details.</span></p>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <aside class="mapside" aria-label="Map details">
+        <div class="panel" id="detail" aria-live="polite"><h3>Selected Area</h3><p class="empty">Hover over the map for a quick look, or tap a ZIP code or county to keep its details here.</p></div>
+        <div class="panel legend-card"><h3 id="legTitle">Targeting Tier</h3><ul class="legend" id="legend"></ul><p class="legend-foot" id="legFoot"></p></div>
+      </aside>
+    </div>
+    <div class="print-maps" id="printMaps"></div>
+  </section>
+  <section class="section" id="hail-by-year" aria-labelledby="hail-by-year-title">
+    <div class="sec-head">
+      <h2 class="section-title" id="hail-by-year-title">Hail by Year and Month<br><span class="muted">Spring Hail, Summer Swaths.</span></h2><p>2023 logged the most ground reports. 2026 already has the largest radar swath of any year, with July to October still on preliminary reports.</p>
+    </div>
+    <div class="charts">
+      <figure class="panel chart">
+        <figcaption>
+          <h3>Ground Reports by Year</h3>
+          <ul class="chart-key"><li><span class="sw" style="background:var(--bar-a)"></span>1.00 in+</li><li><span class="sw" style="background:var(--bar-b)"></span>1.75 in+</li></ul>
+        </figcaption>
+        <div class="bars" style="--n:6">
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:16.3%;--c:var(--bar-a)"><span class="bar-v">84</span></span><span class="bar" style="--h:4.1%;--c:var(--bar-b)"><span class="bar-v">21</span></span></div>
+            <span class="bar-k">2021</span><span class="bar-sub">2,732 km²</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:28.2%;--c:var(--bar-a)"><span class="bar-v">145</span></span><span class="bar" style="--h:3.9%;--c:var(--bar-b)"><span class="bar-v">20</span></span></div>
+            <span class="bar-k">2022</span><span class="bar-sub">3,272 km²</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:100%;--c:var(--bar-a)"><span class="bar-v">515</span></span><span class="bar" style="--h:28.3%;--c:var(--bar-b)"><span class="bar-v">146</span></span></div>
+            <span class="bar-k">2023</span><span class="bar-sub">4,306 km²</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:58.8%;--c:var(--bar-a)"><span class="bar-v">303</span></span><span class="bar" style="--h:13.4%;--c:var(--bar-b)"><span class="bar-v">69</span></span></div>
+            <span class="bar-k">2024</span><span class="bar-sub">3,097 km²</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:58.4%;--c:var(--bar-a)"><span class="bar-v">301</span></span><span class="bar" style="--h:16.9%;--c:var(--bar-b)"><span class="bar-v">87</span></span></div>
+            <span class="bar-k">2025</span><span class="bar-sub">1,680 km²</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:79.4%;--c:var(--bar-a)"><span class="bar-v">409</span></span><span class="bar" style="--h:21.4%;--c:var(--bar-b)"><span class="bar-v">110</span></span></div>
+            <span class="bar-k">2026</span><span class="bar-sub">5,186 km²</span>
+          </div>
+        </div><p class="chart-foot">Under each year: Illinois land under a radar hail swath of MESH 38 mm or more. 2026 runs January 1 to October 6.</p>
+      </figure>
+      <figure class="panel chart">
+        <figcaption>
+          <h3>Ground Reports by Month</h3>
+          <ul class="chart-key"><li><span class="sw" style="background:var(--bar-a)"></span>1.00 in+ reports, March to May</li><li><span class="sw" style="background:var(--bar-c)"></span>Other months</li></ul>
+        </figcaption>
+        <div class="bars" style="--n:12">
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:1%;--c:var(--bar-c)"><span class="bar-v">4</span></span></div>
+            <span class="bar-k">Jan</span><span class="bar-sub">0.2%</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:21%;--c:var(--bar-c)"><span class="bar-v">87</span></span></div>
+            <span class="bar-k">Feb</span><span class="bar-sub">1.4%</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:98.8%;--c:var(--bar-a)"><span class="bar-v">409</span></span></div>
+            <span class="bar-k">Mar</span><span class="bar-sub">11.7%</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:100%;--c:var(--bar-a)"><span class="bar-v">414</span></span></div>
+            <span class="bar-k">Apr</span><span class="bar-sub">9.4%</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:84.1%;--c:var(--bar-a)"><span class="bar-v">348</span></span></div>
+            <span class="bar-k">May</span><span class="bar-sub">16.2%</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:40.8%;--c:var(--bar-c)"><span class="bar-v">169</span></span></div>
+            <span class="bar-k">Jun</span><span class="bar-sub">25.2%</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:34.5%;--c:var(--bar-c)"><span class="bar-v">143</span></span></div>
+            <span class="bar-k">Jul</span><span class="bar-sub">19.6%</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:27.8%;--c:var(--bar-c)"><span class="bar-v">115</span></span></div>
+            <span class="bar-k">Aug</span><span class="bar-sub">9.0%</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:12.3%;--c:var(--bar-c)"><span class="bar-v">51</span></span></div>
+            <span class="bar-k">Sep</span><span class="bar-sub">7.2%</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:1.2%;--c:var(--bar-c)"><span class="bar-v">5</span></span></div>
+            <span class="bar-k">Oct</span><span class="bar-sub">0%</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:2.4%;--c:var(--bar-c)"><span class="bar-v">10</span></span></div>
+            <span class="bar-k">Nov</span><span class="bar-sub">0%</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:0.5%;--c:var(--bar-c)"><span class="bar-v">2</span></span></div>
+            <span class="bar-k">Dec</span><span class="bar-sub">0%</span>
+          </div>
+        </div><p class="chart-foot">Under each month: its share of radar swath area. March to May holds the damaging ground hail; June and July hold 45% of the swath.</p>
+      </figure>
+    </div>
+  </section>
+  <div class="facts">
+    <div class="fact"><p class="fact-eb">March 10, 2026</p><p class="fact-v">6.6 in</p><p>Illinois state-record stone near Kankakee. 4-inch stones fell in Darien, Downers Grove and Westmont.</p></div>
+    <div class="fact"><p class="fact-eb">July 27, 2026</p><p class="fact-v">1,345 km²</p><p>Largest radar swath of the six years, mostly over Cook, Will and DuPage. It covered 32% of DuPage.</p></div>
+    <div class="fact"><p class="fact-eb">April 4, 2023</p><p class="fact-v">124 reports</p><p>The busiest hail day in the record, across 22 counties, with a 4-inch stone near Bernadotte in Fulton County.</p></div>
+  </div>
+  <section class="section" id="top-zips" aria-labelledby="top-zips-title">
+    <div class="sec-head">
+      <h2 class="section-title" id="top-zips-title">Top 25 ZIP Codes<br><span class="muted">The Southwest Suburbs Lead.</span></h2>
+      <p>The top 25 of 484 ranked ZIP codes. Tier 1 is one contiguous block from Naperville and Bolingbrook east to Orland Park, Tinley Park and New Lenox. Search the map for the rest.</p>
+    </div>
+    <div class="table-box">
+      <table class="dtable">
+        <thead><tr><th scope="col">Rank</th><th scope="col">ZIP</th><th scope="col">Town</th><th scope="col">County</th><th scope="col">Hail Index</th><th scope="col" class="end">Owner-Occupied Homes</th><th scope="col" class="end">Score</th><th scope="col">Last Significant Storm</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="rank">#1</td>
+            <td class="strong">60440</td>
+            <td class="">Bolingbrook</td>
+            <td class="soft">Will</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-3)"></span>7.75 · Very high</td>
+            <td class=" end">12,512</td>
+            <td class="strong end">100.0</td>
+            <td class="soft">Jul 27, 2026 (radar)</td>
+          </tr>
+          <tr>
+            <td class="rank">#2</td>
+            <td class="strong">60462</td>
+            <td class="">Orland Park</td>
+            <td class="soft">Cook</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-3)"></span>6.57 · Very high</td>
+            <td class=" end">11,925</td>
+            <td class="strong end">79.3</td>
+            <td class="soft">Jul 27, 2026 (radar)</td>
+          </tr>
+          <tr>
+            <td class="rank">#3</td>
+            <td class="strong">60477</td>
+            <td class="">Tinley Park</td>
+            <td class="soft">Cook</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-3)"></span>7.07 · Very high</td>
+            <td class=" end">10,428</td>
+            <td class="strong end">76.1</td>
+            <td class="soft">Jul 27, 2026 (ground report and radar)</td>
+          </tr>
+          <tr>
+            <td class="rank">#4</td>
+            <td class="strong">60516</td>
+            <td class="">Downers Grove</td>
+            <td class="soft">DuPage</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-3)"></span>8.38 · Very high</td>
+            <td class=" end">8,262</td>
+            <td class="strong end">70.3</td>
+            <td class="soft">Jul 27, 2026 (radar)</td>
+          </tr>
+          <tr>
+            <td class="rank">#5</td>
+            <td class="strong">60565</td>
+            <td class="">Naperville</td>
+            <td class="soft">DuPage</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-3)"></span>5.42 · Very high</td>
+            <td class=" end">11,615</td>
+            <td class="strong end">65.0</td>
+            <td class="soft">Jul 27, 2026 (radar)</td>
+          </tr>
+          <tr>
+            <td class="rank">#6</td>
+            <td class="strong">60487</td>
+            <td class="">Tinley Park</td>
+            <td class="soft">Cook</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-3)"></span>6.90 · Very high</td>
+            <td class=" end">8,181</td>
+            <td class="strong end">57.4</td>
+            <td class="soft">Jul 27, 2026 (radar)</td>
+          </tr>
+          <tr>
+            <td class="rank">#7</td>
+            <td class="strong">60148</td>
+            <td class="">Lombard</td>
+            <td class="soft">DuPage</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-3)"></span>4.47 · Very high</td>
+            <td class=" end">12,528</td>
+            <td class="strong end">57.0</td>
+            <td class="soft">Jul 27, 2026 (radar)</td>
+          </tr>
+          <tr>
+            <td class="rank">#8</td>
+            <td class="strong">60561</td>
+            <td class="">Darien</td>
+            <td class="soft">DuPage</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-3)"></span>8.35 · Very high</td>
+            <td class=" end">6,597</td>
+            <td class="strong end">56.4</td>
+            <td class="soft">Jul 27, 2026 (radar)</td>
+          </tr>
+          <tr>
+            <td class="rank">#9</td>
+            <td class="strong">60446</td>
+            <td class="">Romeoville</td>
+            <td class="soft">Will</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-3)"></span>5.16 · Very high</td>
+            <td class=" end">10,716</td>
+            <td class="strong end">56.0</td>
+            <td class="soft">Jul 27, 2026 (radar)</td>
+          </tr>
+          <tr>
+            <td class="rank">#10</td>
+            <td class="strong">60517</td>
+            <td class="">Woodridge</td>
+            <td class="soft">DuPage</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-3)"></span>7.05 · Very high</td>
+            <td class=" end">7,569</td>
+            <td class="strong end">53.7</td>
+            <td class="soft">Jul 27, 2026 (radar)</td>
+          </tr>
+          <tr>
+            <td class="rank">#11</td>
+            <td class="strong">60451</td>
+            <td class="">New Lenox</td>
+            <td class="soft">Will</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-3)"></span>4.83 · Very high</td>
+            <td class=" end">11,405</td>
+            <td class="strong end">52.6</td>
+            <td class="soft">Jul 27, 2026 (radar)</td>
+          </tr>
+          <tr>
+            <td class="rank">#12</td>
+            <td class="strong">60467</td>
+            <td class="">Orland Park</td>
+            <td class="soft">Cook</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-3)"></span>6.32 · Very high</td>
+            <td class=" end">8,205</td>
+            <td class="strong end">52.4</td>
+            <td class="soft">Jul 27, 2026 (radar)</td>
+          </tr>
+          <tr>
+            <td class="rank">#13</td>
+            <td class="strong">60452</td>
+            <td class="">Oak Forest</td>
+            <td class="soft">Cook</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-3)"></span>7.11 · Very high</td>
+            <td class=" end">7,156</td>
+            <td class="strong end">52.4</td>
+            <td class="soft">Jul 27, 2026 (radar)</td>
+          </tr>
+          <tr>
+            <td class="rank">#14</td>
+            <td class="strong">60515</td>
+            <td class="">Downers Grove</td>
+            <td class="soft">DuPage</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-3)"></span>6.56 · Very high</td>
+            <td class=" end">7,527</td>
+            <td class="strong end">49.6</td>
+            <td class="soft">Jul 27, 2026 (ground report and radar)</td>
+          </tr>
+          <tr>
+            <td class="rank">#15</td>
+            <td class="strong">60525</td>
+            <td class="">La Grange</td>
+            <td class="soft">Cook</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-3)"></span>6.82 · Very high</td>
+            <td class=" end">7,199</td>
+            <td class="strong end">49.4</td>
+            <td class="soft">Jul 27, 2026 (radar)</td>
+          </tr>
+          <tr>
+            <td class="rank">#16</td>
+            <td class="strong">60193</td>
+            <td class="">Schaumburg</td>
+            <td class="soft">Cook</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-3)"></span>5.21 · Very high</td>
+            <td class=" end">9,185</td>
+            <td class="strong end">49.2</td>
+            <td class="soft">Jul 27, 2026 (radar)</td>
+          </tr>
+          <tr>
+            <td class="rank">#17</td>
+            <td class="strong">60540</td>
+            <td class="">Naperville</td>
+            <td class="soft">DuPage</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-3)"></span>4.33 · Very high</td>
+            <td class=" end">11,113</td>
+            <td class="strong end">48.4</td>
+            <td class="soft">Jul 27, 2026 (radar)</td>
+          </tr>
+          <tr>
+            <td class="rank">#18</td>
+            <td class="strong">60586</td>
+            <td class="">Plainfield</td>
+            <td class="soft">Will</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-2)"></span>3.55 · High</td>
+            <td class=" end">13,007</td>
+            <td class="strong end">46.4</td>
+            <td class="soft">Jul 27, 2026 (radar)</td>
+          </tr>
+          <tr>
+            <td class="rank">#19</td>
+            <td class="strong">60629</td>
+            <td class="">Chicago</td>
+            <td class="soft">Cook</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-2)"></span>2.47 · High</td>
+            <td class=" end">17,990</td>
+            <td class="strong end">46.0</td>
+            <td class="soft">Jul 27, 2026 (radar)</td>
+          </tr>
+          <tr>
+            <td class="rank">#20</td>
+            <td class="strong">60564</td>
+            <td class="">Naperville</td>
+            <td class="soft">Will</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-2)"></span>3.35 · High</td>
+            <td class=" end">13,738</td>
+            <td class="strong end">44.8</td>
+            <td class="soft">None since 2021</td>
+          </tr>
+          <tr>
+            <td class="rank">#21</td>
+            <td class="strong">60559</td>
+            <td class="">Westmont</td>
+            <td class="soft">DuPage</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-3)"></span>8.25 · Very high</td>
+            <td class=" end">5,213</td>
+            <td class="strong end">44.0</td>
+            <td class="soft">Jul 27, 2026 (radar)</td>
+          </tr>
+          <tr>
+            <td class="rank">#22</td>
+            <td class="strong">60527</td>
+            <td class="">Willowbrook</td>
+            <td class="soft">DuPage</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-3)"></span>6.34 · Very high</td>
+            <td class=" end">6,765</td>
+            <td class="strong end">43.2</td>
+            <td class="soft">Jul 27, 2026 (ground report and radar)</td>
+          </tr>
+          <tr>
+            <td class="rank">#23</td>
+            <td class="strong">60402</td>
+            <td class="">Berwyn</td>
+            <td class="soft">Cook</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-2)"></span>3.32 · High</td>
+            <td class=" end">12,486</td>
+            <td class="strong end">42.7</td>
+            <td class="soft">Jul 27, 2026 (radar)</td>
+          </tr>
+          <tr>
+            <td class="rank">#24</td>
+            <td class="strong">60181</td>
+            <td class="">Villa Park</td>
+            <td class="soft">DuPage</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-3)"></span>5.14 · Very high</td>
+            <td class=" end">7,932</td>
+            <td class="strong end">42.0</td>
+            <td class="soft">Jul 27, 2026 (radar)</td>
+          </tr>
+          <tr>
+            <td class="rank">#25</td>
+            <td class="strong">60448</td>
+            <td class="">Mokena</td>
+            <td class="soft">Will</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-3)"></span>5.38 · Very high</td>
+            <td class=" end">7,881</td>
+            <td class="strong end">41.7</td>
+            <td class="soft">Jul 27, 2026 (ground report and radar)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="section" id="top-counties" aria-labelledby="top-counties-title">
+    <div class="sec-head">
+      <h2 class="section-title" id="top-counties-title">Top 15 Counties<br><span class="muted">Volume Meets Hail.</span></h2>
+      <p>The top 15 counties hold 74% of the state's 2,897,474 owner-occupied single-family homes. Read the hail index and the score together: Peoria and Tazewell rank on homes, not hail.</p>
+    </div>
+    <div class="table-box">
+      <table class="dtable">
+        <thead><tr><th scope="col">Rank</th><th scope="col">County</th><th scope="col">Hail Index</th><th scope="col" class="end">Index Rank</th><th scope="col" class="end">Owner-Occupied Homes</th><th scope="col" class="end">Reports 1 in / 1.75 in+</th><th scope="col" class="end">Score</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="rank">#1</td>
+            <td class="strong">Cook</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-2)"></span>2.44 · High</td>
+            <td class=" end">5</td>
+            <td class=" end">863,856</td>
+            <td class=" end">119 / 13</td>
+            <td class="strong end">100.0</td>
+          </tr>
+          <tr>
+            <td class="rank">#2</td>
+            <td class="strong">DuPage</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-2)"></span>3.71 · High</td>
+            <td class=" end">1</td>
+            <td class=" end">229,961</td>
+            <td class=" end">48 / 13</td>
+            <td class="strong end">40.3</td>
+          </tr>
+          <tr>
+            <td class="rank">#3</td>
+            <td class="strong">Will</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-1)"></span>1.89 · Above average</td>
+            <td class=" end">8</td>
+            <td class=" end">194,310</td>
+            <td class=" end">52 / 8</td>
+            <td class="strong end">17.0</td>
+          </tr>
+          <tr>
+            <td class="rank">#4</td>
+            <td class="strong">Lake</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-1)"></span>1.23 · Above average</td>
+            <td class=" end">26</td>
+            <td class=" end">180,042</td>
+            <td class=" end">39 / 6</td>
+            <td class="strong end">10.5</td>
+          </tr>
+          <tr>
+            <td class="rank">#5</td>
+            <td class="strong">Madison</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-2)"></span>2.63 · High</td>
+            <td class=" end">3</td>
+            <td class=" end">79,675</td>
+            <td class=" end">66 / 15</td>
+            <td class="strong end">9.8</td>
+          </tr>
+          <tr>
+            <td class="rank">#6</td>
+            <td class="strong">Kane</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-1)"></span>1.49 · Above average</td>
+            <td class=" end">19</td>
+            <td class=" end">134,611</td>
+            <td class=" end">55 / 20</td>
+            <td class="strong end">9.3</td>
+          </tr>
+          <tr>
+            <td class="rank">#7</td>
+            <td class="strong">Winnebago</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-1)"></span>1.64 · Above average</td>
+            <td class=" end">13</td>
+            <td class=" end">72,150</td>
+            <td class=" end">35 / 6</td>
+            <td class="strong end">5.7</td>
+          </tr>
+          <tr>
+            <td class="rank">#8</td>
+            <td class="strong">St. Clair</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-1)"></span>1.51 · Above average</td>
+            <td class=" end">18</td>
+            <td class=" end">64,822</td>
+            <td class=" end">33 / 10</td>
+            <td class="strong end">4.5</td>
+          </tr>
+          <tr>
+            <td class="rank">#9</td>
+            <td class="strong">Sangamon</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-1)"></span>1.66 · Above average</td>
+            <td class=" end">11</td>
+            <td class=" end">57,576</td>
+            <td class=" end">65 / 19</td>
+            <td class="strong end">4.4</td>
+          </tr>
+          <tr>
+            <td class="rank">#10</td>
+            <td class="strong">McHenry</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-0)"></span>0.98 · Below average</td>
+            <td class=" end">42</td>
+            <td class=" end">93,976</td>
+            <td class=" end">26 / 3</td>
+            <td class="strong end">4.3</td>
+          </tr>
+          <tr>
+            <td class="rank">#11</td>
+            <td class="strong">Kankakee</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-2)"></span>2.15 · High</td>
+            <td class=" end">6</td>
+            <td class=" end">26,531</td>
+            <td class=" end">24 / 12</td>
+            <td class="strong end">2.7</td>
+          </tr>
+          <tr>
+            <td class="rank">#12</td>
+            <td class="strong">Kendall</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-1)"></span>1.52 · Above average</td>
+            <td class=" end">17</td>
+            <td class=" end">37,544</td>
+            <td class=" end">34 / 12</td>
+            <td class="strong end">2.6</td>
+          </tr>
+          <tr>
+            <td class="rank">#13</td>
+            <td class="strong">Macon</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-1)"></span>1.53 · Above average</td>
+            <td class=" end">16</td>
+            <td class=" end">29,653</td>
+            <td class=" end">39 / 10</td>
+            <td class="strong end">2.2</td>
+          </tr>
+          <tr>
+            <td class="rank">#14</td>
+            <td class="strong">Peoria</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-0)"></span>0.83 · Below average</td>
+            <td class=" end">52</td>
+            <td class=" end">49,694</td>
+            <td class=" end">32 / 5</td>
+            <td class="strong end">1.9</td>
+          </tr>
+          <tr>
+            <td class="rank">#15</td>
+            <td class="strong">Tazewell</td>
+            <td class=""><span class="tiersq" style="background:var(--hail-0)"></span>0.92 · Below average</td>
+            <td class=" end">48</td>
+            <td class=" end">41,426</td>
+            <td class=" end">30 / 5</td>
+            <td class="strong end">1.8</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="section" id="before-targeting" aria-labelledby="before-targeting-title">
+    <div class="sec-head">
+      <h2 class="section-title" id="before-targeting-title">Read Before Targeting<br><span class="muted">Three Flags.</span></h2>
+    </div>
+    <div class="notes">
+      <div class="note-card"><span class="note-rule" aria-hidden="true"></span><h3>The County Cut Is Volume-Weighted</h3><p>Peoria (14th) and Tazewell (15th) make the top 15 on housing count, with hail indexes of 0.83 and 0.92. McLean misses at 16th, yet insurer claims clustered in Bloomington in April 2026 and Chenoa in May 2025. Bloomington 61701 ranks 70th of all Illinois ZIP codes and Belvidere 61008 ranks 56th: both are worth adding if the campaign has room.</p></div>
+      <div class="note-card"><span class="note-rule" aria-hidden="true"></span><h3>July to October 2026 Is Preliminary</h3><p>NOAA Storm Events data ends in June 2026. The last three months rest on 42 preliminary Storm Prediction Center reports, and for January 2021 to June 2026 the final Storm Events count was 1.58 times the preliminary one, so recent ground counts will rise. Radar covers those months fully.</p></div>
+      <div class="note-card"><span class="note-rule" aria-hidden="true"></span><h3>No Public ZIP-Level Claims</h3><p>The latest NICB Illinois hail claim figures cover 2017 to 2019, and the Illinois Department of Insurance publishes no county or ZIP hail data. Insurer storm releases confirm the ranking where they overlap but cannot replace claims counts.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="methods" aria-labelledby="m-title">
+    <div class="sec-head">
+      <h2 class="section-title" id="m-title">Methods and Sources<br><span class="muted">Public Data Only.</span></h2>
+    </div>
+    <div class="methods">
+      <div class="method is-highlight"><h3>Hail Index</h3><p>Two measures, each divided by its Illinois average and averaged 50/50. Radar: days with NOAA MRMS maximum estimated hail size (MESH) of 29 mm or more over each area, plus double weight at 38 mm or more. Ground reports: days with a 1-inch-plus report within 5 km, triple weight at 1.75 inches or more. 2021-2022 storms count half, 2023-2024 once and 2025-2026 twice, because roofs are usually replaced within a year or two of a storm.</p></div>
+      <div class="method"><h3>Score and Tiers</h3><p>Score = hail index × owner-occupied single-family homes, times a roof age factor of 1 minus half the share built in 2010 or later. The top 15 counties by score are kept, and every ZIP code whose largest land share sits in one of them is ranked on one list. Tier 1: top 15% by score (rank 73 or better) with a hail index of at least 2.0. Tier 2: top 40% (rank 194 or better) with at least 1.0. Tier 3: the rest.</p></div>
+      <div class="method"><h3>Stability</h3><p>Re-running the ranking with every year weighted equally, 1.75-inch hail weighted 2 times and the index 70% radar keeps the same top three ZIP codes and 60 of the 72 Tier 1 ZIPs. Treat Tier 1 as a safe core and ranks inside Tier 2 as a band.</p></div>
+      <div class="method"><h3>Homes</h3><p>Owner-occupied single-family homes, detached and attached, from the U.S. Census Bureau American Community Survey 2020-2024 5-year estimates (tables B25032, B25036, B25037). ZIP codes are 2020 Census ZIP Code Tabulation Areas; PO-box ZIPs are not ranked. Renter-occupied, multi-unit and mobile homes are excluded.</p></div>
+      <div class="method"><h3>Hail Data</h3><p>NOAA Storm Events Database, January 2021 to June 2026, and Storm Prediction Center preliminary reports, July 1 to October 6, 2026: 1,757 reports of 1 inch or more. NOAA MRMS MESH daily maximums, January 2, 2021 to October 7, 2026, 2,105 days with none missing. Damage checks used insurer releases, local news and City of Chicago re-roof permits.</p></div>
+      <div class="method sources">
+        <h3>Data Sources</h3>
+        <div class="tags"><span class="tag strong">NOAA Storm Events</span><span class="tag strong">NOAA Storm Prediction Center</span><span class="tag strong">NOAA MRMS radar</span><span class="tag strong">U.S. Census Bureau</span><span class="tag strong">GeoNames</span></div>
+        <p class="editions">October 2026 edition. Built from public data only.</p>
+      </div>
+    </div>
+  </section>
+</div>
+<script type="application/json" id="report-config">{"geo":"/reports/data/il/geo-2020.json","attrs":"/reports/data/il/hail-exposure/2026-10/attrs.json","map":{"ariaLabel":"Map of Illinois colored by hail exposure","weight":"ownerHomes","weightLabel":"Illinois owner-occupied single-family homes","places":["Chicago","Rockford","Peoria","Springfield","Champaign","Kankakee","Quincy","Carbondale","Belleville"],"tierLabels":["Below average","Above average","High","Very high"],"tierRanges":["under 1.0","1.0-1.9","2.0-3.9","4.0+"],"views":[{"id":"zip","label":"ZIP Codes","unit":"ZIPs","titleSuffix":"by ZIP Code"},{"id":"county","label":"Counties","unit":"counties","titleSuffix":"by County","lines":true}],"layers":[{"id":"tier","label":"Targeting Tier","legendTitle":"Targeting Tier","highlight":true,"blurb":"Tier 1 is the top 15% of ranked ZIP codes by score with a hail index of at least 2.0. Tier 2 is the top 40% with at least 1.0.","byView":{"zip":{"type":"category","fullTitle":"Targeting Tier by ZIP Code","note":"The 484 ZIP codes in the top 15 counties, ranked on one list by score. Gray areas are outside the top 15 counties.","categories":[{"label":"Tier 1","color":"t1","when":{"field":"tier","eq":1}},{"label":"Tier 2","color":"t2","when":{"field":"tier","eq":2}},{"label":"Tier 3","color":"t3"}],"legendFoot":"Share of homes = share of owner-occupied single-family homes in the 484 ranked ZIP codes."},"county":{"type":"category","fullTitle":"Top 15 Counties by Score","note":"Score multiplies the hail index by owner-occupied single-family homes, so large metro counties lead.","categories":[{"label":"Top 15 county","color":"t1","when":{"field":"top15","eq":1}},{"label":"Other counties","color":"other"}],"legendFoot":"Share of homes = share of Illinois owner-occupied single-family homes. Switch to ZIP codes to see the tiers."}}},{"id":"hail","label":"Hail Index","type":"tier","score":"hailIndex","tier":"hailTier","ramp":"hail","blurb":"Hail intensity alone, from radar hail swaths and ground reports, 2021 to 2026. 1.0 is the Illinois average.","title":"Hail Index","legendTitle":"Hail Index (Illinois average = 1.0)","note":"Radar and ground reports weighted 50/50, recent years counted double. 3.0 means three times the average Illinois location.","legendFoot":"Share of homes = share of owner-occupied single-family homes in the areas shown. Detail rows: report and radar days count days with 1 inch+ / 1.75 inch+ hail. ZIP codes outside the top 15 counties are not scored."}],"overlays":[],"search":{"label":"Find a ZIP or Town","placeholder":"60440 or Naperville"}},"detail":{"zip":{"title":"{name} {id}","sub":"{county} County · Rank {rank} of 484","rows":[{"label":"Targeting tier","text":"Tier {tier}"},{"label":"Hail index","layer":"hail"},{"label":"Score (top ZIP = 100)","text":"{score}"},{"label":"Owner-occupied homes","text":"{ownerHomes:int}"},{"label":"Median year built","text":"{yearBuilt}"},{"label":"Report days, 1 / 1.75 in","text":"{reportDays}"},{"label":"Radar days, 1 / 1.75 in","text":"{radarDays}"},{"label":"Last significant storm","text":"{lastStorm}"}],"chips":[{"when":{"field":"tier","eq":1},"text":"Tier 1 target","style":"prime"}]},"county":{"title":"{name} County","sub":"Rank {rank} of 102 by score","rows":[{"label":"Hail index","layer":"hail"},{"label":"Hail index rank","text":"{hailRank} of 102"},{"label":"Score (top county = 100)","text":"{score}"},{"label":"Owner-occupied homes","text":"{ownerHomes:int}"},{"label":"Reports, 1 / 1.75 in","text":"{reports}"},{"label":"Largest stone","text":"{maxHail}"},{"label":"Radar days, 1 / 1.75 in","text":"{radarDays}"},{"label":"Last 1.75 in+ storm","text":"{lastStorm}"}],"chips":[{"when":{"field":"top15","eq":1},"text":"Top 15 county","style":"prime"}]}}}</script>

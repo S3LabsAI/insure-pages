@@ -1,0 +1,1343 @@
+<div class="print-head" aria-hidden="true">
+    <img src="/images/insurepages-logo.png" width="655" height="259" alt="">
+    <div>
+<p class="pt-eb">Texas Home Market</p>
+<p class="pt-title">Texas Home Value and Size Targeting Report</p>
+<p class="pt-meta">December 2026 edition · Data from the U.S. Census Bureau, county appraisal districts, Realtor.com and Zillow</p>
+</div>
+  </div>
+  <section class="hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/reports/">Reports</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Home Value and Size Targeting</span>
+    </nav>
+    <div class="hero-row">
+      <div class="hero-copy">
+        <span class="badge">Texas Home Market</span>
+        <h1 class="display">Texas Home Value and Size Targeting Report<br><span class="accent">December 2026 Edition</span></h1>
+        <p class="lead">Where the Texas homes valued under $500,000 and smaller than 2,500 square feet are, ZIP code by ZIP code. Built to pick the ZIP codes for a home campaign aimed at that part of the market, with the same list at two other pairs of thresholds.</p>
+      </div>
+      <div class="actions report-actions">
+        <button type="button" class="btn btn-ghost" id="copyLink"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Copy Link</span></button>
+        <button type="button" class="btn btn-ghost" id="printReport"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print or Save PDF</span></button>
+      </div>
+    </div>
+
+    <h2 class="visually-hidden" id="kf-title">Key figures</h2>
+    <div class="stat-grid key-figures" id="key-figures" aria-labelledby="kf-title">
+      <div class="stat is-highlight"><div class="stat-v">4,913,737</div><p class="stat-k">estimated Texas owner-occupied homes valued under $500,000 and under 2,500 square feet, 71.4% of all owner-occupied homes</p></div>
+      <div class="stat"><div class="stat-v">5,594,595</div><p class="stat-k">owner-occupied homes valued under $500,000, a Census count (81.3% of the state)</p></div>
+      <div class="stat"><div class="stat-v">14.4<span class="unit">%</span></div><p class="stat-k">of the qualifying homes sit in the top 50 ZIP codes, out of 1,288 ZIP codes ranked</p></div>
+      <div class="stat is-highlight" data-region="dfw" hidden><div class="stat-v">11 of 50</div><p class="stat-k">top target ZIP codes are in Dallas-Fort Worth, which holds 1,103,003 qualifying homes</p></div>
+      <div class="stat is-highlight" data-region="houston" hidden><div class="stat-v">12 of 50</div><p class="stat-k">top target ZIP codes are in the Houston metro, which holds 1,074,263 qualifying homes</p></div>
+      <div class="stat is-highlight" data-region="san-antonio" hidden><div class="stat-v">9 of 50</div><p class="stat-k">top target ZIP codes are in the San Antonio metro, which holds 457,174 qualifying homes</p></div>
+      <div class="stat is-highlight" data-region="austin" hidden><div class="stat-v">3 of 50</div><p class="stat-k">top target ZIP codes are in the Austin metro, which holds 300,001 qualifying homes</p></div>
+      <div class="stat is-highlight" data-region="rio-grande-valley" hidden><div class="stat-v">7 of 50</div><p class="stat-k">top target ZIP codes are in the Rio Grande Valley, which holds 264,009 qualifying homes</p></div>
+      <div class="stat is-highlight" data-region="el-paso" hidden><div class="stat-v">4 of 50</div><p class="stat-k">top target ZIP codes are in the El Paso metro, which holds 162,397 qualifying homes</p></div>
+    </div>
+
+    <nav class="pills" aria-label="On this page">
+      <a href="#map">Map</a><a href="#top-50">Top 50 ZIPs</a><a href="#use">Using It in a Campaign</a><a href="#metros">By Metro</a><a href="#counties">Top Counties</a><a href="#thresholds">Change the Thresholds</a><a href="#tested">How It Was Tested</a><a href="#before-targeting">Read Before Targeting</a>
+      <a href="#methods">Methods and Sources</a>
+    </nav>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="section map-section" id="map" aria-labelledby="mapTitle">
+    <div class="controls" role="group" aria-label="Map controls">
+      <div class="ctl"><span id="lbl-layer">Layer</span>
+        <div class="seg" data-control="layer" role="group" aria-labelledby="lbl-layer"><button type="button" data-v="qual" aria-pressed="true">Qualifying Homes</button><button type="button" data-v="share" aria-pressed="false">Share of Homes</button><button type="button" data-v="value" aria-pressed="false">Under $500K</button><button type="button" data-v="size" aria-pressed="false">Under 2,500 Sq Ft</button><button type="button" data-v="top" aria-pressed="false">Top 50</button><button type="button" data-v="owner" aria-pressed="false">Homeowners</button><button type="button" data-v="income" aria-pressed="false">Household Income</button></div>
+      </div>
+      <div class="ctl"><span id="lbl-view">View</span>
+        <div class="seg" data-control="view" role="group" aria-labelledby="lbl-view"><button type="button" data-v="zip" aria-pressed="true">ZIP Codes</button><button type="button" data-v="county" aria-pressed="false">Counties</button></div>
+      </div>
+      <div class="ctl search"><label for="q">Find a ZIP or Town</label>
+        <span class="search-box"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="search" placeholder="77449 or Katy" autocomplete="off" enterkeyhint="search"></span>
+      </div>
+    </div>
+
+    <div class="mapgrid">
+      <div class="panel mapbox" id="mapbox">
+        <h2 id="mapTitle">Homes Under $500,000 and Under 2,500 Sq Ft by ZIP Code</h2>
+        <p class="note" id="mapNote"></p>
+        <div class="mapframe">
+          <svg class="map" id="mapSvg" role="img" aria-label="Map of Texas colored by homes valued under $500,000 and under 2,500 square feet" viewBox="0 0 1000 525"></svg>
+          <div class="zoom" role="group" aria-label="Zoom">
+            <button type="button" data-zoom="in" aria-label="Zoom in"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+            <button type="button" data-zoom="out" aria-label="Zoom out"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg></button>
+            <button type="button" data-zoom="reset" aria-label="Show the whole state"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button>
+          </div>
+          <p class="map-status" id="mapStatus">Loading map&hellip;</p>
+        </div>
+        <p class="hint"><span class="hint-touch">Pinch or use + and &minus; to zoom. Tap an area for its details.</span><span class="hint-mouse">Use + and &minus; (or pinch on a trackpad) to zoom, and drag to pan. Click an area to keep its details.</span></p>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <aside class="mapside" aria-label="Map details">
+        <div class="panel" id="detail" aria-live="polite"><h3>Selected Area</h3><p class="empty">Hover over the map for a quick look, or tap a ZIP code or county to keep its details here.</p></div>
+        <div class="panel legend-card"><h3 id="legTitle">Estimated Qualifying Homes</h3><ul class="legend" id="legend"></ul><p class="legend-foot" id="legFoot"></p></div>
+      </aside>
+    </div>
+    <div class="print-maps" id="printMaps"></div>
+  </section>
+  <section class="section" id="top-50" aria-labelledby="top-50-title">
+    <div class="sec-head">
+      <h2 class="section-title" id="top-50-title">Top 50 Target ZIPs<br><span class="muted">Ranked by Qualifying Homes.</span></h2>
+      <p>The 50 ZIP codes with the most estimated homes valued under $500,000 and under 2,500 square feet, among the 1,288 ZIP codes with at least 500 owner-occupied homes. They hold 708,048 qualifying homes across 21 counties. 30 of them are at least 70% owner-occupied and 28 have a median household income at or above the state's $78,476. <a href="/reports/data/tx/home-value-size/2026-12/tx-home-value-size-zips.csv" download>Download every ranked ZIP code (CSV)</a>.</p>
+    </div>
+    <div class="table-box">
+      <table class="dtable">
+        <thead><tr><th scope="col">Rank</th><th scope="col">ZIP</th><th scope="col">Town</th><th scope="col">Metro</th><th scope="col" class="end">Qualifying Homes (Est.)</th><th scope="col" class="end">Share of Owner Homes</th><th scope="col" class="end">Under $500K (Census)</th><th scope="col" class="end">Under 2,500 Sq Ft (Modeled)</th><th scope="col" class="end">Median Home Value</th><th scope="col" class="end">Homeowners</th><th scope="col" class="end">Household Income</th><th scope="col" class="end">Median Listing Sq Ft</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="rank">#1</td>
+            <td class="strong">79936</td>
+            <td class="">El Paso<span class="sub">El Paso County</span></td>
+            <td class="soft">El Paso</td>
+            <td class="strong end">22,147</td>
+            <td class=" end">89%</td>
+            <td class=" end">24,229<span class="sub">97% of owner homes</span></td>
+            <td class=" end">91%</td>
+            <td class=" end">$179,000</td>
+            <td class=" end">71%<span class="sub">29% renters</span></td>
+            <td class=" end">$67,198</td>
+            <td class=" end">1,792</td>
+          </tr>
+          <tr>
+            <td class="rank">#2</td>
+            <td class="strong">77449</td>
+            <td class="">Katy<span class="sub">Harris County</span></td>
+            <td class="soft">Houston</td>
+            <td class="strong end">22,066</td>
+            <td class=" end">79%</td>
+            <td class=" end">27,552<span class="sub">99% of owner homes</span></td>
+            <td class=" end">80%</td>
+            <td class=" end">$255,900</td>
+            <td class=" end">68%<span class="sub">32% renters</span></td>
+            <td class=" end">$87,808</td>
+            <td class=" end">2,072</td>
+          </tr>
+          <tr>
+            <td class="rank">#3</td>
+            <td class="strong">78130</td>
+            <td class="">New Braunfels<span class="sub">Comal County</span></td>
+            <td class="soft">San Antonio</td>
+            <td class="strong end">21,770</td>
+            <td class=" end">81%</td>
+            <td class=" end">23,852<span class="sub">89% of owner homes</span></td>
+            <td class=" end">91%</td>
+            <td class=" end">$323,200</td>
+            <td class=" end">66%<span class="sub">34% renters</span></td>
+            <td class=" end">$83,064</td>
+            <td class=" end">1,880</td>
+          </tr>
+          <tr>
+            <td class="rank">#4</td>
+            <td class="strong">79938</td>
+            <td class="">El Paso<span class="sub">El Paso County</span></td>
+            <td class="soft">El Paso</td>
+            <td class="strong end">20,012</td>
+            <td class=" end">83%</td>
+            <td class=" end">23,807<span class="sub">99% of owner homes</span></td>
+            <td class=" end">84%</td>
+            <td class=" end">$214,800</td>
+            <td class=" end">81%<span class="sub">19% renters</span></td>
+            <td class=" end">$77,272</td>
+            <td class=" end">1,911</td>
+          </tr>
+          <tr>
+            <td class="rank">#5</td>
+            <td class="strong">78660</td>
+            <td class="">Pflugerville<span class="sub">Travis County</span></td>
+            <td class="soft">Austin</td>
+            <td class="strong end">19,324</td>
+            <td class=" end">64%</td>
+            <td class=" end">23,134<span class="sub">77% of owner homes</span></td>
+            <td class=" end">84%</td>
+            <td class=" end">$411,900</td>
+            <td class=" end">66%<span class="sub">34% renters</span></td>
+            <td class=" end">$113,205</td>
+            <td class=" end">2,186</td>
+          </tr>
+          <tr>
+            <td class="rank">#6</td>
+            <td class="strong">79928</td>
+            <td class="">El Paso<span class="sub">El Paso County</span></td>
+            <td class="soft">El Paso</td>
+            <td class="strong end">17,960</td>
+            <td class=" end">84%</td>
+            <td class=" end">21,075<span class="sub">98% of owner homes</span></td>
+            <td class=" end">85%</td>
+            <td class=" end">$207,900</td>
+            <td class=" end">87%<span class="sub">13% renters</span></td>
+            <td class=" end">$76,643</td>
+            <td class=" end">1,846</td>
+          </tr>
+          <tr>
+            <td class="rank">#7</td>
+            <td class="strong">77084</td>
+            <td class="">Houston<span class="sub">Harris County</span></td>
+            <td class="soft">Houston</td>
+            <td class="strong end">17,572</td>
+            <td class=" end">79%</td>
+            <td class=" end">21,758<span class="sub">98% of owner homes</span></td>
+            <td class=" end">81%</td>
+            <td class=" end">$248,300</td>
+            <td class=" end">60%<span class="sub">40% renters</span></td>
+            <td class=" end">$80,575</td>
+            <td class=" end">2,062</td>
+          </tr>
+          <tr>
+            <td class="rank">#8</td>
+            <td class="strong">78245</td>
+            <td class="">San Antonio<span class="sub">Bexar County</span></td>
+            <td class="soft">San Antonio</td>
+            <td class="strong end">17,447</td>
+            <td class=" end">80%</td>
+            <td class=" end">21,188<span class="sub">97% of owner homes</span></td>
+            <td class=" end">82%</td>
+            <td class=" end">$260,300</td>
+            <td class=" end">69%<span class="sub">31% renters</span></td>
+            <td class=" end">$90,029</td>
+            <td class=" end">2,059</td>
+          </tr>
+          <tr>
+            <td class="rank">#9</td>
+            <td class="strong">78572</td>
+            <td class="">Mission<span class="sub">Hidalgo County</span></td>
+            <td class="soft">Rio Grande Valley</td>
+            <td class="strong end">17,016</td>
+            <td class=" end">90%</td>
+            <td class=" end">18,439<span class="sub">97% of owner homes</span></td>
+            <td class=" end">92%</td>
+            <td class=" end">$147,300</td>
+            <td class=" end">71%<span class="sub">29% renters</span></td>
+            <td class=" end">$54,298</td>
+            <td class=" end">1,729</td>
+          </tr>
+          <tr>
+            <td class="rank">#10</td>
+            <td class="strong">78542</td>
+            <td class="">Edinburg<span class="sub">Hidalgo County</span></td>
+            <td class="soft">Rio Grande Valley</td>
+            <td class="strong end">16,875</td>
+            <td class=" end">93%</td>
+            <td class=" end">17,730<span class="sub">98% of owner homes</span></td>
+            <td class=" end">95%</td>
+            <td class=" end">$150,200</td>
+            <td class=" end">76%<span class="sub">24% renters</span></td>
+            <td class=" end">$55,243</td>
+            <td class=" end">1,599</td>
+          </tr>
+          <tr>
+            <td class="rank">#11</td>
+            <td class="strong">75052</td>
+            <td class="">Grand Prairie<span class="sub">Dallas County</span></td>
+            <td class="soft">Dallas-Fort Worth</td>
+            <td class="strong end">16,166</td>
+            <td class=" end">77%</td>
+            <td class=" end">19,804<span class="sub">94% of owner homes</span></td>
+            <td class=" end">82%</td>
+            <td class=" end">$307,100</td>
+            <td class=" end">65%<span class="sub">35% renters</span></td>
+            <td class=" end">$89,301</td>
+            <td class=" end">2,040</td>
+          </tr>
+          <tr>
+            <td class="rank">#12</td>
+            <td class="strong">78521</td>
+            <td class="">Brownsville<span class="sub">Cameron County</span></td>
+            <td class="soft">Rio Grande Valley</td>
+            <td class="strong end">15,893</td>
+            <td class=" end">95%</td>
+            <td class=" end">16,387<span class="sub">98% of owner homes</span></td>
+            <td class=" end">97%</td>
+            <td class=" end">$99,700</td>
+            <td class=" end">60%<span class="sub">40% renters</span></td>
+            <td class=" end">$44,509</td>
+            <td class=" end">1,372</td>
+          </tr>
+          <tr>
+            <td class="rank">#13</td>
+            <td class="strong">78640</td>
+            <td class="">Kyle<span class="sub">Hays County</span></td>
+            <td class="soft">Austin</td>
+            <td class="strong end">15,831</td>
+            <td class=" end">81%</td>
+            <td class=" end">17,632<span class="sub">91% of owner homes</span></td>
+            <td class=" end">90%</td>
+            <td class=" end">$330,400</td>
+            <td class=" end">71%<span class="sub">29% renters</span></td>
+            <td class=" end">$90,075</td>
+            <td class=" end">1,938</td>
+          </tr>
+          <tr>
+            <td class="rank">#14</td>
+            <td class="strong">76028</td>
+            <td class="">Burleson<span class="sub">Johnson County</span></td>
+            <td class="soft">Dallas-Fort Worth</td>
+            <td class="strong end">15,759</td>
+            <td class=" end">73%</td>
+            <td class=" end">18,468<span class="sub">86% of owner homes</span></td>
+            <td class=" end">85%</td>
+            <td class=" end">$327,100</td>
+            <td class=" end">77%<span class="sub">23% renters</span></td>
+            <td class=" end">$101,138</td>
+            <td class=" end">2,220</td>
+          </tr>
+          <tr>
+            <td class="rank">#15</td>
+            <td class="strong">77573</td>
+            <td class="">League City<span class="sub">Galveston County</span></td>
+            <td class="soft">Houston</td>
+            <td class="strong end">15,484</td>
+            <td class=" end">57%</td>
+            <td class=" end">22,471<span class="sub">82% of owner homes</span></td>
+            <td class=" end">69%</td>
+            <td class=" end">$367,500</td>
+            <td class=" end">76%<span class="sub">24% renters</span></td>
+            <td class=" end">$122,722</td>
+            <td class=" end">2,617</td>
+          </tr>
+          <tr>
+            <td class="rank">#16</td>
+            <td class="strong">76179</td>
+            <td class="">Fort Worth<span class="sub">Tarrant County</span></td>
+            <td class="soft">Dallas-Fort Worth</td>
+            <td class="strong end">14,944</td>
+            <td class=" end">71%</td>
+            <td class=" end">18,109<span class="sub">86% of owner homes</span></td>
+            <td class=" end">83%</td>
+            <td class=" end">$330,300</td>
+            <td class=" end">79%<span class="sub">21% renters</span></td>
+            <td class=" end">$107,428</td>
+            <td class=" end">2,200</td>
+          </tr>
+          <tr>
+            <td class="rank">#17</td>
+            <td class="strong">78254</td>
+            <td class="">San Antonio<span class="sub">Bexar County</span></td>
+            <td class="soft">San Antonio</td>
+            <td class="strong end">14,307</td>
+            <td class=" end">70%</td>
+            <td class=" end">19,112<span class="sub">94% of owner homes</span></td>
+            <td class=" end">75%</td>
+            <td class=" end">$320,800</td>
+            <td class=" end">82%<span class="sub">18% renters</span></td>
+            <td class=" end">$115,526</td>
+            <td class=" end">2,273</td>
+          </tr>
+          <tr>
+            <td class="rank">#18</td>
+            <td class="strong">75217</td>
+            <td class="">Dallas<span class="sub">Dallas County</span></td>
+            <td class="soft">Dallas-Fort Worth</td>
+            <td class="strong end">14,107</td>
+            <td class=" end">94%</td>
+            <td class=" end">14,800<span class="sub">98% of owner homes</span></td>
+            <td class=" end">95%</td>
+            <td class=" end">$189,200</td>
+            <td class=" end">63%<span class="sub">37% renters</span></td>
+            <td class=" end">$55,723</td>
+            <td class=" end">1,514</td>
+          </tr>
+          <tr>
+            <td class="rank">#19</td>
+            <td class="strong">78046</td>
+            <td class="">Laredo<span class="sub">Webb County</span></td>
+            <td class="soft">Rest of Texas</td>
+            <td class="strong end">13,977</td>
+            <td class=" end">93%</td>
+            <td class=" end">14,769<span class="sub">98% of owner homes</span></td>
+            <td class=" end">95%</td>
+            <td class=" end">$150,600</td>
+            <td class=" end">79%<span class="sub">21% renters</span></td>
+            <td class=" end">$55,826</td>
+            <td class=" end">1,523</td>
+          </tr>
+          <tr>
+            <td class="rank">#20</td>
+            <td class="strong">77373</td>
+            <td class="">Spring<span class="sub">Harris County</span></td>
+            <td class="soft">Houston</td>
+            <td class="strong end">13,824</td>
+            <td class=" end">83%</td>
+            <td class=" end">16,463<span class="sub">98% of owner homes</span></td>
+            <td class=" end">84%</td>
+            <td class=" end">$231,400</td>
+            <td class=" end">73%<span class="sub">27% renters</span></td>
+            <td class=" end">$88,617</td>
+            <td class=" end">1,906</td>
+          </tr>
+          <tr>
+            <td class="rank">#21</td>
+            <td class="strong">78045</td>
+            <td class="">Laredo<span class="sub">Webb County</span></td>
+            <td class="soft">Rest of Texas</td>
+            <td class="strong end">13,763</td>
+            <td class=" end">83%</td>
+            <td class=" end">15,669<span class="sub">94% of owner homes</span></td>
+            <td class=" end">88%</td>
+            <td class=" end">$243,900</td>
+            <td class=" end">79%<span class="sub">21% renters</span></td>
+            <td class=" end">$90,608</td>
+            <td class=" end">1,978</td>
+          </tr>
+          <tr>
+            <td class="rank">#22</td>
+            <td class="strong">78577</td>
+            <td class="">Pharr<span class="sub">Hidalgo County</span></td>
+            <td class="soft">Rio Grande Valley</td>
+            <td class="strong end">13,456</td>
+            <td class=" end">95%</td>
+            <td class=" end">13,989<span class="sub">99% of owner homes</span></td>
+            <td class=" end">96%</td>
+            <td class=" end">$122,100</td>
+            <td class=" end">59%<span class="sub">41% renters</span></td>
+            <td class=" end">$52,770</td>
+            <td class=" end">1,540</td>
+          </tr>
+          <tr>
+            <td class="rank">#23</td>
+            <td class="strong">78247</td>
+            <td class="">San Antonio<span class="sub">Bexar County</span></td>
+            <td class="soft">San Antonio</td>
+            <td class="strong end">13,385</td>
+            <td class=" end">89%</td>
+            <td class=" end">14,890<span class="sub">98% of owner homes</span></td>
+            <td class=" end">90%</td>
+            <td class=" end">$275,500</td>
+            <td class=" end">77%<span class="sub">23% renters</span></td>
+            <td class=" end">$91,013</td>
+            <td class=" end">1,851</td>
+          </tr>
+          <tr>
+            <td class="rank">#24</td>
+            <td class="strong">78109</td>
+            <td class="">Converse<span class="sub">Bexar County</span></td>
+            <td class="soft">San Antonio</td>
+            <td class="strong end">13,256</td>
+            <td class=" end">85%</td>
+            <td class=" end">15,167<span class="sub">97% of owner homes</span></td>
+            <td class=" end">87%</td>
+            <td class=" end">$252,500</td>
+            <td class=" end">75%<span class="sub">25% renters</span></td>
+            <td class=" end">$91,320</td>
+            <td class=" end">1,819</td>
+          </tr>
+          <tr>
+            <td class="rank">#25</td>
+            <td class="strong">78250</td>
+            <td class="">San Antonio<span class="sub">Bexar County</span></td>
+            <td class="soft">San Antonio</td>
+            <td class="strong end">13,104</td>
+            <td class=" end">92%</td>
+            <td class=" end">13,940<span class="sub">98% of owner homes</span></td>
+            <td class=" end">94%</td>
+            <td class=" end">$235,000</td>
+            <td class=" end">73%<span class="sub">27% renters</span></td>
+            <td class=" end">$80,659</td>
+            <td class=" end">1,566</td>
+          </tr>
+          <tr>
+            <td class="rank">#26</td>
+            <td class="strong">75126</td>
+            <td class="">Forney<span class="sub">Kaufman County</span></td>
+            <td class="soft">Dallas-Fort Worth</td>
+            <td class="strong end">12,903</td>
+            <td class=" end">64%</td>
+            <td class=" end">17,045<span class="sub">85% of owner homes</span></td>
+            <td class=" end">76%</td>
+            <td class=" end">$361,100</td>
+            <td class=" end">81%<span class="sub">19% renters</span></td>
+            <td class=" end">$103,673</td>
+            <td class=" end">2,267</td>
+          </tr>
+          <tr>
+            <td class="rank">#27</td>
+            <td class="strong">75040</td>
+            <td class="">Garland<span class="sub">Dallas County</span></td>
+            <td class="soft">Dallas-Fort Worth</td>
+            <td class="strong end">12,805</td>
+            <td class=" end">92%</td>
+            <td class=" end">13,703<span class="sub">98% of owner homes</span></td>
+            <td class=" end">93%</td>
+            <td class=" end">$266,300</td>
+            <td class=" end">67%<span class="sub">33% renters</span></td>
+            <td class=" end">$74,519</td>
+            <td class=" end">1,662</td>
+          </tr>
+          <tr>
+            <td class="rank">#28</td>
+            <td class="strong">78641</td>
+            <td class="">Leander<span class="sub">Williamson County</span></td>
+            <td class="soft">Austin</td>
+            <td class="strong end">12,751</td>
+            <td class=" end">47%</td>
+            <td class=" end">14,860<span class="sub">54% of owner homes</span></td>
+            <td class=" end">86%</td>
+            <td class=" end">$480,400</td>
+            <td class=" end">77%<span class="sub">23% renters</span></td>
+            <td class=" end">$135,024</td>
+            <td class=" end">2,558</td>
+          </tr>
+          <tr>
+            <td class="rank">#29</td>
+            <td class="strong">77429</td>
+            <td class="">Cypress<span class="sub">Harris County</span></td>
+            <td class="soft">Houston</td>
+            <td class="strong end">12,681</td>
+            <td class=" end">47%</td>
+            <td class=" end">21,495<span class="sub">80% of owner homes</span></td>
+            <td class=" end">59%</td>
+            <td class=" end">$369,000</td>
+            <td class=" end">81%<span class="sub">19% renters</span></td>
+            <td class=" end">$119,191</td>
+            <td class=" end">2,752</td>
+          </tr>
+          <tr>
+            <td class="rank">#30</td>
+            <td class="strong">77584</td>
+            <td class="">Pearland<span class="sub">Brazoria County</span></td>
+            <td class="soft">Houston</td>
+            <td class="strong end">12,667</td>
+            <td class=" end">55%</td>
+            <td class=" end">19,822<span class="sub">86% of owner homes</span></td>
+            <td class=" end">64%</td>
+            <td class=" end">$365,300</td>
+            <td class=" end">74%<span class="sub">26% renters</span></td>
+            <td class=" end">$121,872</td>
+            <td class=" end">2,574</td>
+          </tr>
+          <tr>
+            <td class="rank">#31</td>
+            <td class="strong">79924</td>
+            <td class="">El Paso<span class="sub">El Paso County</span></td>
+            <td class="soft">El Paso</td>
+            <td class="strong end">12,637</td>
+            <td class=" end">94%</td>
+            <td class=" end">13,278<span class="sub">99% of owner homes</span></td>
+            <td class=" end">95%</td>
+            <td class=" end">$148,500</td>
+            <td class=" end">61%<span class="sub">39% renters</span></td>
+            <td class=" end">$56,976</td>
+            <td class=" end">1,466</td>
+          </tr>
+          <tr>
+            <td class="rank">#32</td>
+            <td class="strong">77433</td>
+            <td class="">Cypress<span class="sub">Harris County</span></td>
+            <td class="soft">Houston</td>
+            <td class="strong end">12,587</td>
+            <td class=" end">44%</td>
+            <td class=" end">19,504<span class="sub">68% of owner homes</span></td>
+            <td class=" end">65%</td>
+            <td class=" end">$409,400</td>
+            <td class=" end">81%<span class="sub">19% renters</span></td>
+            <td class=" end">$143,934</td>
+            <td class=" end">2,657</td>
+          </tr>
+          <tr>
+            <td class="rank">#33</td>
+            <td class="strong">78574</td>
+            <td class="">Mission<span class="sub">Hidalgo County</span></td>
+            <td class="soft">Rio Grande Valley</td>
+            <td class="strong end">12,493</td>
+            <td class=" end">91%</td>
+            <td class=" end">13,306<span class="sub">97% of owner homes</span></td>
+            <td class=" end">94%</td>
+            <td class=" end">$129,900</td>
+            <td class=" end">80%<span class="sub">20% renters</span></td>
+            <td class=" end">$52,393</td>
+            <td class=" end">1,769</td>
+          </tr>
+          <tr>
+            <td class="rank">#34</td>
+            <td class="strong">77845</td>
+            <td class="">College Station<span class="sub">Brazos County</span></td>
+            <td class="soft">Rest of Texas</td>
+            <td class="strong end">12,467</td>
+            <td class=" end">67%</td>
+            <td class=" end">14,437<span class="sub">77% of owner homes</span></td>
+            <td class=" end">86%</td>
+            <td class=" end">$365,100</td>
+            <td class=" end">63%<span class="sub">37% renters</span></td>
+            <td class=" end">$88,851</td>
+            <td class=" end">2,012</td>
+          </tr>
+          <tr>
+            <td class="rank">#35</td>
+            <td class="strong">75149</td>
+            <td class="">Mesquite<span class="sub">Dallas County</span></td>
+            <td class="soft">Dallas-Fort Worth</td>
+            <td class="strong end">12,349</td>
+            <td class=" end">93%</td>
+            <td class=" end">12,947<span class="sub">98% of owner homes</span></td>
+            <td class=" end">95%</td>
+            <td class=" end">$227,200</td>
+            <td class=" end">67%<span class="sub">33% renters</span></td>
+            <td class=" end">$70,774</td>
+            <td class=" end">1,453</td>
+          </tr>
+          <tr>
+            <td class="rank">#36</td>
+            <td class="strong">78155</td>
+            <td class="">Seguin<span class="sub">Guadalupe County</span></td>
+            <td class="soft">San Antonio</td>
+            <td class="strong end">12,331</td>
+            <td class=" end">81%</td>
+            <td class=" end">13,123<span class="sub">86% of owner homes</span></td>
+            <td class=" end">94%</td>
+            <td class=" end">$266,700</td>
+            <td class=" end">73%<span class="sub">27% renters</span></td>
+            <td class=" end">$71,039</td>
+            <td class=" end">1,899</td>
+          </tr>
+          <tr>
+            <td class="rank">#37</td>
+            <td class="strong">77521</td>
+            <td class="">Baytown<span class="sub">Harris County</span></td>
+            <td class="soft">Houston</td>
+            <td class="strong end">12,071</td>
+            <td class=" end">85%</td>
+            <td class=" end">13,786<span class="sub">97% of owner homes</span></td>
+            <td class=" end">88%</td>
+            <td class=" end">$231,400</td>
+            <td class=" end">58%<span class="sub">42% renters</span></td>
+            <td class=" end">$73,629</td>
+            <td class=" end">1,928</td>
+          </tr>
+          <tr>
+            <td class="rank">#38</td>
+            <td class="strong">75043</td>
+            <td class="">Garland<span class="sub">Dallas County</span></td>
+            <td class="soft">Dallas-Fort Worth</td>
+            <td class="strong end">11,815</td>
+            <td class=" end">85%</td>
+            <td class=" end">13,249<span class="sub">95% of owner homes</span></td>
+            <td class=" end">89%</td>
+            <td class=" end">$269,400</td>
+            <td class=" end">62%<span class="sub">38% renters</span></td>
+            <td class=" end">$76,778</td>
+            <td class=" end">1,861</td>
+          </tr>
+          <tr>
+            <td class="rank">#39</td>
+            <td class="strong">77469</td>
+            <td class="">Richmond<span class="sub">Fort Bend County</span></td>
+            <td class="soft">Houston</td>
+            <td class="strong end">11,799</td>
+            <td class=" end">62%</td>
+            <td class=" end">16,502<span class="sub">87% of owner homes</span></td>
+            <td class=" end">72%</td>
+            <td class=" end">$327,200</td>
+            <td class=" end">79%<span class="sub">21% renters</span></td>
+            <td class=" end">$102,125</td>
+            <td class=" end">2,438</td>
+          </tr>
+          <tr>
+            <td class="rank">#40</td>
+            <td class="strong">77346</td>
+            <td class="">Humble<span class="sub">Harris County</span></td>
+            <td class="soft">Houston</td>
+            <td class="strong end">11,793</td>
+            <td class=" end">53%</td>
+            <td class=" end">19,443<span class="sub">88% of owner homes</span></td>
+            <td class=" end">61%</td>
+            <td class=" end">$317,800</td>
+            <td class=" end">82%<span class="sub">18% renters</span></td>
+            <td class=" end">$122,241</td>
+            <td class=" end">2,531</td>
+          </tr>
+          <tr>
+            <td class="rank">#41</td>
+            <td class="strong">78852</td>
+            <td class="">Eagle Pass<span class="sub">Maverick County</span></td>
+            <td class="soft">Rest of Texas</td>
+            <td class="strong end">11,793</td>
+            <td class=" end">94%</td>
+            <td class=" end">12,360<span class="sub">99% of owner homes</span></td>
+            <td class=" end">95%</td>
+            <td class=" end">$157,900</td>
+            <td class=" end">70%<span class="sub">30% renters</span></td>
+            <td class=" end">$49,954</td>
+            <td class=" end">1,538</td>
+          </tr>
+          <tr>
+            <td class="rank">#42</td>
+            <td class="strong">78520</td>
+            <td class="">Brownsville<span class="sub">Cameron County</span></td>
+            <td class="soft">Rio Grande Valley</td>
+            <td class="strong end">11,704</td>
+            <td class=" end">93%</td>
+            <td class=" end">12,370<span class="sub">99% of owner homes</span></td>
+            <td class=" end">95%</td>
+            <td class=" end">$146,000</td>
+            <td class=" end">60%<span class="sub">40% renters</span></td>
+            <td class=" end">$50,116</td>
+            <td class=" end">1,708</td>
+          </tr>
+          <tr>
+            <td class="rank">#43</td>
+            <td class="strong">77083</td>
+            <td class="">Houston<span class="sub">Harris County</span></td>
+            <td class="soft">Houston</td>
+            <td class="strong end">11,473</td>
+            <td class=" end">80%</td>
+            <td class=" end">13,938<span class="sub">97% of owner homes</span></td>
+            <td class=" end">82%</td>
+            <td class=" end">$239,300</td>
+            <td class=" end">64%<span class="sub">36% renters</span></td>
+            <td class=" end">$64,418</td>
+            <td class=" end">2,057</td>
+          </tr>
+          <tr>
+            <td class="rank">#44</td>
+            <td class="strong">78223</td>
+            <td class="">San Antonio<span class="sub">Bexar County</span></td>
+            <td class="soft">San Antonio</td>
+            <td class="strong end">11,171</td>
+            <td class=" end">94%</td>
+            <td class=" end">11,627<span class="sub">98% of owner homes</span></td>
+            <td class=" end">96%</td>
+            <td class=" end">$172,600</td>
+            <td class=" end">58%<span class="sub">42% renters</span></td>
+            <td class=" end">$52,088</td>
+            <td class=" end">1,471</td>
+          </tr>
+          <tr>
+            <td class="rank">#45</td>
+            <td class="strong">76137</td>
+            <td class="">Fort Worth<span class="sub">Tarrant County</span></td>
+            <td class="soft">Dallas-Fort Worth</td>
+            <td class="strong end">11,121</td>
+            <td class=" end">83%</td>
+            <td class=" end">12,768<span class="sub">95% of owner homes</span></td>
+            <td class=" end">87%</td>
+            <td class=" end">$310,900</td>
+            <td class=" end">59%<span class="sub">41% renters</span></td>
+            <td class=" end">$90,718</td>
+            <td class=" end">1,903</td>
+          </tr>
+          <tr>
+            <td class="rank">#46</td>
+            <td class="strong">76227</td>
+            <td class="">Aubrey<span class="sub">Denton County</span></td>
+            <td class="soft">Dallas-Fort Worth</td>
+            <td class="strong end">11,098</td>
+            <td class=" end">64%</td>
+            <td class=" end">13,477<span class="sub">78% of owner homes</span></td>
+            <td class=" end">82%</td>
+            <td class=" end">$400,800</td>
+            <td class=" end">77%<span class="sub">23% renters</span></td>
+            <td class=" end">$111,402</td>
+            <td class=" end">2,239</td>
+          </tr>
+          <tr>
+            <td class="rank">#47</td>
+            <td class="strong">78253</td>
+            <td class="">San Antonio<span class="sub">Bexar County</span></td>
+            <td class="soft">San Antonio</td>
+            <td class="strong end">11,088</td>
+            <td class=" end">62%</td>
+            <td class=" end">15,147<span class="sub">84% of owner homes</span></td>
+            <td class=" end">73%</td>
+            <td class=" end">$360,000</td>
+            <td class=" end">77%<span class="sub">23% renters</span></td>
+            <td class=" end">$106,373</td>
+            <td class=" end">2,223</td>
+          </tr>
+          <tr>
+            <td class="rank">#48</td>
+            <td class="strong">77539</td>
+            <td class="">Dickinson<span class="sub">Galveston County</span></td>
+            <td class="soft">Houston</td>
+            <td class="strong end">11,053</td>
+            <td class=" end">82%</td>
+            <td class=" end">12,284<span class="sub">91% of owner homes</span></td>
+            <td class=" end">90%</td>
+            <td class=" end">$264,800</td>
+            <td class=" end">76%<span class="sub">24% renters</span></td>
+            <td class=" end">$89,111</td>
+            <td class=" end">1,874</td>
+          </tr>
+          <tr>
+            <td class="rank">#49</td>
+            <td class="strong">75211</td>
+            <td class="">Dallas<span class="sub">Dallas County</span></td>
+            <td class="soft">Dallas-Fort Worth</td>
+            <td class="strong end">11,041</td>
+            <td class=" end">93%</td>
+            <td class=" end">11,338<span class="sub">95% of owner homes</span></td>
+            <td class=" end">97%</td>
+            <td class=" end">$219,300</td>
+            <td class=" end">53%<span class="sub">47% renters</span></td>
+            <td class=" end">$56,807</td>
+            <td class=" end">1,403</td>
+          </tr>
+          <tr>
+            <td class="rank">#50</td>
+            <td class="strong">78586</td>
+            <td class="">San Benito<span class="sub">Cameron County</span></td>
+            <td class="soft">Rio Grande Valley</td>
+            <td class="strong end">10,912</td>
+            <td class=" end">94%</td>
+            <td class=" end">11,355<span class="sub">98% of owner homes</span></td>
+            <td class=" end">96%</td>
+            <td class=" end">$87,200</td>
+            <td class=" end">74%<span class="sub">26% renters</span></td>
+            <td class=" end">$45,575</td>
+            <td class=" end">1,540</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="section" id="use" aria-labelledby="use-title">
+    <div class="sec-head">
+      <h2 class="section-title" id="use-title">Using It in a Campaign<br><span class="muted">Three Steps.</span></h2>
+    </div>
+    <div class="notes">
+      <div class="note-card"><span class="note-rule" aria-hidden="true"></span><h3>Load the ZIP Codes</h3><p>Download the ranked list, keep the top 50 or your own cut, and paste the ZIP column into the campaign&#39;s geo targeting. Each row carries the town, county and metro, so the list can be cut to an agency&#39;s licensed or preferred area first.</p></div>
+      <div class="note-card"><span class="note-rule" aria-hidden="true"></span><h3>Rank by Count, Then Check the Share</h3><p>The list is ranked by how many qualifying homes a ZIP code holds, which is where the volume is. The share column says how much of a ZIP code&#39;s traffic fits: a ZIP code at 90% wastes little, one at 45% will also send larger and pricier homes.</p></div>
+      <div class="note-card"><span class="note-rule" aria-hidden="true"></span><h3>Match the Preset to the Appetite</h3><p>If the target is tighter or looser than $500,000 and 2,500 square feet, sort the list by the preset that fits. The ranks move: the map and the top 50 on this page are for the headline thresholds only.</p></div>
+    </div>
+  </section>
+  <section class="section" id="metros" aria-labelledby="metros-title">
+    <div class="sec-head">
+      <h2 class="section-title" id="metros-title">Qualifying Homes by Metro<br><span class="muted">Where the Volume Is.</span></h2><p>Estimated qualifying homes and their share of owner-occupied homes in the six largest Texas metro areas and the rest of the state. Open a metro on the map with ?region=, for example <a href="?region=houston#map">Houston</a>.</p>
+    </div>
+    <div class="charts">
+      <figure class="panel chart">
+        <figcaption>
+          <h3>Qualifying Homes</h3>
+          <ul class="chart-key"><li><span class="sw" style="background:var(--bar-a)"></span>Estimated homes under $500,000 and under 2,500 sq ft</li></ul>
+        </figcaption>
+        <div class="bars" style="--n:7">
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:71%;--c:var(--bar-a)"><span class="bar-v">1,103,003</span></span></div>
+            <span class="bar-k">Dallas-Fort Worth</span><span class="bar-sub">11 of the top 50</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:69.2%;--c:var(--bar-a)"><span class="bar-v">1,074,263</span></span></div>
+            <span class="bar-k">Houston</span><span class="bar-sub">12 of the top 50</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:29.4%;--c:var(--bar-a)"><span class="bar-v">457,174</span></span></div>
+            <span class="bar-k">San Antonio</span><span class="bar-sub">9 of the top 50</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:19.3%;--c:var(--bar-a)"><span class="bar-v">300,001</span></span></div>
+            <span class="bar-k">Austin</span><span class="bar-sub">3 of the top 50</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:17%;--c:var(--bar-a)"><span class="bar-v">264,009</span></span></div>
+            <span class="bar-k">Rio Grande Valley</span><span class="bar-sub">7 of the top 50</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:10.5%;--c:var(--bar-a)"><span class="bar-v">162,397</span></span></div>
+            <span class="bar-k">El Paso</span><span class="bar-sub">4 of the top 50</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:100%;--c:var(--bar-a)"><span class="bar-v">1,552,805</span></span></div>
+            <span class="bar-k">Rest of state</span><span class="bar-sub">4 of the top 50</span>
+          </div>
+        </div><p class="chart-foot">Under each metro: how many of the top 50 ZIP codes it holds. Statewide: <b>4,913,737</b>.</p>
+      </figure>
+      <figure class="panel chart">
+        <figcaption>
+          <h3>Share of Owner Homes That Qualify</h3>
+          <ul class="chart-key"><li><span class="sw" style="background:var(--bar-a)"></span>Qualifying homes / owner-occupied homes</li></ul>
+        </figcaption>
+        <div class="bars" style="--n:7">
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:69.8%;--c:var(--bar-a)"><span class="bar-v">63.5%</span></span></div>
+            <span class="bar-k">Dallas-Fort Worth</span><span class="bar-sub">1,736,354 owner homes</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:72.4%;--c:var(--bar-a)"><span class="bar-v">65.9%</span></span></div>
+            <span class="bar-k">Houston</span><span class="bar-sub">1,630,503 owner homes</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:82.1%;--c:var(--bar-a)"><span class="bar-v">74.7%</span></span></div>
+            <span class="bar-k">San Antonio</span><span class="bar-sub">612,024 owner homes</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:56.8%;--c:var(--bar-a)"><span class="bar-v">51.7%</span></span></div>
+            <span class="bar-k">Austin</span><span class="bar-sub">579,994 owner homes</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:100%;--c:var(--bar-a)"><span class="bar-v">91.0%</span></span></div>
+            <span class="bar-k">Rio Grande Valley</span><span class="bar-sub">290,123 owner homes</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:92.4%;--c:var(--bar-a)"><span class="bar-v">84.1%</span></span></div>
+            <span class="bar-k">El Paso</span><span class="bar-sub">193,032 owner homes</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:92.9%;--c:var(--bar-a)"><span class="bar-v">84.5%</span></span></div>
+            <span class="bar-k">Rest of state</span><span class="bar-sub">1,837,105 owner homes</span>
+          </div>
+        </div><p class="chart-foot">Under each metro: its owner-occupied homes. Statewide: <b>71.4%</b>.</p>
+      </figure>
+    </div>
+  </section>
+  <section class="section" id="counties" aria-labelledby="counties-title">
+    <div class="sec-head">
+      <h2 class="section-title" id="counties-title">Top Counties<br><span class="muted">Ranked by Qualifying Homes.</span></h2>
+      <p>The 15 counties with the most estimated qualifying homes. Each county's Census count of homes under $500,000 is multiplied by the size share of its ZIP codes.</p>
+    </div>
+    <div class="table-box">
+      <table class="dtable">
+        <thead><tr><th scope="col">Rank</th><th scope="col">County</th><th scope="col">Metro</th><th scope="col" class="end">Qualifying Homes (Est.)</th><th scope="col" class="end">Share of Owner Homes</th><th scope="col" class="end">Under $500K (Census)</th><th scope="col" class="end">Median Home Value</th><th scope="col" class="end">Top 50 ZIPs</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="rank">#1</td>
+            <td class="strong">Harris County</td>
+            <td class="soft">Houston</td>
+            <td class="strong end">657,267</td>
+            <td class=" end">68%</td>
+            <td class=" end">807,806</td>
+            <td class=" end">$276,600</td>
+            <td class=" end">8</td>
+          </tr>
+          <tr>
+            <td class="rank">#2</td>
+            <td class="strong">Dallas County</td>
+            <td class="soft">Dallas-Fort Worth</td>
+            <td class="strong end">352,516</td>
+            <td class=" end">71%</td>
+            <td class=" end">390,616</td>
+            <td class=" end">$303,000</td>
+            <td class=" end">6</td>
+          </tr>
+          <tr>
+            <td class="rank">#3</td>
+            <td class="strong">Bexar County</td>
+            <td class="soft">San Antonio</td>
+            <td class="strong end">344,262</td>
+            <td class=" end">78%</td>
+            <td class=" end">388,632</td>
+            <td class=" end">$262,200</td>
+            <td class=" end">7</td>
+          </tr>
+          <tr>
+            <td class="rank">#4</td>
+            <td class="strong">Tarrant County</td>
+            <td class="soft">Dallas-Fort Worth</td>
+            <td class="strong end">328,465</td>
+            <td class=" end">71%</td>
+            <td class=" end">378,909</td>
+            <td class=" end">$323,900</td>
+            <td class=" end">2</td>
+          </tr>
+          <tr>
+            <td class="rank">#5</td>
+            <td class="strong">Hidalgo County</td>
+            <td class="soft">Rio Grande Valley</td>
+            <td class="strong end">165,286</td>
+            <td class=" end">91%</td>
+            <td class=" end">177,827</td>
+            <td class=" end">$140,900</td>
+            <td class=" end">4</td>
+          </tr>
+          <tr>
+            <td class="rank">#6</td>
+            <td class="strong">El Paso County</td>
+            <td class="soft">El Paso</td>
+            <td class="strong end">161,888</td>
+            <td class=" end">84%</td>
+            <td class=" end">185,518</td>
+            <td class=" end">$180,400</td>
+            <td class=" end">4</td>
+          </tr>
+          <tr>
+            <td class="rank">#7</td>
+            <td class="strong">Travis County</td>
+            <td class="soft">Austin</td>
+            <td class="strong end">135,143</td>
+            <td class=" end">44%</td>
+            <td class=" end">145,290</td>
+            <td class=" end">$523,000</td>
+            <td class=" end">1</td>
+          </tr>
+          <tr>
+            <td class="rank">#8</td>
+            <td class="strong">Denton County</td>
+            <td class="soft">Dallas-Fort Worth</td>
+            <td class="strong end">122,374</td>
+            <td class=" end">52%</td>
+            <td class=" end">147,251</td>
+            <td class=" end">$437,200</td>
+            <td class=" end">1</td>
+          </tr>
+          <tr>
+            <td class="rank">#9</td>
+            <td class="strong">Collin County</td>
+            <td class="soft">Dallas-Fort Worth</td>
+            <td class="strong end">116,068</td>
+            <td class=" end">43%</td>
+            <td class=" end">149,307</td>
+            <td class=" end">$475,600</td>
+            <td class=" end">0</td>
+          </tr>
+          <tr>
+            <td class="rank">#10</td>
+            <td class="strong">Fort Bend County</td>
+            <td class="soft">Houston</td>
+            <td class="strong end">113,901</td>
+            <td class=" end">51%</td>
+            <td class=" end">167,234</td>
+            <td class=" end">$374,500</td>
+            <td class=" end">1</td>
+          </tr>
+          <tr>
+            <td class="rank">#11</td>
+            <td class="strong">Montgomery County</td>
+            <td class="soft">Houston</td>
+            <td class="strong end">109,028</td>
+            <td class=" end">61%</td>
+            <td class=" end">132,089</td>
+            <td class=" end">$346,200</td>
+            <td class=" end">0</td>
+          </tr>
+          <tr>
+            <td class="rank">#12</td>
+            <td class="strong">Williamson County</td>
+            <td class="soft">Austin</td>
+            <td class="strong end">92,681</td>
+            <td class=" end">55%</td>
+            <td class=" end">104,337</td>
+            <td class=" end">$447,000</td>
+            <td class=" end">1</td>
+          </tr>
+          <tr>
+            <td class="rank">#13</td>
+            <td class="strong">Cameron County</td>
+            <td class="soft">Rio Grande Valley</td>
+            <td class="strong end">82,617</td>
+            <td class=" end">92%</td>
+            <td class=" end">87,316</td>
+            <td class=" end">$136,500</td>
+            <td class=" end">3</td>
+          </tr>
+          <tr>
+            <td class="rank">#14</td>
+            <td class="strong">Brazoria County</td>
+            <td class="soft">Houston</td>
+            <td class="strong end">70,711</td>
+            <td class=" end">71%</td>
+            <td class=" end">88,114</td>
+            <td class=" end">$301,600</td>
+            <td class=" end">1</td>
+          </tr>
+          <tr>
+            <td class="rank">#15</td>
+            <td class="strong">Nueces County</td>
+            <td class="soft">Rest of Texas</td>
+            <td class="strong end">66,387</td>
+            <td class=" end">85%</td>
+            <td class=" end">71,605</td>
+            <td class=" end">$208,800</td>
+            <td class=" end">0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="section" id="thresholds" aria-labelledby="thresholds-title">
+    <div class="sec-head">
+      <h2 class="section-title" id="thresholds-title">Change the Thresholds<br><span class="muted">Three Presets.</span></h2><p>The same method at three pairs of thresholds. The Census publishes home value in fixed bands and the American Housing Survey publishes size in fixed bands, so $400,000, $500,000 and $750,000 pair with 2,000, 2,500 and 3,000 square feet. The downloadable list carries every preset's count and rank for each ZIP code. The $400,000 preset is rougher than the other two: see the test below.</p>
+    </div>
+    <div class="charts">
+      <figure class="panel chart">
+        <figcaption>
+          <h3>Texas Homes That Qualify at Each Preset</h3>
+          <ul class="chart-key"><li><span class="sw" style="background:var(--bar-a)"></span>Estimated owner-occupied homes under both thresholds</li></ul>
+        </figcaption>
+        <div class="bars" style="--n:3">
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:63.1%;--c:var(--bar-a)"><span class="bar-v">3,673,121</span></span></div>
+            <span class="bar-k">$400K / 2,000 sq ft</span><span class="bar-sub">4,838,413 under $400K</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:84.4%;--c:var(--bar-a)"><span class="bar-v">4,913,737</span></span></div>
+            <span class="bar-k">$500K / 2,500 sq ft</span><span class="bar-sub">5,594,595 under $500K</span>
+          </div>
+          <div class="bar-group">
+            <div class="bar-stack"><span class="bar" style="--h:100%;--c:var(--bar-a)"><span class="bar-v">5,821,183</span></span></div>
+            <span class="bar-k">$750K / 3,000 sq ft</span><span class="bar-sub">6,338,235 under $750K</span>
+          </div>
+        </div><p class="chart-foot">Under each preset: the Census count of homes under its value threshold. The top 50 list changes with the preset: <b>38</b> of the top 50 stay in the top 50 at $400,000 and 2,000 sq ft, and <b>40</b> at $750,000 and 3,000 sq ft.</p>
+      </figure>
+    </div>
+  </section>
+  <section class="section" id="preset-ranks" aria-labelledby="preset-ranks-title">
+    <div class="sec-head">
+      <h2 class="section-title" id="preset-ranks-title">How the Top 15 Move<br><span class="muted">Rank at Each Preset.</span></h2>
+      <p>The top 15 ZIP codes at the headline thresholds, with their rank at each of the other presets.</p>
+    </div>
+    <div class="table-box">
+      <table class="dtable">
+        <thead><tr><th scope="col">ZIP</th><th scope="col">Town</th><th scope="col" class="end">$500K / 2,500 Sq Ft</th><th scope="col" class="end">$400K / 2,000 Sq Ft</th><th scope="col" class="end">$750K / 3,000 Sq Ft</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="strong">79936</td>
+            <td class="">El Paso</td>
+            <td class="strong end">#1<span class="sub">22,147 homes</span></td>
+            <td class=" end">#1<span class="sub">17,989 homes</span></td>
+            <td class=" end">#4<span class="sub">23,823 homes</span></td>
+          </tr>
+          <tr>
+            <td class="strong">77449</td>
+            <td class="">Katy</td>
+            <td class="strong end">#2<span class="sub">22,066 homes</span></td>
+            <td class=" end">#3<span class="sub">15,584 homes</span></td>
+            <td class=" end">#2<span class="sub">25,298 homes</span></td>
+          </tr>
+          <tr>
+            <td class="strong">78130</td>
+            <td class="">New Braunfels</td>
+            <td class="strong end">#3<span class="sub">21,770 homes</span></td>
+            <td class=" end">#2<span class="sub">15,746 homes</span></td>
+            <td class=" end">#3<span class="sub">24,886 homes</span></td>
+          </tr>
+          <tr>
+            <td class="strong">79938</td>
+            <td class="">El Paso</td>
+            <td class="strong end">#4<span class="sub">20,012 homes</span></td>
+            <td class=" end">#5<span class="sub">14,638 homes</span></td>
+            <td class=" end">#5<span class="sub">22,322 homes</span></td>
+          </tr>
+          <tr>
+            <td class="strong">78660</td>
+            <td class="">Pflugerville</td>
+            <td class="strong end">#5<span class="sub">19,324 homes</span></td>
+            <td class=" end">#31<span class="sub">9,856 homes</span></td>
+            <td class=" end">#1<span class="sub">25,531 homes</span></td>
+          </tr>
+          <tr>
+            <td class="strong">79928</td>
+            <td class="">El Paso</td>
+            <td class="strong end">#6<span class="sub">17,960 homes</span></td>
+            <td class=" end">#8<span class="sub">13,411 homes</span></td>
+            <td class=" end">#9<span class="sub">19,903 homes</span></td>
+          </tr>
+          <tr>
+            <td class="strong">77084</td>
+            <td class="">Houston</td>
+            <td class="strong end">#7<span class="sub">17,572 homes</span></td>
+            <td class=" end">#9<span class="sub">12,605 homes</span></td>
+            <td class=" end">#7<span class="sub">20,085 homes</span></td>
+          </tr>
+          <tr>
+            <td class="strong">78245</td>
+            <td class="">San Antonio</td>
+            <td class="strong end">#8<span class="sub">17,447 homes</span></td>
+            <td class=" end">#11<span class="sub">12,461 homes</span></td>
+            <td class=" end">#8<span class="sub">19,940 homes</span></td>
+          </tr>
+          <tr>
+            <td class="strong">78572</td>
+            <td class="">Mission</td>
+            <td class="strong end">#9<span class="sub">17,016 homes</span></td>
+            <td class=" end">#6<span class="sub">14,498 homes</span></td>
+            <td class=" end">#17<span class="sub">17,979 homes</span></td>
+          </tr>
+          <tr>
+            <td class="strong">78542</td>
+            <td class="">Edinburg</td>
+            <td class="strong end">#10<span class="sub">16,875 homes</span></td>
+            <td class=" end">#4<span class="sub">14,866 homes</span></td>
+            <td class=" end">#18<span class="sub">17,664 homes</span></td>
+          </tr>
+          <tr>
+            <td class="strong">75052</td>
+            <td class="">Grand Prairie</td>
+            <td class="strong end">#11<span class="sub">16,166 homes</span></td>
+            <td class=" end">#18<span class="sub">10,845 homes</span></td>
+            <td class=" end">#12<span class="sub">19,050 homes</span></td>
+          </tr>
+          <tr>
+            <td class="strong">78521</td>
+            <td class="">Brownsville</td>
+            <td class="strong end">#12<span class="sub">15,893 homes</span></td>
+            <td class=" end">#7<span class="sub">14,456 homes</span></td>
+            <td class=" end">#23<span class="sub">16,399 homes</span></td>
+          </tr>
+          <tr>
+            <td class="strong">78640</td>
+            <td class="">Kyle</td>
+            <td class="strong end">#13<span class="sub">15,831 homes</span></td>
+            <td class=" end">#14<span class="sub">11,357 homes</span></td>
+            <td class=" end">#15<span class="sub">18,177 homes</span></td>
+          </tr>
+          <tr>
+            <td class="strong">76028</td>
+            <td class="">Burleson</td>
+            <td class="strong end">#14<span class="sub">15,759 homes</span></td>
+            <td class=" end">#22<span class="sub">10,424 homes</span></td>
+            <td class=" end">#11<span class="sub">19,102 homes</span></td>
+          </tr>
+          <tr>
+            <td class="strong">77573</td>
+            <td class="">League City</td>
+            <td class="strong end">#15<span class="sub">15,484 homes</span></td>
+            <td class=" end">#46<span class="sub">8,390 homes</span></td>
+            <td class=" end">#6<span class="sub">21,065 homes</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="section" id="tested" aria-labelledby="tested-title">
+    <div class="sec-head">
+      <h2 class="section-title" id="tested-title">Tested Against Appraisal Rolls<br><span class="muted">Harris and Dallas Counties.</span></h2>
+      <p>The Harris and Dallas appraisal districts publish every home's 2026 market value and living area: 1,690,250 homes in the 191 ZIP codes used here. Of the homes under $500,000 on those rolls, 84.7% are under 2,500 square feet. The size model was fitted on one county and used to predict the other, both ways: it gave 84.8%, and missed a ZIP code's size share by 3.1 points in the median case. The table sets the published estimate, which is fitted on both counties, beside the roll for the 12 largest of those ZIP codes. The roll counts every home, rented ones included, so its totals run higher than the owner-occupied estimate. <a href="/reports/data/tx/home-value-size/2026-12/tx-appraisal-roll-zips.csv" download>Download the appraisal-roll counts (CSV)</a>.</p>
+    </div>
+    <div class="table-box">
+      <table class="dtable">
+        <thead><tr><th scope="col">ZIP</th><th scope="col">Town</th><th scope="col" class="end">Under 2,500 Sq Ft (Modeled)</th><th scope="col" class="end">Under 2,500 Sq Ft (Roll)</th><th scope="col" class="end">Qualifying Homes (Est.)</th><th scope="col" class="end">Qualifying Homes (Roll)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="strong">77449</td>
+            <td class="">Katy<span class="sub">Harris County</span></td>
+            <td class="strong end">80%</td>
+            <td class=" end">82%</td>
+            <td class=" end">22,066<span class="sub">of 27,942 owner-occupied</span></td>
+            <td class=" end">31,355<span class="sub">of 38,262 on the roll</span></td>
+          </tr>
+          <tr>
+            <td class="strong">77084</td>
+            <td class="">Houston<span class="sub">Harris County</span></td>
+            <td class="strong end">81%</td>
+            <td class=" end">79%</td>
+            <td class=" end">17,572<span class="sub">of 22,137 owner-occupied</span></td>
+            <td class=" end">21,776<span class="sub">of 27,742 on the roll</span></td>
+          </tr>
+          <tr>
+            <td class="strong">75217</td>
+            <td class="">Dallas<span class="sub">Dallas County</span></td>
+            <td class="strong end">95%</td>
+            <td class=" end">98%</td>
+            <td class=" end">14,107<span class="sub">of 15,043 owner-occupied</span></td>
+            <td class=" end">19,187<span class="sub">of 19,573 on the roll</span></td>
+          </tr>
+          <tr>
+            <td class="strong">77373</td>
+            <td class="">Spring<span class="sub">Harris County</span></td>
+            <td class="strong end">84%</td>
+            <td class=" end">84%</td>
+            <td class=" end">13,824<span class="sub">of 16,717 owner-occupied</span></td>
+            <td class=" end">19,954<span class="sub">of 23,931 on the roll</span></td>
+          </tr>
+          <tr>
+            <td class="strong">75040</td>
+            <td class="">Garland<span class="sub">Dallas County</span></td>
+            <td class="strong end">93%</td>
+            <td class=" end">94%</td>
+            <td class=" end">12,805<span class="sub">of 13,993 owner-occupied</span></td>
+            <td class=" end">16,017<span class="sub">of 17,470 on the roll</span></td>
+          </tr>
+          <tr>
+            <td class="strong">77429</td>
+            <td class="">Cypress<span class="sub">Harris County</span></td>
+            <td class="strong end">59%</td>
+            <td class=" end">59%</td>
+            <td class=" end">12,681<span class="sub">of 26,703 owner-occupied</span></td>
+            <td class=" end">12,883<span class="sub">of 28,358 on the roll</span></td>
+          </tr>
+          <tr>
+            <td class="strong">77433</td>
+            <td class="">Cypress<span class="sub">Harris County</span></td>
+            <td class="strong end">65%</td>
+            <td class=" end">63%</td>
+            <td class=" end">12,587<span class="sub">of 28,493 owner-occupied</span></td>
+            <td class=" end">18,132<span class="sub">of 42,598 on the roll</span></td>
+          </tr>
+          <tr>
+            <td class="strong">75149</td>
+            <td class="">Mesquite<span class="sub">Dallas County</span></td>
+            <td class="strong end">95%</td>
+            <td class=" end">96%</td>
+            <td class=" end">12,349<span class="sub">of 13,243 owner-occupied</span></td>
+            <td class=" end">15,536<span class="sub">of 16,284 on the roll</span></td>
+          </tr>
+          <tr>
+            <td class="strong">77521</td>
+            <td class="">Baytown<span class="sub">Harris County</span></td>
+            <td class="strong end">88%</td>
+            <td class=" end">81%</td>
+            <td class=" end">12,071<span class="sub">of 14,153 owner-occupied</span></td>
+            <td class=" end">12,979<span class="sub">of 16,361 on the roll</span></td>
+          </tr>
+          <tr>
+            <td class="strong">75043</td>
+            <td class="">Garland<span class="sub">Dallas County</span></td>
+            <td class="strong end">89%</td>
+            <td class=" end">89%</td>
+            <td class=" end">11,815<span class="sub">of 13,894 owner-occupied</span></td>
+            <td class=" end">14,229<span class="sub">of 17,112 on the roll</span></td>
+          </tr>
+          <tr>
+            <td class="strong">77346</td>
+            <td class="">Humble<span class="sub">Harris County</span></td>
+            <td class="strong end">61%</td>
+            <td class=" end">58%</td>
+            <td class=" end">11,793<span class="sub">of 22,176 owner-occupied</span></td>
+            <td class=" end">13,324<span class="sub">of 24,997 on the roll</span></td>
+          </tr>
+          <tr>
+            <td class="strong">75211</td>
+            <td class="">Dallas<span class="sub">Dallas County</span></td>
+            <td class="strong end">97%</td>
+            <td class=" end">99%</td>
+            <td class=" end">11,041<span class="sub">of 11,889 owner-occupied</span></td>
+            <td class=" end">13,181<span class="sub">of 13,541 on the roll</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <div class="facts">
+    <div class="fact"><p class="fact-eb">$500,000 and 2,500 sq ft</p><p class="fact-v">3.1 pts</p><p>median gap between the modeled size share and the roll's, each county predicted from the other. 86% of ZIP codes are within 10 points.</p></div>
+    <div class="fact"><p class="fact-eb">$750,000 and 3,000 sq ft</p><p class="fact-v">1.5 pts</p><p>median gap, with 94% of ZIP codes within 10 points.</p></div>
+    <div class="fact"><p class="fact-eb">$400,000 and 2,000 sq ft</p><p class="fact-v">7.6 pts</p><p>median gap, with 64% of ZIP codes within 10 points. Use this preset for direction, not for counts.</p></div>
+  </div>
+  <section class="section" id="before-targeting" aria-labelledby="before-targeting-title">
+    <div class="sec-head">
+      <h2 class="section-title" id="before-targeting-title">Read Before Targeting<br><span class="muted">Five Flags.</span></h2>
+    </div>
+    <div class="notes">
+      <div class="note-card"><span class="note-rule" aria-hidden="true"></span><h3>The Size Share Is an Estimate</h3><p>Homes under $500,000 are a Census count. No public source counts homes by square footage statewide, so the size share is modeled and was tested in Harris and Dallas counties only. Other regions, such as El Paso and the Rio Grande Valley, rest on the same model without a local test.</p></div>
+      <div class="note-card"><span class="note-rule" aria-hidden="true"></span><h3>A ZIP List Is Not a Household Filter</h3><p>The list says where qualifying homes are concentrated. It does not screen the individual lead: a top 50 ZIP code still holds homes over either threshold. Use the campaign&#39;s own property filters for that.</p></div>
+      <div class="note-card"><span class="note-rule" aria-hidden="true"></span><h3>Homeowner and Income Figures Describe the Area</h3><p>The owner-occupied rate and median household income are ZIP code figures from the Census ACS 2020-2024. Income covers every household, owners and renters. Use them to choose where to advertise, not to screen a person.</p></div>
+      <div class="note-card"><span class="note-rule" aria-hidden="true"></span><h3>Owner-Occupied Homes, Owner-Reported Values</h3><p>The count covers owner-occupied homes, at what owners said their home would sell for in 2020 to 2024. Prices have moved since. The Zillow typical value on each ZIP code is the current check, and a ZIP code is flagged when it is $500,000 or more.</p></div>
+      <div class="note-card"><span class="note-rule" aria-hidden="true"></span><h3>Census ZIP Areas, Not Postal Routes</h3><p>ZIP codes here are the Census Bureau&#39;s 2020 ZIP Code Tabulation Areas. They match postal ZIP codes closely but not exactly, and PO box ZIP codes have no homes to count.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="methods" aria-labelledby="m-title">
+    <div class="sec-head">
+      <h2 class="section-title" id="m-title">Methods and Sources<br><span class="muted">Public Data Only.</span></h2>
+    </div>
+    <div class="methods">
+      <div class="method is-highlight"><h3>Qualifying Homes</h3><p>Owner-occupied homes valued under $500,000 (a Census count) multiplied by the modeled share of those homes that are under 2,500 square feet. Ranked by qualifying homes among ZIP codes with at least 500 owner-occupied homes. The count is an estimate; the home value count on its own is not.</p></div>
+      <div class="method"><h3>Home Value</h3><p>What owners estimate their home would sell for (ACS table B25075). It includes land and is not replacement cost. The Census publishes value in fixed bands, so under $400,000, $500,000 and $750,000 are exact counts and other thresholds are not available. 5,594,595 of the state's 6,879,255 owner-occupied homes are under $500,000.</p></div>
+      <div class="method"><h3>Size, Step One: The Housing Survey</h3><p>The Census does not ask square footage. The 2023 American Housing Survey does. From 3,446 owner-occupied homes it surveyed in the West South Central (Texas, Oklahoma, Arkansas, Louisiana) division, the share of homes under $500,000 that are under 2,500 square feet is 97% with two or fewer bedrooms, 90.6% with three, 62.5% with four and 27.9% with five or more. Each ZIP code's own bedroom mix (ACS table B25042) turns that into a first size share.</p></div>
+      <div class="method"><h3>Size, Step Two: The Appraisal Rolls</h3><p>Survey answers and appraisal records measure size differently, and the first step missed the Harris and Dallas rolls by 10.1 points in the median ZIP code. So the roll's size share is fitted, ZIP code by ZIP code, to three public figures every ZIP code has: the first-step share, the share of homes under $500,000, and Realtor.com's median listing square feet over 12 months. That fit sets the size share statewide (87.8% across Texas).</p></div>
+      <div class="method"><h3>The Test</h3><p>Fitted on Harris and used on Dallas, and the reverse, the model's size share was within 10 points of the roll in 86% of 191 ZIP codes, and ranked them almost as the rolls do (rank correlation 0.96). A tighter preset, $300,000 and 1,500 square feet, failed the same test (a 19 point median gap) and is not published.</p></div>
+      <div class="method"><h3>Market Check</h3><p>Zillow's Home Value Index (typical value, all homes) is shown on each ZIP code and flags any where it is $500,000 or more while the Census still counts most homes under that. It is a check and is not part of the estimate. 0 of the top 50 are flagged.</p></div>
+      <div class="method"><h3>Homeowners and Income</h3><p>The owner-occupied and renter-occupied shares of occupied homes (ACS table B25003) and median household income for all households (ACS table B19013), shown beside the estimate as filters. They do not change the count or the rank. Texas is 62.6% owner-occupied, and its median household income is $78,476. 346 ranked ZIP codes are at least 70% owner-occupied with income at or above the state median; they hold 1,338,556 of the estimated qualifying homes. The downloadable list carries all three for every ZIP code.</p></div>
+      <div class="method"><h3>Census Release</h3><p>U.S. Census Bureau American Community Survey 2020-2024 5-year estimates, the latest release. ZIP codes are 2020 Census ZIP Code Tabulation Areas with more than half their land in Texas; each is placed in the county with the most of its 2020 Census housing units. County and state totals apply the ZIP code size shares to the Census counts for the county and state.</p></div>
+      <div class="method"><h3>Precision</h3><p>Every Census value carries a margin of error and is most reliable for larger ZIP codes, which is why ZIP codes under 500 owner-occupied homes are mapped but not ranked. Appraisal rolls count rented homes and use the district's value, so roll counts and the estimate are set side by side and never mixed.</p></div>
+      <div class="method"><h3>Metros</h3><p>Dallas-Fort Worth, Houston, San Antonio, Austin, the Rio Grande Valley and El Paso, grouped by county. Everything else is Rest of Texas.</p></div>
+      <div class="method sources">
+        <h3>Data Sources</h3>
+        <div class="tags"><span class="tag strong">U.S. Census Bureau ACS 2020-2024</span><span class="tag strong">American Housing Survey 2023</span><span class="tag strong">Harris Central Appraisal District 2026</span><span class="tag strong">Dallas Central Appraisal District 2026</span><span class="tag strong">Realtor.com Research</span><span class="tag strong">Zillow Home Value Index</span><span class="tag strong">U.S. Census Bureau 2020 Census</span><span class="tag strong">GeoNames</span></div>
+        <p class="editions">December 2026 edition. Built from public data only.</p>
+      </div>
+    </div>
+  </section>
+</div>
+<script type="application/json" id="report-config">{"geo":"/reports/data/tx/geo-2020.json","attrs":"/reports/data/tx/home-value-size/2026-12/attrs.json","map":{"ariaLabel":"Map of Texas colored by homes valued under $500,000 and under 2,500 square feet","weight":"ownerHomes","weightLabel":"Texas owner-occupied homes","places":["Houston","Dallas","San Antonio","Austin","El Paso","Lubbock","Amarillo","Corpus Christi","McAllen","Midland"],"tierLabels":[],"tierRanges":[],"views":[{"id":"zip","label":"ZIP Codes","unit":"ZIPs","titleSuffix":"by ZIP Code"},{"id":"county","label":"Counties","unit":"counties","titleSuffix":"by County","lines":true}],"layers":[{"id":"qual","label":"Qualifying Homes","legendTitle":"Estimated Qualifying Homes","title":"Homes Under $500,000 and Under 2,500 Sq Ft","blurb":"The estimated number of owner-occupied homes valued under $500,000 and smaller than 2,500 square feet.","byView":{"zip":{"type":"category","note":"Estimated owner-occupied homes that meet both tests. The count of homes under $500,000 is from the Census; the size share is modeled and tested against county appraisal rolls.","noData":{"field":"qualTier","lt":0},"categories":[{"label":"Under 500 homes","color":"inc-0","when":{"field":"qualTier","eq":0}},{"label":"500 to 1,999","color":"inc-1","when":{"field":"qualTier","eq":1}},{"label":"2,000 to 4,999","color":"inc-2","when":{"field":"qualTier","eq":2}},{"label":"5,000 to 9,999","color":"inc-3","when":{"field":"qualTier","eq":3}},{"label":"10,000 and up","color":"inc-4","when":{"field":"qualTier","eq":4}}],"legendFoot":"Share of homes = share of Texas owner-occupied homes. Areas without owner-occupied homes are not shaded."},"county":{"type":"category","note":"Estimated owner-occupied homes that meet both tests, by county.","noData":{"field":"qualTier","lt":0},"categories":[{"label":"Under 2,000 homes","color":"inc-0","when":{"field":"qualTier","eq":0}},{"label":"2,000 to 9,999","color":"inc-1","when":{"field":"qualTier","eq":1}},{"label":"10,000 to 49,999","color":"inc-2","when":{"field":"qualTier","eq":2}},{"label":"50,000 to 199,999","color":"inc-3","when":{"field":"qualTier","eq":3}},{"label":"200,000 and up","color":"inc-4","when":{"field":"qualTier","eq":4}}],"legendFoot":"Share of homes = share of Texas owner-occupied homes."}}},{"id":"share","label":"Share of Homes","type":"category","title":"Share of Homes That Qualify","legendTitle":"Qualifying Share of Owner Homes","blurb":"The share of each area's owner-occupied homes that meet both tests.","note":"Estimated qualifying homes as a share of owner-occupied homes. High shares with few homes are common in rural ZIP codes, so read this layer with the count.","noData":{"field":"shareTier","lt":0},"categories":[{"label":"Under 25% of homes","color":"val-0","when":{"field":"shareTier","eq":0}},{"label":"25-49%","color":"val-1","when":{"field":"shareTier","eq":1}},{"label":"50-74%","color":"val-2","when":{"field":"shareTier","eq":2}},{"label":"75% and up","color":"val-3","when":{"field":"shareTier","eq":3}}],"legendFoot":"Share of homes = share of Texas owner-occupied homes."},{"id":"value","label":"Under $500K","type":"category","title":"Homes Valued Under $500,000","legendTitle":"Owner Homes Under $500,000","blurb":"The share of owner-occupied homes valued under $500,000, a Census count.","note":"Share of owner-occupied homes the owners value under $500,000 (Census ACS 2020-2024). This is a count, not an estimate from a median.","noData":{"field":"valueTier","lt":0},"categories":[{"label":"Under 25% of homes","color":"own-0","when":{"field":"valueTier","eq":0}},{"label":"25-49%","color":"own-1","when":{"field":"valueTier","eq":1}},{"label":"50-74%","color":"own-2","when":{"field":"valueTier","eq":2}},{"label":"75% and up","color":"own-3","when":{"field":"valueTier","eq":3}}],"legendFoot":"Share of homes = share of Texas owner-occupied homes."},{"id":"size","label":"Under 2,500 Sq Ft","type":"category","title":"Homes Under 2,500 Square Feet","legendTitle":"Size Share (Modeled)","blurb":"Of the homes under $500,000, the modeled share that are smaller than 2,500 square feet.","note":"Modeled from each ZIP code's bedroom mix, home values and listing sizes, fitted to the Harris and Dallas appraisal rolls. The Census does not collect square footage.","noData":{"field":"sizeTier","lt":0},"categories":[{"label":"Under 70%","color":"hail-0","when":{"field":"sizeTier","eq":0}},{"label":"70-84%","color":"hail-1","when":{"field":"sizeTier","eq":1}},{"label":"85-94%","color":"hail-2","when":{"field":"sizeTier","eq":2}},{"label":"95% and up","color":"hail-3","when":{"field":"sizeTier","eq":3}}],"legendFoot":"Share of homes = share of Texas owner-occupied homes."},{"id":"top","label":"Top 50","legendTitle":"Top 50 Target ZIPs","highlight":true,"blurb":"The 50 ZIP codes with the most qualifying homes.","byView":{"zip":{"type":"category","fullTitle":"Top 50 Target ZIP Codes","note":"Blue ZIP codes are the 50 with the most estimated qualifying homes.","noData":{"field":"qualTier","lt":0},"categories":[{"label":"Top 50","color":"prime","when":{"field":"top","eq":1}},{"label":"Other ZIP codes","color":"other"}],"legendFoot":"Share of homes = share of Texas owner-occupied homes."},"county":{"type":"share","fullTitle":"Qualifying Homes in Top 50 ZIP Codes, by County","note":"Shading shows the share of each county's qualifying homes that sit in top 50 ZIP codes.","field":"topHomes","of":"zipQual","color":"prime","base":"other","legend":[{"label":"No top 50 ZIPs","mix":0,"countZero":true},{"label":"Some homes in top 50 ZIPs","mix":50},{"label":"Most homes in top 50 ZIPs","mix":100}],"legendFoot":"Switch to ZIP codes to see the individual top 50 ZIPs."}}},{"id":"owner","label":"Homeowners","type":"category","title":"Homeowners vs Renters","legendTitle":"Owner-Occupied Rate","blurb":"The share of occupied homes lived in by their owners rather than renters, in four tiers.","note":"Owner-occupied homes as a share of occupied homes (Census ACS 2020-2024). The rest are rented. Shown as a filter beside the estimate; it does not change the count.","noData":{"field":"ownTier","lt":0},"categories":[{"label":"Under 40% owners","color":"own-0","when":{"field":"ownTier","eq":0}},{"label":"40-69%","color":"own-1","when":{"field":"ownTier","eq":1}},{"label":"70-89%","color":"own-2","when":{"field":"ownTier","eq":2}},{"label":"90% and up","color":"own-3","when":{"field":"ownTier","eq":3}}],"legendFoot":"Share of homes = share of Texas owner-occupied homes. Areas without occupied homes are not shaded."},{"id":"income","label":"Household Income","type":"category","title":"Median Household Income","legendTitle":"Median Household Income","blurb":"Median household income in five bands, with ZIP codes the Census does not publish.","note":"Median household income from the Census ACS 2020-2024, for all households (owners and renters). Gray areas have too few households for the Census to publish a median.","noData":{"field":"ownTier","lt":0},"categories":[{"label":"Under $60k","color":"inc-0","when":{"field":"incomeBand","eq":0}},{"label":"$60-85k","color":"inc-1","when":{"field":"incomeBand","eq":1}},{"label":"$85-110k","color":"inc-2","when":{"field":"incomeBand","eq":2}},{"label":"$110-150k","color":"inc-3","when":{"field":"incomeBand","eq":3}},{"label":"$150k+","color":"inc-4","when":{"field":"incomeBand","eq":4}},{"label":"Not published","color":"review"}],"legendFoot":"Share of homes = share of Texas owner-occupied homes."}],"overlays":[],"search":{"label":"Find a ZIP or Town","placeholder":"77449 or Katy"}},"detail":{"zip":{"title":"{name} {id}","sub":"{countyLabel} · {metro}","rows":[{"label":"Estimated qualifying homes","text":"{qual:int}"},{"label":"Share of owner-occupied homes","text":"{qualShare:pct}"},{"label":"Owner-occupied homes","text":"{ownerHomes:int}"},{"label":"Owner homes under $500,000 (Census)","text":"{under:int} ({underShare:pct})"},{"label":"Of those, under 2,500 sq ft (modeled)","text":"{sizeShare:pct}"},{"label":"Median home value (Census)","text":"{homeValue:money}"},{"label":"Owner-occupied / renter-occupied","text":"{ownerRate:pct} / {renterRate:pct}"},{"label":"Median household income (Census)","text":"{income:money}"},{"label":"Zillow typical value","text":"{zhvi:money}"},{"label":"Median listing size, sq ft","text":"{listSqft:int}"}],"chips":[{"when":{"field":"top","eq":1},"text":"Top 50: #{rank}","style":"prime"},{"when":{"field":"rank","gt":50},"text":"Statewide rank #{rank}"},{"when":{"field":"rollHomes","gt":0},"text":"2026 appraisal roll: {rollQual:int} of {rollHomes:int} homes qualify"},{"when":{"field":"ownerMarket","eq":1},"text":"70%+ owners, income at or above state median"}],"note":"note"},"county":{"title":"{label}","sub":"{region}","regionSub":true,"rows":[{"label":"Estimated qualifying homes","text":"{qual:int}"},{"label":"Share of owner-occupied homes","text":"{qualShare:pct}"},{"label":"Owner-occupied homes","text":"{ownerHomes:int}"},{"label":"Owner homes under $500,000 (Census)","text":"{under:int} ({underShare:pct})"},{"label":"Of those, under 2,500 sq ft (modeled)","text":"{sizeShare:pct}"},{"label":"Median home value (Census)","text":"{homeValue:money}"},{"label":"Owner-occupied / renter-occupied","text":"{ownerRate:pct} / {renterRate:pct}"},{"label":"Median household income (Census)","text":"{income:money}"},{"label":"Top 50 ZIPs in this county","text":"{topZips}"}]}},"regions":[{"id":"dfw","label":"Dallas-Fort Worth","short":"Dallas-Fort Worth","cbsa":["19100"],"counties":["Collin","Dallas","Denton","Ellis","Hunt","Kaufman","Rockwall","Johnson","Parker","Tarrant","Wise"],"stats":[{"value":"{topZips} of 50","label":"top target ZIP codes are in Dallas-Fort Worth, which holds {qual:int} qualifying homes"}]},{"id":"houston","label":"Houston","short":"Houston","cbsa":["26420"],"counties":["Austin","Brazoria","Chambers","Fort Bend","Galveston","Harris","Liberty","Montgomery","San Jacinto","Waller"],"stats":[{"value":"{topZips} of 50","label":"top target ZIP codes are in the Houston metro, which holds {qual:int} qualifying homes"}]},{"id":"san-antonio","label":"San Antonio","short":"San Antonio","counties":["Atascosa","Bandera","Bexar","Comal","Guadalupe","Kendall","Medina","Wilson"],"stats":[{"value":"{topZips} of 50","label":"top target ZIP codes are in the San Antonio metro, which holds {qual:int} qualifying homes"}]},{"id":"austin","label":"Austin","short":"Austin","counties":["Bastrop","Caldwell","Hays","Travis","Williamson"],"stats":[{"value":"{topZips} of 50","label":"top target ZIP codes are in the Austin metro, which holds {qual:int} qualifying homes"}]},{"id":"rio-grande-valley","label":"Rio Grande Valley","short":"Rio Grande Valley","counties":["Cameron","Hidalgo","Starr","Willacy"],"stats":[{"value":"{topZips} of 50","label":"top target ZIP codes are in the Rio Grande Valley, which holds {qual:int} qualifying homes"}]},{"id":"el-paso","label":"El Paso","short":"El Paso","counties":["El Paso","Hudspeth"],"stats":[{"value":"{topZips} of 50","label":"top target ZIP codes are in the El Paso metro, which holds {qual:int} qualifying homes"}]}]}</script>

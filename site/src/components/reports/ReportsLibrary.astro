@@ -1,0 +1,183 @@
+---
+// One card per report, in the order of `reports` in src/data/reports.mjs.
+import { reports } from "../../data/reports.mjs";
+---
+
+<section class="r-library" id="library" aria-labelledby="library-title">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">Report library</span>
+      <h2 class="section-title" id="library-title">One live edition each.</h2>
+      <p class="section-sub">
+        Pick a report to open its current edition. When a new edition ships, it
+        replaces the old one at the same link.
+      </p>
+    </div>
+    <ul class="r-cards">
+      {
+        reports.map((r) => (
+          <li class="r-card">
+            <div class="r-card-visual">
+              <span class="r-pill">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+                  <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+                  <circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2.2" />
+                </svg>
+                {r.state}
+              </span>
+              <img
+                src={r.image.src}
+                alt=""
+                width={r.image.width}
+                height={r.image.height}
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="r-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="r-card-body">
+              <p class="r-card-meta">{r.label} · {r.edition}</p>
+              <h3>
+                <a href={`/reports/${r.slug}/`}>
+                  <span class="visually-hidden">{r.state}: </span>{r.short}
+                </a>
+              </h3>
+              <p>{r.card}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .r-library {
+    padding: 112px 0;
+    background: var(--cream-deep);
+    border-bottom: 2px solid var(--ink);
+    scroll-margin-top: 100px;
+  }
+  .r-cards {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+    gap: 32px;
+  }
+  .r-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 24px;
+    box-shadow: 6px 6px 0 var(--ink);
+    overflow: hidden;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .r-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  .r-card:focus-within { outline: 3px solid var(--ink); outline-offset: 4px; }
+  .r-card-visual {
+    position: relative;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 0 0 24px;
+    background-color: #fff1b8;
+    background-image: radial-gradient(rgba(26, 26, 26, 0.16) 1px, transparent 1.2px);
+    background-size: 16px 16px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .r-card-visual img {
+    display: block;
+    max-width: 72%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .r-pill {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    padding: 5px 12px;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 3px 3px 0 var(--ink);
+    transform: rotate(-2deg);
+  }
+  .r-arrow {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    box-shadow: 3px 3px 0 var(--ink);
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .r-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px 26px 28px;
+  }
+  .r-card-meta {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .r-card h3 {
+    font-family: "Unbounded", sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.25;
+  }
+  .r-card h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  /* The whole card is the link's target area. */
+  .r-card h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .r-card h3 a:focus-visible { outline: none; }
+  .r-card-body > p:last-child {
+    color: #3a3a3a;
+    font-size: 16px;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  @media (max-width: 900px) {
+    .r-library { padding: 80px 0; }
+    .r-cards { gap: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .r-card { transition: none; }
+  }
+</style>

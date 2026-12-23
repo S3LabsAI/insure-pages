@@ -21,8 +21,8 @@ Structure:
 
 - `src/components/` — one component per page section (`Header`, `Hero`, `TrustStrip`, `Pillars`, `Method`, `ContactCta`, `Footer`), plus `templates/`, `tools/`, `resources/` and `services/` for the secondary pages.
 - `src/layouts/Base.astro` — shared page shell; `src/styles/global.css` — design tokens (color, type, spacing).
-- `src/pages/` — the nine published pages: `index.astro`, `accessibility.astro`, `templates.astro`, `tools.astro`, `resources.astro`, and under `services/` the splash page (`index.astro`) and one `[slug].astro` that builds the three service pages.
-- `tests/*.test.mjs` — 73 `node:test` assertions against the built HTML. The shared `page()` helper lives in `tests/support/page.mjs`, which is imported by every test file. **Test files must never import from each other**: `node --test` globs `tests/*.mjs`, so a test file that imports another test file re-registers that file's tests, silently duplicating them. Keep shared helpers under `tests/support/` (outside the glob) and have each test file import only from there.
+- `src/pages/` — the published pages: `index.astro`, `accessibility.astro`, `templates.astro`, `tools.astro`, `resources.astro`, under `services/` the splash page (`index.astro`) and one `[slug].astro` that builds the three service pages, and under `reports/` the hub (`index.astro`) and one `[slug].astro` that builds the six state reports.
+- `tests/*.test.mjs` — 81 `node:test` assertions against the built HTML. The shared `page()` helper lives in `tests/support/page.mjs`, which is imported by every test file. **Test files must never import from each other**: `node --test` globs `tests/*.mjs`, so a test file that imports another test file re-registers that file's tests, silently duplicating them. Keep shared helpers under `tests/support/` (outside the glob) and have each test file import only from there.
 
 Brand mark: the master lockup lives at repo root as `ip-logo.png` (800×350 RGBA,
 transparent). Two derived assets are what the site actually serves, both trimmed
@@ -150,6 +150,43 @@ The header's Services link is marked `aria-current="page"` on `/services/`
 and `aria-current="true"` on the three pages under it (an ancestor, not the
 page). It replaced "What you get", so the nav is still six links plus the CTA
 and the 1180px fold stands.
+
+## State reports (`/reports/`)
+
+`/reports/` is a hub of free weather risk and market reports for insurance
+agents, and each report has its own page at `/reports/<slug>/`. The reports
+come from the owner's state reporting site (public data only) and are here to
+generate leads: every report page ends with the free custom report band
+(`ReportsCta.astro`, `id="contact"`). The list lives in `src/data/reports.mjs`;
+the hub cards, the page titles and the tests all derive from it. Things that
+hold:
+
+1. **The report body is the source site's markup, kept verbatim** in
+   `src/data/reports/<slug>.html` and dropped into `<main class="srs">` with
+   `set:html`. Only links were rewritten: breadcrumbs go to `/reports/`,
+   cross-links to the new slugs, data paths to `/reports/data/`, and the
+   print logo to ours. No source-site branding may appear (a test checks).
+2. **The maps are the source site's `heatmap.js`,** with `format.js` and
+   d3-zoom, under `public/reports/js/`. Each map page carries a
+   `<script id="report-config">` block naming its `geo-2020.json` and
+   `attrs.json` under `public/reports/data/`. The script colors every area
+   from CSS custom properties, so the map colors are the `--sev-*`, `--wf-*`,
+   `--hail-*`, `--own-*`, `--val-*`, `--inc-*`, `--t1..3` and `--prime`
+   tokens at the top of `src/styles/reports.css`.
+3. **`reports.css` is the source stylesheets scoped under `.srs`** (and
+   `.srs-brief` for the two California research briefs, whose `.facts` and
+   `.bars` differ from the map pages'), then InsurePages tokens and sticker
+   overrides, then the print layout. Nothing in it reaches other pages.
+4. **The custom report button goes to `REPORT_CONTACT.customReport`.** It
+   points at the intake form until a dedicated report request form exists;
+   change the one constant.
+5. **Card visuals are flat PNGs** in `public/images/reports/`, rendered from
+   county-level SVGs of the same data. The live maps are on the report pages.
+
+To add a report: put its markup in `src/data/reports/<slug>.html` with the
+same link rewrites, its data under `public/reports/data/`, its card image in
+`public/images/reports/`, and an entry in `reports`. `tests/reports.test.mjs`
+needs no change; it walks the list.
 
 ## Free tools page (`/tools/`)
 
